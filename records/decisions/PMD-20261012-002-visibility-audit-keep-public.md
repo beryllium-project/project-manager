@@ -7,7 +7,8 @@
   `beryllium-project/threat-modeler`, `beryllium-project/security-reviewer`,
   `beryllium-project/provenance-review`, and `beryllium-project/helium-te-poc`
   only
-- **Superseded by:** None
+- **Superseded by:** `PMD-20261116-002` (only the open question for
+  `beryllium-project/threat-modeler`)
 
 ## Scope
 

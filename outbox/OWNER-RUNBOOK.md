@@ -402,42 +402,14 @@ remote-tracking refs; if the remote still holds the earlier branches, they
 then appear as remote-tracking refs. The Project Manager never fetches,
 clones, copies, or recovers a repository.
 
-## P1 PMR-159: threat-modeler's private-labelled packages (your decision)
-
-Why: threat-modeler's three threat-model packages
-(`models/TM-20260901-001-helium-te-poc/`,
-`models/TM-20260904-001-helium-te-poc-fable51/`, and
-`models/TM-20260911-001-helium-te-poc-astra/`) record `Distribution:
-private`, and its `THREAT-MODEL-RUN-COMPARISON-20260906.md` records
-`Handling: private`, yet all four are in the public `origin` history. Your
-2026-10-12 keep-public decision (`PMD-20261012-002`) left open whether such
-content should stay. The owner raised this in its `PMR-142` addendum
-(`819f351`). The labels are the component's own conservative
-classification; actual sensitivity is not established.
-
-Tell the Project Manager one choice for each part:
-
-1. Already published: keep public as is; stop carrying it in the public
-   tree from now on (history still serves it); or contain it (private
-   visibility, history rewrite, or cache purge, each your own action,
-   which the Project Manager records and checks with the gate).
-2. Future engagements: keep pushing packages to the public repository
-   (then `private` records approval state, not confidentiality); keep
-   packages off the public remote, for example in a separate private
-   repository; or make this repository private.
-
-Say so if any labelled item is a real disclosure; it then becomes P0.
-Until you decide, the owner notes that you may hold new threat-model
-engagements and package pushes (the run is already paused); the Project
-Manager sets no hold. After your decision, a
-threat-modeler owner session aligns its rules under `PMR-159`, then
-`PMR-160` corrects the paused package's delivery records.
-
 ## P1-P4 publication-gate adoption (`PMR-141`..`PMR-150`)
+
+Its P1 requests are closed; the open ones are P2 to P4.
 
 **2026-11-16 (149th turn):** threat-modeler's `PMR-142` (work `e59051f`,
 return `d51833d`, both pushed by you) is verified and closed; its
-follow-ups are `PMR-159`, `PMR-160`, and `PMR-161` (sections below).
+follow-ups are `PMR-159` (decided by `PMD-20261116-002`, now P2),
+`PMR-160` (unblocked), and `PMR-161` (sections below).
 **148th turn:** security-reviewer's `PMR-141` (owner commit `68f4379`) and
 `PMR-151` (`015c561`) are verified and closed.
 
@@ -468,6 +440,71 @@ may still be open):
 cd /home/jmorris/src/beryllium-project/provenance-review
 copilot --no-auto-update --yolo --model claude-opus-5.5 --reasoning-effort max --context long_context -i "Carry Project Manager requests PMR-144 and PMR-122 under this repository's own rules. Read their rows in /home/jmorris/src/beryllium-project/project-manager/outbox/component-requests.md with read-only file tools and run no parent or sibling command. Do only those requests, keeping their scopes distinct, validate with this repository's own tests, commit locally, append the owner return to HANDOFF.md using /home/jmorris/src/beryllium-project/project-manager/templates/owner-return.md, and do not push."
 ```
+
+## P2 PMR-159 and P3 PMR-160: threat-modeler public-content alignment
+
+**Decided 2026-11-16 (`PMD-20261116-002`):** you said exactly `"ok to make
+all threat model stuff public. push all"`. Threat-modeler's published
+packages and run comparison stay public as they are, and future packages
+may be pushed to its public `origin`, each push gated and confirmed by
+you, so a package's `Distribution: private` and the comparison's
+`Handling: private` record approval state rather than confidentiality;
+evidence `Sensitivity` and `Redistribution` labels keep their meaning. The
+decision covers no redistribution of any cited evidence: the ledger
+entries marked not approved are the project's own component,
+coordination, and intake evidence, governed by their owners' decisions.
+
+Why a session: threat-modeler's own rules still treat `private` packages
+as not publishable, and the paused `TM-20260911-001` package still calls
+`origin` private. One direct session aligns the rules (`PMR-159`) and then
+appends superseding delivery records to the paused package without
+resuming it (`PMR-160`). Threat-modeler has no tasking resolver, so use
+the direct-carry route; confirm it is clean and that the earlier session
+has exited, then run:
+
+```sh
+cd /home/jmorris/src/beryllium-project/threat-modeler && copilot --no-auto-update --yolo --model claude-opus-5.5 --reasoning-effort max --context long_context -i "Carry Project Manager requests PMR-159 and PMR-160 under this repository's own rules, in that order. Read their rows in /home/jmorris/src/beryllium-project/project-manager/outbox/component-requests.md and the decision /home/jmorris/src/beryllium-project/project-manager/records/decisions/PMD-20261116-002-threat-model-content-public.md with read-only file tools, and run no parent or sibling command. Do only those requests, keeping their scopes distinct, validate with this repository's own tests, commit locally, append the owner return to HANDOFF.md using /home/jmorris/src/beryllium-project/project-manager/templates/owner-return.md, and do not push."
+```
+
+The session commits locally and does not push. Tell the Project Manager
+`done`; it verifies the return. Pushing threat-modeler (the unpushed
+addendum `819f351` and the new commits) is yours; the repository is
+public, so it publishes, which your decision allows:
+
+```sh
+cd /home/jmorris/src/beryllium-project/project-manager && bash ./scripts/owner-actions.sh --only review,push_tm
+```
+
+Earlier text (the question as asked):
+
+Why: threat-modeler's three threat-model packages
+(`models/TM-20260901-001-helium-te-poc/`,
+`models/TM-20260904-001-helium-te-poc-fable51/`, and
+`models/TM-20260911-001-helium-te-poc-astra/`) record `Distribution:
+private`, and its `THREAT-MODEL-RUN-COMPARISON-20260906.md` records
+`Handling: private`, yet all four are in the public `origin` history. Your
+2026-10-12 keep-public decision (`PMD-20261012-002`) left open whether such
+content should stay. The owner raised this in its `PMR-142` addendum
+(`819f351`). The labels are the component's own conservative
+classification; actual sensitivity is not established.
+
+Tell the Project Manager one choice for each part:
+
+1. Already published: keep public as is; stop carrying it in the public
+   tree from now on (history still serves it); or contain it (private
+   visibility, history rewrite, or cache purge, each your own action,
+   which the Project Manager records and checks with the gate).
+2. Future engagements: keep pushing packages to the public repository
+   (then `private` records approval state, not confidentiality); keep
+   packages off the public remote, for example in a separate private
+   repository; or make this repository private.
+
+Say so if any labelled item is a real disclosure; it then becomes P0.
+Until you decide, the owner notes that you may hold new threat-model
+engagements and package pushes (the run is already paused); the Project
+Manager sets no hold. After your decision, a
+threat-modeler owner session aligns its rules under `PMR-159`, then
+`PMR-160` corrects the paused package's delivery records.
 
 ## P2 Push security-reviewer's PMR-141 and PMR-151 commits (no PMR) — done 2026-11-16
 
@@ -588,14 +625,6 @@ Tell it which local-only branches to back up to the private `origin`
 (default: all except `6e93461f`, unless you revisit that decision), with no
 force push, tag, or merge into the development branch. The Project Manager
 writes nothing in Beryllium, and no Project Manager gate follows.
-
-## P3 PMR-160: threat-modeler paused-package delivery records
-
-After you decide `PMR-159`, a threat-modeler owner session appends
-superseding records to paused `models/TM-20260911-001-helium-te-poc-astra/`
-so its delivery wording no longer calls `origin` private, without
-resuming the run or changing its analytical baseline. Nothing to do
-until `PMR-159` is decided.
 
 ## P3 PMR-161: threat-modeler skill-loading probe
 
