@@ -74,7 +74,8 @@
   `workspace://.publication-gate/P0-20261108-001.md`. Hold:
   no other push of this component until `PMR-138` closes. `PMR-111` is
   superseded; the `PMR-118` / `PMR-123` returns are verified after the
-  rewrite. Gate adoption is `PMR-141` (P1). **2026-11-10:** the GitHub
+  rewrite. Gate adoption is `PMR-141` (closed 2026-11-16 at owner commit
+  `68f4379`). **2026-11-10:** the GitHub
   repository was replaced and is public again (`PMD-20261110-002`), and
   the P0 hold is lifted (`PMD-20261110-003`). **134th turn (2026-11-08):**
   the repository was private for the repair (unreadable anonymously from
@@ -92,6 +93,22 @@
   `PMR-151` for the next owner session; the GitHub Support request and the
   return to public stay with the responsible human. Further pushes stay
   held until `PMR-140` lifts the P0 hold after `PMR-139` closes.
+- **Observed state (2026-11-16, 148th turn):** clean `main` at `PMR-151`
+  owner commit `015c5616852060a7a451438663ba03c8a9a9226a` over `PMR-141`
+  owner commit `68f4379bdd96db622eaa728bfd4fdcc60ec47c1b`, 0 behind / 2
+  ahead of `origin/main` `8055bec` at 08:10Z; the responsible human then
+  pushed both at 08:11:34Z (answer `mine`), so at 08:28Z `main` is 0/0
+  with the public `origin/main` and the gate's live audit passes (285
+  items). The `HANDOFF.md`
+  `Project Manager return` rows return both as `completed`, and the files
+  at that HEAD carry the `## Publication gate` section (instructions,
+  agent profile, and interface; the gate commands are admitted as
+  responsible-human commands because agents may not run Python or Git
+  here), the pinned launch line in `README.md` and `AGENT-INTERFACE.md`,
+  and their contract checks; owner-reported validation 534 / 0. The
+  gate's read-only `check` of the two commits passed (19 items) before
+  the push. `PMR-141` and `PMR-151` are closed. The launcher's
+  owner-session writer lock, held at 08:12Z, was released by 08:28Z.
 - **Observed state (to 2026-11-07):** clean `main` at HANDOFF-only return
   `c2edac70afdfe5b0bb90e237487cd168fb91e900`, behind 0 / ahead 2 of
   last-fetched public `origin/main` `2e8d205`. Work
@@ -217,8 +234,7 @@ or declines it.
 ## Commands (run by the human, from `../security-reviewer/`)
 
 ```sh
-copilot --model claude-opus-5.5 --reasoning-effort max --context long_context --yolo   # PMD-20261108-003
-/agent security-reviewer                  # in Copilot CLI
+copilot --model claude-opus-5.5 --reasoning-effort max --context long_context --agent security-reviewer   # the component's pinned launch (PMR-151)
 bash ./tests/validate-agent.sh
 bash ./scripts/validate-security-review.sh [--draft|--baseline <prior-copy>] reviews/SR-YYYYMMDD-NNN-short-name
 bash ./scripts/update-index.sh --check
@@ -234,8 +250,8 @@ git diff --check
   carried).
 - Owner model migration and deterministic tasking startup are complete at
   `f2051a4` (`PMR-062`, `PMR-065`).
-- `PMR-151` (P3): pin the Copilot launch commands in `README.md` and
-  `AGENT-INTERFACE.md` with
+- `PMR-151` (closed 2026-11-16 at owner commit `015c561`): pin the
+  Copilot launch commands in `README.md` and `AGENT-INTERFACE.md` with
   `--model claude-opus-5.5 --reasoning-effort max --context long_context`
   (`PMD-20261108-003`).
 - Model reassignment of all four profiles to `gpt-5.3-codex` under

@@ -404,11 +404,14 @@ clones, copies, or recovers a repository.
 
 ## P1-P4 publication-gate adoption (`PMR-141`..`PMR-150`)
 
+**2026-11-16 (148th turn):** security-reviewer's `PMR-141` (owner commit
+`68f4379`) and `PMR-151` (`015c561`) are verified and closed; threat-modeler
+`PMR-142`, below, is the remaining P1.
+
 Each component adds a short `Publication gate` instruction section, the
 trigger phrase `check publication gate`, the gate command among its allowed
 commands, and a contract test, then returns without pushing. Order: P1
-security-reviewer (`PMR-141`, with `PMR-151` in the next owner session; launch
-command under "P3 PMR-151") and threat-modeler
+security-reviewer (`PMR-141` with `PMR-151`, both closed 2026-11-16) and threat-modeler
 (`PMR-142`, a direct human-started session as for `PMR-121`, which also
 corrects its handoff's description of the public `origin` as a private
 backup); P2 Beryllium (`PMR-143`, with `PMR-157`), provenance-review
@@ -437,6 +440,16 @@ copilot --no-auto-update --yolo --model claude-opus-5.5 --reasoning-effort max -
 cd /home/jmorris/src/beryllium-project/provenance-review
 copilot --no-auto-update --yolo --model claude-opus-5.5 --reasoning-effort max --context long_context -i "Carry Project Manager requests PMR-144 and PMR-122 under this repository's own rules. Read their rows in /home/jmorris/src/beryllium-project/project-manager/outbox/component-requests.md with read-only file tools and run no parent or sibling command. Do only those requests, keeping their scopes distinct, validate with this repository's own tests, commit locally, append the owner return to HANDOFF.md using /home/jmorris/src/beryllium-project/project-manager/templates/owner-return.md, and do not push."
 ```
+
+## P2 Push security-reviewer's PMR-141 and PMR-151 commits (no PMR) — done 2026-11-16
+
+**Done:** you pushed owner commits `68f4379` (publication-gate adoption)
+and `015c561` (pinned launch command) yourself at 2026-11-16T08:11:34Z,
+outside the helper (your answer `mine`), which published them. `main` is
+0/0 with `origin/main` at `015c561`, the session's writer lock is
+released, and the gate's live read-only audit of the public repository
+passes (2 refs, 285 items, 08:28Z). Passing the gate is not publication
+approval. Nothing more for you.
 
 ## P2 Read-only checks on `l1` after the return (no PMR) — done 2026-11-16
 
@@ -705,7 +718,18 @@ three profiles (`provenance-review`, `provenance-code-lineage`, and
 README, and handoff only as directly required, changes no `reviews/PRV-*`
 package, commits locally, returns in `HANDOFF.md`, and does not push.
 
-### P3 PMR-151: security-reviewer launch commands (`PMD-20261108-003`)
+### P3 PMR-151: security-reviewer launch commands (`PMD-20261108-003`) — closed 2026-11-16
+
+**Closed (148th turn):** owner commit `015c561` pins `README.md` line 158
+and `AGENT-INTERFACE.md` line 40 to this launch, with a contract check;
+verified against the files. Nothing to rerun; the component's own launch
+is now:
+
+```sh
+cd /home/jmorris/src/beryllium-project/security-reviewer && copilot --model claude-opus-5.5 --reasoning-effort max --context long_context --agent security-reviewer
+```
+
+Earlier text:
 
 Every Copilot CLI launch the Project Manager gives now names
 `--model claude-opus-5.5 --reasoning-effort max --context long_context`. Security-reviewer's own
@@ -1302,7 +1326,7 @@ Project Manager carry. Generic fleet agents cannot run any of these writes.
 | `PMR-068`, `PMR-113` | P4 | `bash ./project-manager/scripts/owner-session.sh launch helium-te-poc PMR-068 PMR-113` | Parked; preserve frozen refs and gates. |
 | `PMR-070`, `PMR-116` | P3 | `bash ./project-manager/scripts/owner-session.sh launch osr-claude PMR-070 PMR-116`; answer the component's ask-first gate before writing | Packet preloaded; never open `restricted-microsoft`. |
 | `PMR-107`, `PMR-137`, `PMR-154` | P3 | `bash ./project-manager/scripts/owner-session.sh launch osr-claude PMR-107 PMR-137 PMR-154`, only after you approve the ask-first OS-security session (see "P3 PMR-107 and PMR-137" above) | OS-security owner must decide the forty-three pointers (two are private decks) under its own source/redistribution rules. Do not combine with PMR-070/116 or treat this as class-2 carry. |
-| `PMR-141`, `PMR-151` | P1 / P3 | `bash ./project-manager/scripts/owner-session.sh launch security-reviewer PMR-141 PMR-151` | Gate adoption and the pinned launch lines; agents may not run Git there, so you commit its edits. `PMR-118` and `PMR-123` closed on 2026-11-08 (verified at `8055bec`). |
+| `PMR-141`, `PMR-151` | - | **Closed 2026-11-16 — do not launch.** | Gate adoption (`68f4379`) and the pinned launch lines (`015c561`) are verified and pushed. `PMR-118` and `PMR-123` closed on 2026-11-08 (verified at `8055bec`). |
 
 Do not paste a follow-up phrase. Every ordinary generated packet includes exact
 PM/request/SOT fingerprints, selected PMR text, local instruction checklist,
