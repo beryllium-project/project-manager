@@ -1,7 +1,7 @@
 # Owner runbook: current open items
 
 **Maintained by:** `project-manager`
-**Last refreshed:** 2026-11-15
+**Last refreshed:** 2026-11-16
 **Workspace root:** parent of `project-manager/`; exact current root is
 recorded in `../COMPONENTS.md`
 
@@ -337,7 +337,16 @@ the logs and verifies each push from the fetched refs. If `check` fails,
 follow `../REHYDRATE.md` section 4 with no other governed Copilot session
 running, then start new sessions.
 
-## P1 CHERI-RISC-V notes history check (no PMR)
+## P1 CHERI-RISC-V notes history check (no PMR) — resolved 2026-11-16
+
+**Resolved (`PMD-20261116-001`):** you said exactly `"cheri notes history,
+can't remember, assume yes"`, so the Project Manager treats the 2026-10-21
+replacement as intended (your directed assumption, not an established
+fact). `main` at `888f658` is canonical and the earlier history,
+including the three never-pushed commits, is treated as lost with no
+recovery. The startup re-adoption is P3 `PMR-158` below, and the
+fourteen pending pointers for this owner are triaged in a later
+coordination turn. Nothing more for you here. Earlier text:
 
 **2026-11-15 update: step 1 is done; your answer (step 2) is next.** Your
 backup run on `lx2` at 2026-11-10T08:57:46Z (log
@@ -408,8 +417,9 @@ backup); P2 Beryllium (`PMR-143`, with `PMR-157`), provenance-review
 makes it public-bound), and XRV (`PMR-146`, after its change set is
 committed); P3 analysis-workbook (`PMR-147`) and communications
 (`PMR-148`); P4 formal verification (`PMR-149`) and OS-security
-(`PMR-150`, ask first). The CHERI notes checkout gets no request until it is
-resolved. Until a component adopts, `owner-actions.sh` and the global
+(`PMR-150`, ask first). The CHERI notes checkout, resolved on 2026-11-16
+(`PMD-20261116-001`), is private with no public remote, so no gate-adoption
+request is raised for it now; its startup re-adoption is `PMR-158`. Until a component adopts, `owner-actions.sh` and the global
 pre-push hook, installed since 2026-11-08T07:25:02Z, gate its public pushes.
 
 Threat-modeler and provenance-review have not adopted the tasking resolver
@@ -428,7 +438,16 @@ cd /home/jmorris/src/beryllium-project/provenance-review
 copilot --no-auto-update --yolo --model claude-opus-5.5 --reasoning-effort max --context long_context -i "Carry Project Manager requests PMR-144 and PMR-122 under this repository's own rules. Read their rows in /home/jmorris/src/beryllium-project/project-manager/outbox/component-requests.md with read-only file tools and run no parent or sibling command. Do only those requests, keeping their scopes distinct, validate with this repository's own tests, commit locally, append the owner return to HANDOFF.md using /home/jmorris/src/beryllium-project/project-manager/templates/owner-return.md, and do not push."
 ```
 
-## P2 Read-only checks on `l1` after the return (no PMR)
+## P2 Read-only checks on `l1` after the return (no PMR) — done 2026-11-16
+
+**Done 2026-11-16T05:36:55Z:** both checks passed every line (logs
+`scratch/l1-checks-20261116T053655Z.log` and
+`scratch/publication-gate-setup/publication-gate-setup-check-20261116T053655Z.log`):
+the governance `check`, and the gate setup `check` (installed files and
+modes, all 23 chained hook links, every `includeIf` entry, the gate's
+hooks in every repository under both workspace roots, the installed
+denylist, and the gate's self-test). Task launches on `l1` no longer need
+the model triple passed explicitly. Nothing more for you. Earlier text:
 
 Why: on 2026-11-15 you returned the workspace to `l1` by rsync
 (`PMD-20261115-001`), and machine-local state does not travel. A
@@ -528,6 +547,24 @@ Tell it which local-only branches to back up to the private `origin`
 (default: all except `6e93461f`, unless you revisit that decision), with no
 force push, tag, or merge into the development branch. The Project Manager
 writes nothing in Beryllium, and no Project Manager gate follows.
+
+## P3 PMR-158: CHERI notes startup re-adoption
+
+Why: your 2026-11-16 direction made the CHERI notes `main` at `888f658`
+canonical (`PMD-20261116-001`), but that history lacks the Project
+Manager tasking startup and handoff wording that the lost `PMR-114` and
+`PMR-119` commits carried. `PMR-158` restores them in one owner session.
+The checkout has no tasking resolver yet, so use the direct-carry route:
+confirm it is clean and no other session is active there, then start:
+
+```sh
+cd /home/jmorris/src/beryllium-project/cheri-riscv-notes
+copilot --no-auto-update --yolo --model claude-opus-5.5 --reasoning-effort max --context long_context -i "Carry Project Manager request PMR-158 under this repository's own rules. Read its row in /home/jmorris/src/beryllium-project/project-manager/outbox/component-requests.md with read-only file tools and run no parent or sibling command. Do only that request, validate with this repository's own checks, commit locally only if this repository's rules allow agent commits (otherwise leave the change for the responsible human to commit), append the owner return to meta/handoff.md using /home/jmorris/src/beryllium-project/project-manager/templates/owner-return.md, and do not push."
+```
+
+Then tell the Project Manager `done`; it verifies the return. Private
+repository with no public remote; no publication, licensing, or gate
+follows.
 
 ## P3 Beryllium stage reconciliation (no PMR)
 
@@ -715,8 +752,8 @@ unverified responsible-human evidence, unless a logging wrapper runs it.
 On 2026-10-23 you ran it through the ignored wrapper
 `scratch/lx2-setup.sh`, whose log the Project Manager read. The ignored
 wrapper `scratch/l1-backup-and-checks.sh` (P1 above, run on `lx2` on
-2026-11-10) ran `check` and logged it; on `l1` the P2 read-only line at
-the top of this runbook logs both checks.
+2026-11-10) ran `check` and logged it; on `l1` your P2 read-only line
+logged both checks on 2026-11-16.
 
 ## Completed: private communications repository (no PMR)
 
@@ -741,9 +778,9 @@ pending next action of preparing a registration request.
 
 On `l1` again since 2026-11-15 (`PMD-20261115-001`): the hook script
 matches the repository source by SHA-256, and its configuration names the
-current root and both tracked targets; the read-only `check` has not run
-on `l1` since 2026-10-25, so run the P2 read-only line at the top of this
-runbook. On `lx2`, your backup run's step 1 logged `check` passing every
+current root and both tracked targets; your read-only `check` passed every
+line at 2026-11-16T05:36:55Z (log `scratch/l1-checks-20261116T053655Z.log`).
+On `lx2`, your backup run's step 1 logged `check` passing every
 line at 2026-11-10T08:57:46Z.
 
 Earlier: On `lx2` again since 2026-11-10 (`PMD-20261110-001`): the hook installed
@@ -873,7 +910,8 @@ separate choice in "P3 Beryllium session-state worktrees (no PMR)" above.
 `../SOT.md` is the existing global topology/status anchor. It now records the
 2026-11-15 return to `l1` by rsync from `lx2`, the canonical root
 `~/src/beryllium-project`, the noncanonical former `lx2` copy, and the
-unresolved CHERI-RISC-V notes checkout (`PMD-20261115-001`).
+CHERI-RISC-V notes checkout, resolved on 2026-11-16 (`PMD-20261115-001`,
+`PMD-20261116-001`).
 
 Do not rerun the rollout. The responsible human stated exactly `"I confirm
 no other session is running."` inside the held reservation. Both the initial
@@ -1666,7 +1704,11 @@ authorizes no default or opt-in helper step and no parent, Project Manager,
 component, branch, tag, or remote mutation.
 
 **Project Manager and parent pushes need an exact same-turn confirmation;
-component pushes are yours.** In the 131st turn (2026-11-05) the Project
+component pushes are yours.** On 2026-11-16 (147th turn), under your exact
+`"done, push both"`, the Project Manager pushes its own `main` to public
+`origin` (after a passing gate `check`) and the parent `main` to private
+`upstream`, as plain fast-forwards; later pushes need a new same-turn
+confirmation. In the 131st turn (2026-11-05) the Project
 Manager pushes the parent `main` from `141d2d4` and its own `main` from
 `2d04109`, which publishes, under your second answer `push_both`, both
 through that turn's commits as plain fast-forwards after committing; the
@@ -1780,8 +1822,9 @@ The relevant local component commits are:
   `f928aac` is synchronized 0/0 with `origin/for-review`; exact owner-only
   backup request `PMR-091` is closed from script and inspection evidence;
   `main`, `public`, tags, and every other branch were unchanged;
-- `cheri-riscv-notes` is unresolved (see "P1 CHERI-RISC-V notes history
-  check"). Last recorded before the 2026-10-21 replacement: clean local
+- `cheri-riscv-notes` is resolved since 2026-11-16 (`PMD-20261116-001`;
+  canonical `main` `888f658`, 0/0 with its private `origin`; nothing to
+  push). Last recorded before the 2026-10-21 replacement: clean local
   `docs/reconcile-project-status` at PMR-119 class-3 carry `7f67154`, 0
   behind / 3 ahead of last-fetched private `origin` `34a8b50`. PMR-114 work
   `8d1bc9d` / return `7fb49f4` and the PMR-119 carry were never pushed and

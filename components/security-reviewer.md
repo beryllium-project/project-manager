@@ -46,8 +46,8 @@
   matched the repository source, the human reported `check` done, and
   the human's backup run logged it passing at 2026-11-10T08:57:46Z. On
   `l1`, canonical again since 2026-11-15 (`PMD-20261115-001`), the hook
-  script matches the repository source and `check` has not run there
-  since 2026-10-25. Passing that
+  script matches the repository source and the human-run `check` passed
+  every line on 2026-11-16T05:36:55Z. Passing that
   triple explicitly remains harmless.
   Closed P3
   `PMR-123` asked the owner to repin all four profiles to `claude-opus-5.5` /

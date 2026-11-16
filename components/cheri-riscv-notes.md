@@ -20,7 +20,18 @@
   2026-10-21 replacement; both are absent from the current checkout);
   `CONTRIBUTING.md`,
   `meta/decisions.md`, and `meta/handoff.md` remain controlling
-- **Observed state:** **unresolved** (`PMD-20261023-001`,
+- **Observed state:** **resolved on 2026-11-16** (`PMD-20261116-001`): the
+  responsible human said exactly `"cheri notes history, can't remember,
+  assume yes"`, so the Project Manager treats the 2026-10-21 replacement as
+  intended (a directed assumption, not an established fact). The canonical
+  history is clean `main` at `888f658`, 0 / 0 with the private `origin`
+  (maintained `status` 2026-11-16T05:37:20Z); the earlier history and the
+  three never-pushed commits are treated as lost, with no recovery. The
+  lost startup adoption and handoff wording are re-raised as `PMR-158`
+  (P3, a direct human-started session; `../outbox/OWNER-RUNBOOK.md` "P3
+  PMR-158"), and the fourteen pending ledger rows for this owner are
+  triaged in a later coordination turn. The checkout is carry-eligible
+  again. Earlier: **unresolved** (`PMD-20261023-001`,
   `PMD-20261025-001`). On `l1` at 2026-10-25T22:38Z, after the
   responsible human's rsync from `lx2`, the checkout is in the state the
   128th turn recorded on `lx2`: `main` only at `888f658`, 0 / 0, one pack,
@@ -62,8 +73,8 @@
   the `l1` copy, then the only known location of the three unpushed
   commits, now holds none of them (`PMD-20261025-001`). The human-run
   read-only check is in `../outbox/OWNER-RUNBOOK.md` "P1 CHERI-RISC-V notes
-  history check". Until a named decision resolves the checkout, the
-  Project Manager makes no carry here and relies on nothing in this
+  history check". Until the 2026-11-16 decision resolved the checkout, the
+  Project Manager made no carry here and relied on nothing in this
   checkout's history. The last recorded state, on `l1`, follows: clean
   `docs/reconcile-project-status` at PMR-119 carry
   `7f671548a18bc426133b5b2102fa83a70cb3f9bc`, 0 behind / 3 ahead of the

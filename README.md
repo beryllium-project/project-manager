@@ -196,8 +196,8 @@ not been re-run since the 2026-10-25 return (`PMD-20261025-001`). On
 the repository source, the human reported `check` done, and the human's
 backup run logged it passing at 2026-11-10T08:57:46Z
 (`PMD-20261110-001`). On `l1`, canonical again since 2026-11-15, the
-installed hook script matches the repository source and `check` has not
-been re-run there since 2026-10-25 (`PMD-20261115-001`; `HANDOFF.md`
+installed hook script matches the repository source and the human-run
+`check` passed every line on 2026-11-16T05:36:55Z (`PMD-20261115-001`; `HANDOFF.md`
 records the current status). The
 Project Manager reads such logs but did not run either mode against real
 user configuration or establish

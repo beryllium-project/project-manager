@@ -5,7 +5,8 @@
 **Last reviewed:** 2026-11-15 on `l1`, after the return by rsync from `lx2`
 recorded by `PMD-20261115-001` (inventory unchanged; the Project Manager
 ran no clone or install; the `l1` publication gate and hook script match
-their sources, and `check` has not run on `l1` since 2026-10-25).
+their sources, and on 2026-11-16 both human-run read-only checks passed
+every line on `l1`).
 Earlier: 2026-11-05 on `l1`: `communications/` added
 (`PMD-20261105-001`); the responsible human created its private repository
 and pushed `main` the same day, so it clones like the others. Earlier: 2026-10-25 on `l1`, after the return by rsync from `lx2`
