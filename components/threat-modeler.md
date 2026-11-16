@@ -33,8 +33,14 @@
   `AGENT-INTERFACE.md`, `HANDOFF.md`, `RESEARCH-SOURCES.md`
 - **Observed state:** clean local `main` at `PMR-121` return
   `aba335079e437a9a9b1643a0d9d5d8e20fce59f5`, over work `c156c0a0` and
-  corrected PMR-120 return `e6aed9fa`, 0 behind / 6 ahead of
-  last-fetched `origin/main` `c4126b6`. The repository
+  corrected PMR-120 return `e6aed9fa`, 0 behind / 0 ahead of
+  `origin/main` since the responsible human's backup run on `lx2` pushed
+  `c4126b6..aba3350` at 2026-11-10 (the run started 08:57:46Z and its
+  owner-actions step 08:57:59Z; the gate passed
+  45 items; verified with `ls-remote`; log
+  `../scratch/owner-actions/owner-actions-20261110T085759Z.log`), which
+  published those six commits by the human's y answer; re-observed on
+  `l1` on 2026-11-15 (`PMD-20261115-001`). The repository
   `beryllium-project/threat-modeler` is public, and on 2026-10-12 the
   responsible human chose to keep it public (`PMD-20261012-002`), so its
   pushed history, including the threat model, is publicly readable.
@@ -43,8 +49,8 @@
   `f4eb272` followed it; owner maintenance `c4126b6` reconciles delivery
   wording, records maintained validation, and registers `project-manager` and
   `security-reviewer` as exact-snapshot targets. Those predecessor commits are
-  synchronized; all four PMR-120 commits and both PMR-121 commits are local
-  and unpushed, and pushing them would publish them. `PMR-028`, `PMR-120`,
+  synchronized, and so, since 2026-11-10, are all four PMR-120 commits and
+  both PMR-121 commits. `PMR-028`, `PMR-120`,
   and `PMR-121` are closed. The run remains paused.
   `PMD-20261002-002` stages a threat-modeler-only hidden-owner rollout after
   repeated human owner lifecycle cost. The human-started PMR-120 bootstrap is
@@ -129,7 +135,8 @@ git diff --check
 a `Publication gate` instruction section, the trigger phrase `check
 publication gate`, the gate command among the allowed commands, and a
 contract test, returned without pushing. The repository is public; its six
-unpushed commits pass the gate's `check` on 2026-11-08.
+commits, which passed the gate's `check` on 2026-11-08, were pushed and so
+published by the responsible human's backup run on 2026-11-10.
 
 A model or review engagement on a registered snapshot; nothing that grants
 risk acceptance or approval. `PMR-015` (the ledger in the discovery

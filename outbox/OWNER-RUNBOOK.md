@@ -1,7 +1,7 @@
 # Owner runbook: current open items
 
 **Maintained by:** `project-manager`
-**Last refreshed:** 2026-11-10
+**Last refreshed:** 2026-11-15
 **Workspace root:** parent of `project-manager/`; exact current root is
 recorded in `../COMPONENTS.md`
 
@@ -25,26 +25,6 @@ bash "${PWD%/*}/project-manager/scripts/project-tasking.sh" resolve .
 
 The command fails rather than showing stale or unreachable tasking.
 
-## P2 PMR-157 and PMR-143: Beryllium internal clean-up and gate adoption
-
-Why: the private internal Beryllium checkout and the push-disabled
-release clone still carry denylisted entries (gate audit 2026-11-10:
-499 and 463 findings). They are private, and the gate refuses any public
-push that carries one, but removing them before that content is merged
-into a published branch prevents a refused push later. Exact paths are in
-the private `../.publication-gate/P0-20261108-001.md`, which also names
-two push-disabled gate-run clones whose disposal this request decides.
-The Beryllium planning session that reported `done` on 2026-11-10 is
-still running (its owner record says S3-D planning continues there): give
-it both requests with `check Project Manager tasking`, or, after it ends,
-start one Beryllium owner session for both:
-
-```sh
-bash /home/jmorris/src/beryllium-project/project-manager/scripts/owner-session.sh launch beryllium-hypervisor PMR-143 PMR-157
-```
-
-Then tell the Project Manager `done`; it re-runs the gate's audits.
-
 ## P0 publication-safety hold and remediation (`PMD-20261108-001`) — closed
 
 **2026-11-10: closed, and the hold is lifted** (`PMD-20261110-003`). The
@@ -66,9 +46,9 @@ Manager clause ended on 2026-11-08 (135th turn), when the
 security-reviewer rewrite landed (`PMD-20261108-001` disposition 9).
 Making security-reviewer public again is a visibility change under
 `PMD-20261108-002`, not a push. Every public push runs the publication
-gate, installed on `l1` since 2026-11-08T07:25:02Z (again at 08:38:02Z)
-and on `lx2`, the canonical workstation since 2026-11-10
-(`PMD-20261110-001`), since 2026-11-10T05:24:16Z. Every public push still needs its own decision.
+gate, installed on `l1`, the canonical workstation again since 2026-11-15
+(`PMD-20261115-001`), since 2026-11-08T07:25:02Z (again at 08:38:02Z; it
+matches its current sources), and on `lx2` since 2026-11-10T05:24:16Z. Every public push still needs its own decision.
 Exact commits, paths, lines, and commands are only in the private
 `../.publication-gate/P0-20261108-001.md` (parent repository, private).
 
@@ -282,7 +262,19 @@ request and changes no visibility. The exact text is only in the private
 3. Tell the Project Manager `done` after the return to public; it confirms
    the live view with `audit --remote origin`.
 
-## P1 Backup and checks on `l1` (no PMR)
+## P1 Backup and checks on `l1` (no PMR) — done 2026-11-10
+
+**Done on `lx2`, recorded 2026-11-15 (`PMD-20261115-001`).** Your run at
+2026-11-10T08:57:46Z completed all three steps: the governance `check`
+passed every line on `lx2`; the CHERI notes remote check ran (next
+section); and `owner-actions.sh` pushed threat-modeler `c4126b6..aba3350`
+to the public `origin` after the gate passed (45 items) and your y answer,
+which published those commits, then fetched every reachable remote. Logs:
+`scratch/l1-backup-and-checks-20261110T085746Z.log`,
+`scratch/cheri-notes-remote-check-20261110T085746Z.log`, and
+`scratch/owner-actions/owner-actions-20261110T085759Z.log`. Do not re-run
+it for the move: threat-modeler has nothing to push, and its final fetch
+would touch the running Beryllium session's checkout. Earlier text:
 
 **2026-11-10 update:** the workspace is on `lx2` since the rsync
 (`PMD-20261110-001`). Run this script on `lx2` only, and only after the
@@ -346,6 +338,16 @@ follow `../REHYDRATE.md` section 4 with no other governed Copilot session
 running, then start new sessions.
 
 ## P1 CHERI-RISC-V notes history check (no PMR)
+
+**2026-11-15 update: step 1 is done; your answer (step 2) is next.** Your
+backup run on `lx2` at 2026-11-10T08:57:46Z (log
+`scratch/cheri-notes-remote-check-20261110T085746Z.log`) found the remote
+holding only `refs/heads/main` at `888f658` and no tag; GitHub reported
+the repository private, default branch `main`, not archived, last pushed
+2026-10-21T08:06:10Z, three seconds before the checkout's `packed-refs`
+write. So no remote branch or tag holds `34a8b50` or `cd7dc81`; whether GitHub keeps
+those objects unreferenced is unknown. The `l1` checkout is unchanged.
+Earlier text:
 
 Why: the CHERI notes checkout (`../agentic-os-research/cheri-riscv-notes`)
 is `main`-only at `888f658` and contains none of the recorded commits, on
@@ -426,6 +428,49 @@ cd /home/jmorris/src/beryllium-project/provenance-review
 copilot --no-auto-update --yolo --model claude-opus-5.5 --reasoning-effort max --context long_context -i "Carry Project Manager requests PMR-144 and PMR-122 under this repository's own rules. Read their rows in /home/jmorris/src/beryllium-project/project-manager/outbox/component-requests.md with read-only file tools and run no parent or sibling command. Do only those requests, keeping their scopes distinct, validate with this repository's own tests, commit locally, append the owner return to HANDOFF.md using /home/jmorris/src/beryllium-project/project-manager/templates/owner-return.md, and do not push."
 ```
 
+## P2 Read-only checks on `l1` after the return (no PMR)
+
+Why: on 2026-11-15 you returned the workspace to `l1` by rsync
+(`PMD-20261115-001`), and machine-local state does not travel. A
+read-only listing shows the publication gate you installed here on
+2026-11-08 and the governance hook script matching their current
+sources, but only your checks confirm the rest: the governance `check`
+(session and plan defaults; not run on `l1` since 2026-10-25; until it
+passes, task launches pass `claude-opus-5.5` / `max` / `long_context`
+explicitly) and the gate's setup `check` (its hooks in every repository
+under the workspace roots). Both are read-only, change nothing, and are
+safe while your Beryllium session runs. Run this one line on `l1`; it
+saves two logs under `scratch/` (the combined output and the gate setup's
+own log) that the Project Manager reads:
+
+```sh
+cd /home/jmorris/src/beryllium-project && { bash ./project-manager/scripts/beryllium-governance.sh check; bash ./project-manager/scripts/publication-gate-setup.sh check; } 2>&1 | tee project-manager/scratch/l1-checks-$(date -u +%Y%m%dT%H%M%SZ).log
+```
+
+Then tell the Project Manager `done`. If either check fails, follow
+`../REHYDRATE.md` section 4 on `l1` once no other governed Copilot
+session is running; never install while your Beryllium session runs.
+
+## P2 PMR-157 and PMR-143: Beryllium internal clean-up and gate adoption
+
+Why: the private internal Beryllium checkout and the push-disabled
+release clone still carry denylisted entries (gate audit 2026-11-10:
+499 and 463 findings). They are private, and the gate refuses any public
+push that carries one, but removing them before that content is merged
+into a published branch prevents a refused push later. Exact paths are in
+the private `../.publication-gate/P0-20261108-001.md`, which also names
+two push-disabled gate-run clones whose disposal this request decides.
+The Beryllium planning session that reported `done` on 2026-11-10
+continues, on `l1` since the 2026-11-15 return (your answer
+`beryllium_running_l1`): give it both requests with `check Project Manager tasking`, or, after it ends,
+start one Beryllium owner session for both:
+
+```sh
+bash /home/jmorris/src/beryllium-project/project-manager/scripts/owner-session.sh launch beryllium-hypervisor PMR-143 PMR-157
+```
+
+Then tell the Project Manager `done`; it re-runs the gate's audits.
+
 ## P2 XRV uncommitted publication-preparation change set (no PMR)
 
 Why: XRV holds your 2026-10-23 publication-preparation change set
@@ -458,8 +503,9 @@ last-fetched `origin`, with local `beryllium/mvp-m10*` branches, during a
 session you reported active. This section reflects the 2026-10-25 state
 and is refreshed in the first turn after that session ends.
 
-Why: the P1 script backs up only the active `beryllium/mvp-m0`. Fifteen
-other Beryllium branch tips are on no remote:
+Why: as of 2026-10-25, fifteen Beryllium branch tips were on no remote
+(the P1 script's former `beryllium/mvp-m0` step was removed on
+2026-11-08, and the script completed on 2026-11-10):
 `beryllium/doc-repro-option-a-20260929` (`c6fa7a7c`, "docs: record
 reproducibility acceptance"), `beryllium/k3-b4-r6-wip`,
 `beryllium/k3-b4-r7-wip`, `beryllium/k3-b5-core-wip`,
@@ -519,6 +565,9 @@ carry. No gate follows from this runbook.
 
 ## P3 Beryllium session-state worktrees (no PMR)
 
+**2026-11-15 on `l1` (`PMD-20261115-001`):** still not listed by
+`git worktree list`.
+
 **2026-11-10 on `lx2` (`PMD-20261110-001`):** `git worktree list` no
 longer lists these five registrations. Whether they were pruned, and
 whether `66eaa7f7` still exists, are unknown until a Beryllium session
@@ -565,7 +614,8 @@ The analysis-workbook profiles and the Beryllium instructions are already
 aligned, so no Beryllium SOP request is allocated; Beryllium's closed
 `PMR-133` was separate tasking-contract housekeeping. Threat-modeler is
 aligned too: `PMR-121` closed on 2026-10-13 (work `c156c0a0`, return
-`aba33507`, both local).
+`aba33507`, both pushed to the public `origin` by your 2026-11-10 backup
+run).
 
 Start an owner session only after the Project Manager commits this turn and
 regenerates tasking; the launcher refuses a dirty Project Manager worktree or
@@ -664,8 +714,9 @@ Manager only through your report, which the Project Manager records as
 unverified responsible-human evidence, unless a logging wrapper runs it.
 On 2026-10-23 you ran it through the ignored wrapper
 `scratch/lx2-setup.sh`, whose log the Project Manager read. The ignored
-wrapper `scratch/l1-backup-and-checks.sh` (P1 above), now run on `lx2`
-only, runs `check` and logs it.
+wrapper `scratch/l1-backup-and-checks.sh` (P1 above, run on `lx2` on
+2026-11-10) ran `check` and logged it; on `l1` the P2 read-only line at
+the top of this runbook logs both checks.
 
 ## Completed: private communications repository (no PMR)
 
@@ -688,7 +739,14 @@ pending next action of preparing a registration request.
 
 ## Completed user-level governance installs (no PMR)
 
-On `lx2` again since 2026-11-10 (`PMD-20261110-001`): the hook installed
+On `l1` again since 2026-11-15 (`PMD-20261115-001`): the hook script
+matches the repository source by SHA-256, and its configuration names the
+current root and both tracked targets; the read-only `check` has not run
+on `l1` since 2026-10-25, so run the P2 read-only line at the top of this
+runbook. On `lx2`, your backup run's step 1 logged `check` passing every
+line at 2026-11-10T08:57:46Z.
+
+Earlier: On `lx2` again since 2026-11-10 (`PMD-20261110-001`): the hook installed
 here on 2026-10-23 matches the repository source by SHA-256, and you
 reported the read-only `check` done on 2026-11-10 (`"done above"`; it
 writes no log, so not independently verified). If a later `check` fails,
@@ -800,8 +858,9 @@ yet follow `worktrees/<repository>/<purpose-or-branch>`. The owner also
 observed, untouched, six unregistered `worktrees/beryllium-hypervisor-*`
 directories whose `.git` files name Git admin directories that no longer
 exist, so `git worktree repair` cannot reattach them, and a then-empty
-`worktrees/beryllium-hypervisor/`, which on 2026-11-10 holds the
-registered `m10` and `m10-plan` worktrees. A later Beryllium owner inventory
+`worktrees/beryllium-hypervisor/`, which on 2026-11-15 on `l1` holds the
+registered `cheri-integration`, `m10`, `m10-plan`, and `release-step-6`
+worktrees. A later Beryllium owner inventory
 decides any `git worktree move` and the unregistered directories'
 disposition, after fresh tasking, worktree, and one-writer checks; nothing
 is deleted before the owner confirms that no unique content remains. The
@@ -812,9 +871,9 @@ separate choice in "P3 Beryllium session-state worktrees (no PMR)" above.
 ## Completed PMR-108: global startup status and quiescence gate
 
 `../SOT.md` is the existing global topology/status anchor. It now records the
-2026-10-25 return to `l1` by rsync from `lx2`, the canonical root
+2026-11-15 return to `l1` by rsync from `lx2`, the canonical root
 `~/src/beryllium-project`, the noncanonical former `lx2` copy, and the
-unresolved CHERI-RISC-V notes checkout (`PMD-20261025-001`).
+unresolved CHERI-RISC-V notes checkout (`PMD-20261115-001`).
 
 Do not rerun the rollout. The responsible human stated exactly `"I confirm
 no other session is running."` inside the held reservation. Both the initial
@@ -1232,9 +1291,8 @@ Do not rerun it; any later Beryllium push needs new direction.
 
 `PMR-121` is closed (2026-10-13). The direct threat-modeler session
 repinned all six profiles to `claude-opus-5.5` in work `c156c0a0` and
-returned at `aba33507`. Both commits are local; `threat-modeler` is public,
-so pushing them would publish and needs your separate confirmation. Do not
-rerun its command.
+returned at `aba33507`. Both commits are on the public `origin` since your
+2026-11-10 backup run, which published them. Do not rerun its command.
 
 The Beryllium backup push (no PMR) is complete (2026-10-13). Under your
 exact `"push the beryllium backup"`, you pushed `beryllium/k3-b7-bringup`
@@ -1618,14 +1676,16 @@ a same-turn confirmation. The 130th turn's pushes, under your first answer
 `beryllium-project/project-manager` stays public by your decision, so
 every `push_pm` publishes the Project Manager commits it pushes.
 `threat-modeler` and `security-reviewer` also stay public
-(`PMD-20261012-002`; security-reviewer is to be private only for its P0
-repair, `PMD-20261108-002`), so `push_tm` and `push_sr` publish too; since
+(`PMD-20261012-002`; security-reviewer was private only for its P0
+repair, `PMD-20261108-002`, and is public again since 2026-11-10), so
+`push_tm` and `push_sr` publish too; since
 2026-11-08 every push step runs the publication gate first and refuses until
 it is installed. The P0 hold was lifted on 2026-11-10 (`PMD-20261110-003`),
 so `push_sr` is no longer held; security-reviewer is public, so it
-publishes. The current
-component backups are the P1 backup-and-checks script and the two P2
-owner sessions at the top of this runbook; the communications repository
+publishes. The P1
+backup-and-checks script completed on 2026-11-10 (threat-modeler is
+pushed); the remaining component backups are the owner choices in this
+runbook (XRV's change set and Beryllium's local-only branches); the communications repository
 was backed up on 2026-11-05.
 
 For any other helper run from `project-manager/`, add
@@ -1702,7 +1762,7 @@ The relevant local component commits are:
   `f213555` are contained in remote-tracking
   `origin/beryllium/k3-b0-bringup` through `k3-b3-bringup`; that grants no
   push, publication, or gate. The Project Manager has no push path for
-  Beryllium; the P1 script offers your `beryllium/mvp-m0` fast-forward. Retired candidate
+  Beryllium (the P1 script's former `beryllium/mvp-m0` step was removed on 2026-11-08). Retired candidate
   `beryllium/r8-h0-pmr-080` at `6e93461` stays local and unpushed by your
   decision (closed `PMR-090`), and `beryllium/r8-c-h0-pmr-081-v3` at
   `0d53120` is in private `origin` since the 2026-10-16 backup. The
@@ -1748,17 +1808,16 @@ The relevant local component commits are:
   owner decides what to do with it;
 - `communications` clean `main` is at `1f66802`, 0/0 with its private
   `origin/main` since your 2026-11-05 push; nothing is pending;
-- `threat-modeler` clean `main` is at `PMR-121` return `aba3350`, 0 behind
-  / 6 ahead of last-fetched public `origin/main` `c4126b6`. Remote backup
-  reaches only predecessor owner maintenance `c4126b6` (`PMR-028` closed;
-  includes `5bf6a4b` and `f4eb272`); the four PMR-120 commits `ca8fa3c`,
-  `bbbc534`, `71bca3f`, and `e6aed9f` and the two PMR-121 commits `c156c0a`
-  and `aba3350` are local-only and unpushed; the P1 script offers their
-  `push_tm` fast-forward, which publishes;
+- `threat-modeler` clean `main` is at `PMR-121` return `aba3350`, 0/0 with
+  public `origin/main` since your 2026-11-10 backup run pushed
+  `c4126b6..aba3350` (the four PMR-120 commits `ca8fa3c`, `bbbc534`,
+  `71bca3f`, and `e6aed9f` and the two PMR-121 commits `c156c0a` and
+  `aba3350`), which published them; nothing is pending;
 - `security-reviewer`: work `2bb4c98` and return `c2edac7` closed
   PMR-109/110; `PMR-111` is superseded; on 2026-11-08 your P0 `PMR-138`
   force push with lease made `main` `8055bec` 0/0 with its `origin`
-  (private for the repair), and no push is pending.
+  (then private for the repair; public again since the 2026-11-10
+  replacement, `PMD-20261110-002`), and no push is pending.
 
 The current helper's `push_fvr` path expects a remote named `backup`, while
 the restored formal-verification clone has only `origin`. It will not push
@@ -1781,8 +1840,8 @@ every push step: a push to a public remote is scanned and refused on a
 finding, or refused outright until the gate is installed; a passing push to
 a public repository still publishes. `beryllium-project/project-manager`, `threat-modeler`, and
 `security-reviewer` stay public by your decisions (`PMD-20261012-001`,
-`PMD-20261012-002`; security-reviewer private only for its P0 repair,
-`PMD-20261108-002`), so keep `--skip push_pm,push_tm,push_sr` unless you
+`PMD-20261012-002`; security-reviewer was private only for its P0 repair,
+`PMD-20261108-002`, and is public again since 2026-11-10), so keep `--skip push_pm,push_tm,push_sr` unless you
 intend to publish new commits there. Report its log path and result to the
 next Project Manager turn.
 

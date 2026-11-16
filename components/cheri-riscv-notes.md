@@ -51,8 +51,14 @@
   file and metadata times place the replacement on 2026-10-21 between
   06:25:09Z (the workbook's DASICS session record still saw `7f67154`) and
   08:06:13Z (`packed-refs`), with no fetch since 2026-09-29. The Project
-  Manager infers no cause, and the remote's current contents
-  are unknown. The responsible human answered `unresolved` on 2026-10-23;
+  Manager infers no cause. The human-run read-only remote check on `lx2`
+  at 2026-11-10T08:57:46Z (log
+  `../scratch/cheri-notes-remote-check-20261110T085746Z.log`) found the
+  remote holding only `refs/heads/main` at `888f658` and no tag, with
+  GitHub reporting it private and last pushed 2026-10-21T08:06:10Z; no
+  remote branch or tag then held `34a8b50` or `cd7dc81`
+  (`PMD-20261115-001`). The
+  checkout on `l1` is unchanged since the 2026-11-15 return. The responsible human answered `unresolved` on 2026-10-23;
   the `l1` copy, then the only known location of the three unpushed
   commits, now holds none of them (`PMD-20261025-001`). The human-run
   read-only check is in `../outbox/OWNER-RUNBOOK.md` "P1 CHERI-RISC-V notes
@@ -87,8 +93,9 @@
   superseded; `PMR-093` and `PMR-096` are withdrawn. As last recorded on
   `l1`, inactive `gim-inactive` preserved the old internal home, and private
   `origin/archive/gim-wiki` preserved complete Wiki history through
-  `cd7dc81`; the current checkout has neither, and the remote's current
-  contents are unknown. `PMD-20260928-001` selects a dedicated human-run
+  `cd7dc81`; the current checkout has neither, and the human-run remote
+  check of 2026-11-10 found no remote branch or tag holding it (only
+  `main` at `888f658`). `PMD-20260928-001` selects a dedicated human-run
   `outbox/pmr105-push.sh`: corrected preflight and execution verified active
   account `xjamesmorris`, private target, `ADMIN`, writer lock, exact
   `9a4c5ef -> 34a8b50`, three heads, zero tags, other-ref preservation, and
@@ -166,7 +173,8 @@ responsible-human D4 `approve_exact` for that exact set. PMR-104 completed:
 work `41e4125` commits exactly those thirteen paths and return `4deec95`
 records successful validation and a released reservation. The clean topic
 branch was privately backed up through `34a8b50` (last recorded; the
-remote's current contents are unknown); PMR-106 refreshes only the
+human-run remote check of 2026-11-10 found that branch gone from the
+remote); PMR-106 refreshes only the
 handoff at that same tip. PMR-105 is closed and its authorization consumed.
 Do not rerun its script, merge to `main`, publish, enable Pages, or infer a
 new source or D5 disposition.

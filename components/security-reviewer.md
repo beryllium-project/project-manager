@@ -41,9 +41,13 @@
   human-run `scratch/lx2-setup.sh` records `install` and `check` passing
   at 05:38:54Z (`PMD-20261023-001`); a session on `lx2` started before that
   install had to be restarted, because the stale hook denied its task
-  launches whatever arguments were passed. On `lx2` again since 2026-11-10
-  (`PMD-20261110-001`), the installed hook matches the repository source
-  and the human reported `check` done (not independently verified). Passing that
+  launches whatever arguments were passed. On `lx2`, canonical from
+  2026-11-10 to 2026-11-15 (`PMD-20261110-001`), the installed hook
+  matched the repository source, the human reported `check` done, and
+  the human's backup run logged it passing at 2026-11-10T08:57:46Z. On
+  `l1`, canonical again since 2026-11-15 (`PMD-20261115-001`), the hook
+  script matches the repository source and `check` has not run there
+  since 2026-10-25. Passing that
   triple explicitly remains harmless.
   Closed P3
   `PMR-123` asked the owner to repin all four profiles to `claude-opus-5.5` /
@@ -70,8 +74,10 @@
   `workspace://.publication-gate/P0-20261108-001.md`. Hold:
   no other push of this component until `PMR-138` closes. `PMR-111` is
   superseded; the `PMR-118` / `PMR-123` returns are verified after the
-  rewrite. Gate adoption is `PMR-141` (P1). **134th turn (2026-11-08):**
-  the repository is private for the repair (unreadable anonymously from
+  rewrite. Gate adoption is `PMR-141` (P1). **2026-11-10:** the GitHub
+  repository was replaced and is public again (`PMD-20261110-002`), and
+  the P0 hold is lifted (`PMD-20261110-003`). **134th turn (2026-11-08):**
+  the repository was private for the repair (unreadable anonymously from
   07:27:14Z; the gate still treats it as recorded public), the gate is
   installed, and the human-run owner session for `PMR-138` / `PMR-141` has
   run since 07:25:13Z, an active writer here. `PMR-151` (P3) asks the owner
@@ -240,7 +246,7 @@ git diff --check
   `PMR-110`; the responsible human released the session/reservation with the
   exact reply `"done"`.
 - Pushes remain owner-only. Since 2026-11-08 `main` is 0/0 with
-  `origin/main` (public until the containment, private for the repair); `PMR-111` is superseded, and the
+  `origin/main` (public until the containment, private for the repair, and public again since the 2026-11-10 replacement, `PMD-20261110-002`); `PMR-111` is superseded, and the
   P0 `PMR-138` force push with lease, run by the responsible human, landed
   `8055bec` (135th turn). The
   remote was created and first pushed on 2026-09-06 (`PMR-021` closed).

@@ -17,7 +17,8 @@
   `.github/copilot-instructions.md`, `planning/HANDOFF.md`,
   `planning/roadmap.md`, `LLM_POLICY_ALIGNMENT.md`. Since the owner-recorded
   2026-11-05 cut-over, development is on `main` (checked out, clean, 0/0
-  with the private `origin` on 2026-11-08); the earlier note that `main` was
+  with the private `origin` on 2026-11-08; since 2026-11-10 the planning
+  session works on checked-out `beryllium/mvp-s3d-plan`); the earlier note that `main` was
   an unchecked-out placeholder with generic instructions no longer applies
 - **GitHub repositories:** the canonical `origin` is the private
   `beryllium-project/beryllium-hypervisor-internal` (owner record
@@ -182,8 +183,16 @@
   Copilot session-state directory are retained unrepaired; they were
   prunable on `l1`, were not prunable on `lx2`, where their directories
   existed, were prunable on `l1` again from 2026-10-25, and on `lx2` on
-  2026-11-10 are no longer listed by `git worktree list` (disposition
-  unknown; `PMD-20261110-001`). `PMR-133` is closed: on `beryllium/k3-b7-bringup` and, since `PMR-134`, on
+  2026-11-10 and on `l1` on 2026-11-15 are no longer listed by
+  `git worktree list` (disposition unknown; `PMD-20261110-001`,
+  `PMD-20261115-001`). On 2026-11-15 on `l1`, with a Beryllium planning
+  session running there by the responsible human's answer, lock-free
+  `state` shows HEAD `51179011` on `beryllium/mvp-s3d-plan` with two
+  modified tracked files at 23:41Z and clean `41e99b42` by
+  2026-11-16T00:03Z, and `quiescence` lists new clean worktrees
+  `worktrees/beryllium-hypervisor/cheri-integration` and `release-step-6`
+  beside `m10` and `m10-plan`, each dirty with one entry; reconciliation
+  waits until the session ends. `PMR-133` is closed: on `beryllium/k3-b7-bringup` and, since `PMR-134`, on
   the development branch, `## Project Manager tasking` is again the first
   level-two section, and the owner reports `--tasking-contract` passing;
   the owner reports that the other 21 local branches that contain

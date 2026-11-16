@@ -192,9 +192,13 @@ was replaced by a logged install whose `check` passed every line
 (`PMD-20261023-001`). On `l1` the responsible human reported the install
 done on 2026-10-13; its script was modified afterwards, and `check` has
 not been re-run since the 2026-10-25 return (`PMD-20261025-001`). On
-`lx2`, canonical again since 2026-11-10, the installed hook matches the
-repository source and the human reported `check` done
-(`PMD-20261110-001`; `HANDOFF.md` records the current status). The
+`lx2`, canonical from 2026-11-10 to 2026-11-15, the installed hook matched
+the repository source, the human reported `check` done, and the human's
+backup run logged it passing at 2026-11-10T08:57:46Z
+(`PMD-20261110-001`). On `l1`, canonical again since 2026-11-15, the
+installed hook script matches the repository source and `check` has not
+been re-run there since 2026-10-25 (`PMD-20261115-001`; `HANDOFF.md`
+records the current status). The
 Project Manager reads such logs but did not run either mode against real
 user configuration or establish
 install-time session state. User-level hook state is per workstation
@@ -512,7 +516,7 @@ bash ./scripts/owner-actions.sh --plan            # read-only: reachability, out
 bash ./scripts/owner-actions.sh                   # review, then y/N per push, then fetch + restart snapshot
 bash ./scripts/owner-actions.sh --yes             # same without prompts (a dirty worktree is still skipped)
 bash ./scripts/owner-actions.sh --apply-edits     # also: the exact recorded owner-side edits (outbox/owner-edits/), diff, y/N, commit in the component
-bash ./scripts/owner-actions.sh --only files_search --files-search --files-root /mnt/backup   # only: read-only retained-artifact search; skips GitHub/push preflight
+bash ./scripts/owner-actions.sh --only files_search --files-search --files-root <dir>   # only: read-only retained-artifact search; skips GitHub/push preflight
 bash ./scripts/owner-actions.sh --fvr-backup      # also: create beryllium-project/formal-verification-research (private), add remote backup, push -u backup main
 bash ./scripts/owner-actions.sh --sr-backup       # also: create beryllium-project/security-reviewer (private), add remote origin, push -u origin main (PMR-021)
 bash ./scripts/owner-actions.sh --helium-branches --helium-only helium-te-fv,helium-te-h7-approved
