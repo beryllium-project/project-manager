@@ -31,7 +31,21 @@
   `threat-model-review` step is now same-model.
 - **Local instructions to read first:** `.github/copilot-instructions.md`,
   `AGENT-INTERFACE.md`, `HANDOFF.md`, `RESEARCH-SOURCES.md`
-- **Observed state:** clean local `main` at `PMR-121` return
+- **Observed state (2026-11-16, 149th turn):** clean `main` at addendum
+  commit `819f3515e705a09877bff4f994980379f5eea481`, 1 ahead of
+  `origin/main` `d51833d` and unpushed, over `PMR-142` return
+  `d51833db0acf010e3400d3d3883fbe810a5f1a13` and work
+  `e59051fe58895302b641dacd82817fa34f6d5a1b`, which the responsible human
+  pushed (answer `mine`); the gate's live audit of the public repository
+  passes (316 items). `PMR-142` is verified and closed: the
+  `## Publication gate` section is in the instructions, interface, and
+  maintainer profile, whose allowed commands admit the gate commands; the
+  orchestrator gives them to the human; the handoff calls `origin` public.
+  The addendum proposes `PMR-159` (P1, the responsible human's decision on
+  the `private`-labelled packages in the public repository), `PMR-160`
+  (P3, superseding delivery records in the paused package after it), and
+  `PMR-161` (P3, a runtime skill-loading probe).
+- **Earlier observed state:** clean local `main` at `PMR-121` return
   `aba335079e437a9a9b1643a0d9d5d8e20fce59f5`, over work `c156c0a0` and
   corrected PMR-120 return `e6aed9fa`, 0 behind / 0 ahead of
   `origin/main` since the responsible human's backup run on `lx2` pushed
@@ -131,7 +145,10 @@ git diff --check
 
 ## What the Project Manager may request
 
-`PMR-142` (P1, `PMD-20261108-001`): adopt the project-wide publication gate:
+`PMR-159` (P1, blocked on the responsible human's decision), `PMR-160`
+(P3, after it), and `PMR-161` (P3): the follow-ups from the `PMR-142`
+addendum (see Observed state). Closed 2026-11-16: `PMR-142`
+(`PMD-20261108-001`): adopt the project-wide publication gate:
 a `Publication gate` instruction section, the trigger phrase `check
 publication gate`, the gate command among the allowed commands, and a
 contract test, returned without pushing. The repository is public; its six

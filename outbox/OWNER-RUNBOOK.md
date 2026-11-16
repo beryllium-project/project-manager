@@ -402,19 +402,51 @@ remote-tracking refs; if the remote still holds the earlier branches, they
 then appear as remote-tracking refs. The Project Manager never fetches,
 clones, copies, or recovers a repository.
 
+## P1 PMR-159: threat-modeler's private-labelled packages (your decision)
+
+Why: threat-modeler's three threat-model packages
+(`models/TM-20260901-001-helium-te-poc/`,
+`models/TM-20260904-001-helium-te-poc-fable51/`, and
+`models/TM-20260911-001-helium-te-poc-astra/`) record `Distribution:
+private`, and its `THREAT-MODEL-RUN-COMPARISON-20260906.md` records
+`Handling: private`, yet all four are in the public `origin` history. Your
+2026-10-12 keep-public decision (`PMD-20261012-002`) left open whether such
+content should stay. The owner raised this in its `PMR-142` addendum
+(`819f351`). The labels are the component's own conservative
+classification; actual sensitivity is not established.
+
+Tell the Project Manager one choice for each part:
+
+1. Already published: keep public as is; stop carrying it in the public
+   tree from now on (history still serves it); or contain it (private
+   visibility, history rewrite, or cache purge, each your own action,
+   which the Project Manager records and checks with the gate).
+2. Future engagements: keep pushing packages to the public repository
+   (then `private` records approval state, not confidentiality); keep
+   packages off the public remote, for example in a separate private
+   repository; or make this repository private.
+
+Say so if any labelled item is a real disclosure; it then becomes P0.
+Until you decide, the owner notes that you may hold new threat-model
+engagements and package pushes (the run is already paused); the Project
+Manager sets no hold. After your decision, a
+threat-modeler owner session aligns its rules under `PMR-159`, then
+`PMR-160` corrects the paused package's delivery records.
+
 ## P1-P4 publication-gate adoption (`PMR-141`..`PMR-150`)
 
-**2026-11-16 (148th turn):** security-reviewer's `PMR-141` (owner commit
-`68f4379`) and `PMR-151` (`015c561`) are verified and closed; threat-modeler
-`PMR-142`, below, is the remaining P1.
+**2026-11-16 (149th turn):** threat-modeler's `PMR-142` (work `e59051f`,
+return `d51833d`, both pushed by you) is verified and closed; its
+follow-ups are `PMR-159`, `PMR-160`, and `PMR-161` (sections below).
+**148th turn:** security-reviewer's `PMR-141` (owner commit `68f4379`) and
+`PMR-151` (`015c561`) are verified and closed.
 
 Each component adds a short `Publication gate` instruction section, the
 trigger phrase `check publication gate`, the gate command among its allowed
 commands, and a contract test, then returns without pushing. Order: P1
-security-reviewer (`PMR-141` with `PMR-151`, both closed 2026-11-16) and threat-modeler
-(`PMR-142`, a direct human-started session as for `PMR-121`, which also
-corrects its handoff's description of the public `origin` as a private
-backup); P2 Beryllium (`PMR-143`, with `PMR-157`), provenance-review
+security-reviewer (`PMR-141` with `PMR-151`) and threat-modeler (`PMR-142`,
+which also corrected its handoff's description of the public `origin`),
+all closed 2026-11-16; P2 Beryllium (`PMR-143`, with `PMR-157`), provenance-review
 (`PMR-144`, a direct session that may also take `PMR-122`), Helium
 (`PMR-145`; otherwise parked, but its `public` remote
 makes it public-bound), and XRV (`PMR-146`, after its change set is
@@ -425,16 +457,12 @@ committed); P3 analysis-workbook (`PMR-147`) and communications
 request is raised for it now; its startup re-adoption is `PMR-158`. Until a component adopts, `owner-actions.sh` and the global
 pre-push hook, installed since 2026-11-08T07:25:02Z, gate its public pushes.
 
-Threat-modeler and provenance-review have not adopted the tasking resolver
-(parked `PMR-064` / `PMR-117`; open `PMR-066`), so their requests use the
-direct-carry exception described under "P3 CRQ-004 single-model SOP
-alignment": confirm the component is clean and no other session is active
-there, then start, from the workspace root:
-
-```sh
-cd /home/jmorris/src/beryllium-project/threat-modeler
-copilot --no-auto-update --yolo --model claude-opus-5.5 --reasoning-effort max --context long_context -i "Carry Project Manager request PMR-142 under this repository's own rules. Read its row in /home/jmorris/src/beryllium-project/project-manager/outbox/component-requests.md with read-only file tools and run no parent or sibling command. Do only that request, validate with this repository's own tests, commit locally, append the owner return to HANDOFF.md using /home/jmorris/src/beryllium-project/project-manager/templates/owner-return.md, and do not push."
-```
+Provenance-review has not adopted the tasking resolver (open `PMR-066`), so
+its request uses the direct-carry exception described under "P3 CRQ-004
+single-model SOP alignment": confirm the component is clean and no other
+session is active there, then start, from the workspace root (the
+threat-modeler `PMR-142` session used the same route and has returned; it
+may still be open):
 
 ```sh
 cd /home/jmorris/src/beryllium-project/provenance-review
@@ -560,6 +588,32 @@ Tell it which local-only branches to back up to the private `origin`
 (default: all except `6e93461f`, unless you revisit that decision), with no
 force push, tag, or merge into the development branch. The Project Manager
 writes nothing in Beryllium, and no Project Manager gate follows.
+
+## P3 PMR-160: threat-modeler paused-package delivery records
+
+After you decide `PMR-159`, a threat-modeler owner session appends
+superseding records to paused `models/TM-20260911-001-helium-te-poc-astra/`
+so its delivery wording no longer calls `origin` private, without
+resuming the run or changing its analytical baseline. Nothing to do
+until `PMR-159` is decided.
+
+## P3 PMR-161: threat-modeler skill-loading probe
+
+Why: the new `Publication gate` sections assume both threat-modeler
+profiles can load the user-level `beryllium-publication-gate` skill, but
+neither declares a skill tool, and static tests cannot show runtime tool
+access. In two fresh sessions, say `check publication gate` and note
+whether each loads the skill (the maintainer then runs the gate's
+read-only `check`; the orchestrator only gives you the command):
+
+```sh
+cd /home/jmorris/src/beryllium-project/threat-modeler && copilot --model claude-opus-5.5 --reasoning-effort max --context long_context --agent threat-model-maintainer
+cd /home/jmorris/src/beryllium-project/threat-modeler && copilot --model claude-opus-5.5 --reasoning-effort max --context long_context --agent threat-modeler
+```
+
+Tell the Project Manager what each did. If either cannot load the skill, a
+threat-modeler owner session chooses under `PMR-161` between declaring the
+needed tool and reading the installed skill file directly.
 
 ## P3 PMR-158: CHERI notes startup re-adoption
 
@@ -1751,7 +1805,9 @@ so `push_sr` is no longer held; security-reviewer is public, so it
 publishes. The P1
 backup-and-checks script completed on 2026-11-10 (threat-modeler is
 pushed); the remaining component backups are the owner choices in this
-runbook (XRV's change set and Beryllium's local-only branches); the communications repository
+runbook (XRV's change set, Beryllium's local-only branches, and
+threat-modeler's unpushed `PMR-142` addendum `819f351`, whose push
+publishes it); the communications repository
 was backed up on 2026-11-05.
 
 For any other helper run from `project-manager/`, add
@@ -1875,11 +1931,11 @@ The relevant local component commits are:
   owner decides what to do with it;
 - `communications` clean `main` is at `1f66802`, 0/0 with its private
   `origin/main` since your 2026-11-05 push; nothing is pending;
-- `threat-modeler` clean `main` is at `PMR-121` return `aba3350`, 0/0 with
-  public `origin/main` since your 2026-11-10 backup run pushed
-  `c4126b6..aba3350` (the four PMR-120 commits `ca8fa3c`, `bbbc534`,
-  `71bca3f`, and `e6aed9f` and the two PMR-121 commits `c156c0a` and
-  `aba3350`), which published them; nothing is pending;
+- `threat-modeler` clean `main` is at `PMR-142` addendum `819f351`, 1
+  ahead of public `origin/main` `d51833d` (2026-11-16): you pushed
+  `PMR-142` work `e59051f` and return `d51833d`, which published them,
+  after your 2026-11-10 backup run pushed `c4126b6..aba3350`; pushing the
+  addendum publishes it and is your choice;
 - `security-reviewer`: work `2bb4c98` and return `c2edac7` closed
   PMR-109/110; `PMR-111` is superseded; on 2026-11-08 your P0 `PMR-138`
   force push with lease made `main` `8055bec` 0/0 with its `origin`
