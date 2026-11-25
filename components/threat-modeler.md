@@ -31,8 +31,26 @@
   `threat-model-review` step is now same-model.
 - **Local instructions to read first:** `.github/copilot-instructions.md`,
   `AGENT-INTERFACE.md`, `HANDOFF.md`, `RESEARCH-SOURCES.md`
-- **Observed state (2026-11-16, 149th turn; re-observed unchanged in the
-  150th turn at 21:15Z):** clean `main` at addendum
+- **Observed state (2026-11-25T08:29Z, 151st turn):** clean `main` at
+  `PMR-160` return `21d8cc2eb265ea2a7194d2ba48dbe5f46fe91b49`, 0 behind /
+  0 ahead of `origin/main`. Over addendum `819f351`, the owner's direct
+  session added `PMR-159` work `c9c5761` and return `51764ef` (package
+  distribution records approval state, not confidentiality, across the
+  instructions, interface, README, skill, both user-facing profiles, and
+  templates) and `PMR-160` work `d33d5d1` and return `21d8cc2`
+  (superseding delivery records `ACTIVITY-019` and `ACTIVITY-029` in the
+  paused package, which stays `Paused` and `Distribution: private`);
+  owner-reported validation 352 passed, 0 failed. The responsible human's
+  `owner-actions.sh --only review,push_tm` run at 2026-11-25T00:23:52Z
+  pushed the five commits `d51833d..21d8cc2` after the gate passed (34
+  items; log
+  `../scratch/owner-actions/owner-actions-20261125T002352Z.log`), which
+  published them; the gate's live audit of the public repository passes
+  (349 items). `PMR-159` and `PMR-160` are verified and closed; `PMR-161`
+  (runtime skill-loading probe) stays open. No Copilot session was
+  running there at 08:33Z.
+- **Earlier observed state (2026-11-16, 149th turn; re-observed unchanged
+  in the 150th turn at 21:15Z):** clean `main` at addendum
   commit `819f3515e705a09877bff4f994980379f5eea481`, 1 ahead of
   `origin/main` `d51833d` and unpushed, over `PMR-142` return
   `d51833db0acf010e3400d3d3883fbe810a5f1a13` and work
@@ -148,10 +166,13 @@ git diff --check
 
 ## What the Project Manager may request
 
-`PMR-159` (P2; decided 2026-11-16 by `PMD-20261116-002`: all threat-model
-content public, so the owner aligns its rules), `PMR-160` (P3, now
-unblocked), and `PMR-161` (P3): the follow-ups from the `PMR-142`
-addendum (see Observed state). Closed 2026-11-16: `PMR-142`
+`PMR-161` (P3): the runtime skill-loading probe from the `PMR-142`
+addendum; the responsible human runs it in two fresh sessions. Closed
+2026-11-25 (151st turn): `PMR-159` (decided 2026-11-16 by
+`PMD-20261116-002`: all threat-model content public; the owner aligned
+its rules at `c9c5761`) and `PMR-160` (superseding delivery records in
+the paused package at `d33d5d1`), both pushed by the responsible human
+(see Observed state). Closed 2026-11-16: `PMR-142`
 (`PMD-20261108-001`): adopt the project-wide publication gate:
 a `Publication gate` instruction section, the trigger phrase `check
 publication gate`, the gate command among the allowed commands, and a

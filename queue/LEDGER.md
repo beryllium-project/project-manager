@@ -197,3 +197,24 @@ as `PMR-052..PMR-054`. `PMR-055` asks the workbook maintainer to mirror
 current `OPEN-003`, including the already-superseded `OPEN-001` row's stale
 `Open` status. The queue remains read-only to the Project Manager and no
 source disposition or human gate is inferred.
+
+## Source-identity divergence note - 2026-11-25
+
+Observed on 2026-11-25 (`PMD-20261125-003`): analysis-workbook is checked
+out on `main` at `88b4e3a`, whose `outbox/pm-queue.md` holds `PMQ-001`..
+`PMQ-051`. Its `PMQ-034`..`PMQ-051` are eighteen pointers raised on
+2026-11-24 by session `AWB-20261124-001` (status `unconfirmed`). They
+reuse identifiers that this ledger already holds as `PML-0035`..
+`PML-0052` for other sources, pulled from the workbook's research line
+(`624ce26` on `research/AWB-20261105-003-venue-landscape`). The
+checked-out queue also lacks `PMQ-052`..`PMQ-137`, so
+`scripts/pull-queues.sh check` fails for `PML-0053`..`PML-0138`.
+
+Ledger rows `PML-0035`..`PML-0138` keep their recorded sources and
+dispositions; nothing here is reversed, renumbered, or reused. The
+eighteen `AWB-20261124-001` pointers have no ledger row, triage, or
+route, although `pull-queues.sh list` and `summary`, which match by
+identifier only, show them against `PML-0035`..`PML-0052`. They receive
+new `PML-NNNN` rows under the identifiers the workbook owner reissues
+through `PMR-163`. Until `pull-queues.sh check` passes, the Project
+Manager applies no status edit to the workbook queue.

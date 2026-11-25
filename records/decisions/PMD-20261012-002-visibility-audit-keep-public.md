@@ -8,7 +8,8 @@
   `beryllium-project/provenance-review`, and `beryllium-project/helium-te-poc`
   only
 - **Superseded by:** `PMD-20261116-002` (only the open question for
-  `beryllium-project/threat-modeler`)
+  `beryllium-project/threat-modeler`); `PMD-20261125-002` (only the open
+  question for the two already-public provenance-review packages)
 
 ## Scope
 

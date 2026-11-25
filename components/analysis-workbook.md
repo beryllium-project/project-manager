@@ -67,7 +67,30 @@
   checkout's `origin` is the private
   `beryllium-project/analysis-workbook-private`; the former `lx2` copy
   under `~/src/l1/src` is absent.
-- **Observed state:** on `l1` at 2026-10-25T22:38Z (`PMD-20261025-001`),
+- **Observed state:** on `l1` at 2026-11-25T08:25Z (151st turn;
+  `PMD-20261125-003`), maintained inspection observes clean `main` checked
+  out at `88b4e3ad` ("analysis: assess Copy Fail against CHERI and Linux
+  VBS"), 1 ahead of and 0 behind last-fetched `origin/main` `4cf44d0`; the
+  commit is on `main` only and on no remote. It adds the complete private
+  direct-human session `AWB-20261124-001` (CopyFail page-cache corruption
+  under purecap CHERI and Linux VBS; Q-001 at Medium confidence; analysis,
+  not a decision) and eighteen `unconfirmed` queue pointers numbered
+  `PMQ-034`..`PMQ-051` (`DISC-034`..`DISC-051`). Those identifiers are
+  already used for other sources on the research line, last observed
+  checked out on 2026-11-16 as `research/AWB-20261105-003-venue-landscape`
+  at `624ce26` (0 / 0 with the private `origin`), which holds
+  `PMQ-001`..`PMQ-137` as ledgered. New local branches without an
+  upstream: `analysis/supervisor-domains-v09-private` and
+  `integration/all-work-private`, both at `2bee8203` ("analysis: review
+  Supervisor Domains v0.9 for M12 intake", which contains `624ce26`), and
+  `public-candidate/analysis-workbook-framework` at `2bf48991`
+  ("framework: prepare clean-history Beryllium reference candidate", which
+  does not contain `4cf44d0`). The Project Manager read no file on any
+  branch but `main`. `pull-queues.sh check` fails (86 ledgered rows
+  absent, eighteen identifiers reused); P1 `PMR-163` asks the owner to
+  resolve it, and until then no workbook queue row is triaged or edited.
+  No Copilot session was running in the checkout at 08:33Z.
+  Earlier, on `l1` at 2026-10-25T22:38Z (`PMD-20261025-001`),
   maintained inspection observes clean local branch
   `analysis/mpt-core-vs-extension-private` checked out at `add42644`
   ("AWB-20261023-001: record the push of the session branch to private
@@ -357,11 +380,20 @@ git diff --check
 
 ## What the Project Manager may request
 
+`PMR-163` (P1, `PMD-20261125-003`): resolve the queue identifier
+collision between `main` and the research line under the component's own
+identifier and append-only rules, bring the queue onto one checked-out
+line that carries every earlier row, and return the old-to-new mapping
+without pushing. Owner-only, in a human-started owner session; the
+Project Manager carries nothing and the hidden owner is not dispatched.
+
 `PMR-147` (P3, `PMD-20261108-001`): adopt the project-wide publication gate:
 a `Publication gate` instruction section, the trigger phrase `check
 publication gate`, the gate command among the allowed commands, and a
 contract test, returned without pushing. Housekeeping until publication is
-planned; the push-disabled `public` remote stays disabled.
+planned; the push-disabled `public` remote stays disabled. Sequenced after
+`PMR-163` since 2026-11-25, so that the adoption lands on the line that
+carries the queue.
 
 A new analysis session on a named aspect and, only after `PMR-052` and
 `PMR-053` return, the bounded cap-talk follow-up inquiry under `PMR-054`.

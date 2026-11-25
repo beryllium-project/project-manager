@@ -8,22 +8,25 @@
   this component; it has no queue and no source index for routed pointers
 - **Agents:** `provenance-review` (user-invocable orchestrator),
   `provenance-code-lineage` and `provenance-research` (write-disabled
-  specialists); skill `provenance-analysis`. At `9bfbab3` all three profiles
-  pin superseded `gpt-5.6-sol` in front matter only; no instruction, README,
-  handoff, or test text names a model, effort, or context tier, and no
-  standing different-model, scope-review, or deep-security-review
-  requirement was found. `PMD-20261006-001` routes the `claude-opus-5.5` /
-  `max` / `long_context` repin as open P3 `PMR-122`
+  specialists); skill `provenance-analysis`. All three profiles pin
+  `claude-opus-5.5`, with `max` / `long_context` invocation defaults;
+  `PMR-122` (work `22ba536`, shared return `5238a90`, both public) closed
+  on 2026-11-25. Tasking startup `PMR-066` stays separate; no hidden owner
+  exists.
 - **Local instructions to read first:** `.github/copilot-instructions.md`,
   `HANDOFF.md`, `RESEARCH-SOURCES.md`
-- **Observed state:** clean `main` at `9bfbab3`, synchronized with
-  `origin/main` as of the last fetch. The repository
-  `beryllium-project/provenance-review` is public, and on 2026-10-12 the
-  responsible human chose to keep it public (`PMD-20261012-002`). The owner
-  added a stack-type FAQ note
-  in `DOCUMENTATION-NOTES.md`. `PMD-20260914-003` keeps this independent
-  provenance component separate; its future organization placement is not
-  yet decided
+- **Observed state (2026-11-25T08:29Z, 151st turn):** clean `main` at
+  `b249346`, 3 ahead and 0 behind last-fetched public `origin/main`
+  `5238a90`; no Copilot session was running there at 08:33Z.
+  The `PMD-20261125-001` inventory checkpoint `535a591` and addenda
+  `5b2ef38` and `b249346` are local and unpushed; the gate's read-only
+  `check` of that range passes (10 items), which is not approval to
+  publish it. The public view passed the gate audit (189 items).
+  `PMR-144` and `PMR-122` are verified and closed. `PMD-20261012-002`
+  keeps the repository public; `PMD-20261125-002` leaves the two published
+  packages as is and records the conditional policy for future packages. No
+  approval to publish the return commits. `PMD-20260914-003` keeps this
+  component separate; future organization placement remains undecided.
 
 ## Role
 
@@ -40,10 +43,14 @@ iteration, and publication-preparation evidence.
 - After `PMR-066`, the exact read-only Project Manager tasking resolver is a
   single startup-discovery exception outside a provenance package. It is not
   target execution and grants no other sibling command.
-- Uses only its maintained scripts: `scripts/new-review.sh` to scaffold,
+- Uses its maintained scripts: `scripts/new-review.sh` to scaffold,
   `scripts/git-readonly.sh` to inspect a component,
   `scripts/render-review.py` to render HTML, and
   `scripts/validate-review.sh` plus `tests/validate-agent.sh` to validate.
+- Ordinary sessions may run the two publication-gate commands below over
+  their own repository. The orchestrator gives the commands to the human;
+  it and its specialists do not push. A push to public `origin` publishes
+  regardless of the package's `Distribution` classification.
 - Review packages default to private. Publication, licensing, and sign-off are
   separate human gates that the component never grants or records as granted.
 - Has an `inbox/` for user-supplied material and no outbound queue.
@@ -57,21 +64,29 @@ bash ./tests/validate-agent.sh
 bash ./scripts/validate-review.sh reviews/PRV-YYYYMMDD-NNN-short-name
 python3 ./scripts/render-review.py --check reviews/PRV-YYYYMMDD-NNN-short-name
 git diff --check
+# Gate before a public push. Audit all fetched refs before public creation or visibility change.
+python3 -I -B ~/.config/beryllium/publication-gate/bin/publication-gate check --repo . --remote origin
+python3 -I -B ~/.config/beryllium/publication-gate/bin/publication-gate audit --repo . --all-refs
 ```
 
 ## What the Project Manager may request
 
-`PMR-144` (P2, `PMD-20261108-001`): adopt the project-wide publication gate:
-a `Publication gate` instruction section, the trigger phrase `check
-publication gate`, the gate command among the allowed commands, and a
-contract test, returned without pushing. The repository is public; `PMR-066`
-and `PMR-122` stay separate unless selected together.
+`PMR-162` (P2, `PMD-20261125-002`): owner-only alignment of provenance
+publication wording and contract tests. The two already-public packages
+stay as is; future public pushes need the publication gate and the
+responsible human's explicit same-turn confirmation for that push. No
+existing package or checklist edit, promotion, clearance, or push. The
+request is committed and generated tasking is current since the 151st
+turn. Confirm the component is clean and idle, then use the direct
+command in `../outbox/OWNER-RUNBOOK.md`.
+
+Closed 2026-11-25 (151st turn): publication-gate adoption `PMR-144`
+(work `03bf55e`) and profile pins `PMR-122` (work `22ba536`), both
+verified at the shared public return `5238a90`.
 
 A new aspect review, an iteration of an existing review, or registration of
 `project-manager/` in its `RESEARCH-SOURCES.md` if that component chooses to
 cite Project Manager records. `PMR-066` asks the orchestrator to map
 `check Project Manager tasking` to the exact fail-closed resolver without
-session-history fallback. `PMR-122` is the owner-only single-model profile
-repin under `PMD-20261006-001`; it changes no review package. `PMR-066`
-stays separate. The direct PMR-122 session neither performs it nor runs the
-parent tasking resolver.
+session-history fallback. `PMR-066` stays separate; the direct `PMR-162` session neither
+performs it nor runs the parent tasking resolver.

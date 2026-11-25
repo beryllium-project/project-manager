@@ -501,7 +501,7 @@ current_sot_sha=$(sha256sum "$repository_root/../SOT.md" | awk '{ print $1 }')
 require_text "$repository_root/outbox/tasking/threat-modeler.md" \
     "**Global startup/status SHA-256:** \`$current_sot_sha\`"
 require_text "$repository_root/../COMPONENTS.md" \
-    'threat-modeler/` | Ignored canonical direct checkout | 2026-11-16T20:51Z on `l1`: clean `main` at addendum commit `819f3515e705a09877bff4f994980379f5eea481`'
+    'threat-modeler/` | Ignored canonical direct checkout | 2026-11-25T08:29Z on `l1`: clean `main` at `21d8cc2eb265ea2a7194d2ba48dbe5f46fe91b49`'
 refute_pattern "$owner_session" '--(prompt|add-dir)([ =]|$)'
 refute_pattern "$owner_session" 'exec .* -p([ =]|$)'
 
