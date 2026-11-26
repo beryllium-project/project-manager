@@ -25,6 +25,50 @@ bash "${PWD%/*}/project-manager/scripts/project-tasking.sh" resolve .
 
 The command fails rather than showing stale or unreachable tasking.
 
+## Prepared owner batch: say `run the batch` (`PMD-20261126-002`)
+
+On 2026-11-26 you said exactly `"there's a lot of busywork for me with
+all of this, can you just automate it and get it done?"`. The Project
+Manager can take the routine owner sessions off you, but your rules make
+those sessions yours to start, and you were not available when it asked
+whether your request changes that. So it prepared the batch below and
+started nothing.
+
+**To run it, say `run the batch` to the Project Manager.** That is all.
+The Project Manager then rechecks that each component is clean and idle,
+starts the owner sessions itself, one at a time in each repository
+(local commits only, pushing blocked, `claude-opus-5.5` / `max` /
+`long_context`), checks each result against the component's handoff and
+commits, and closes what is verified. Your yes covers this batch only.
+It sets aside, for this batch, the notes on `PMR-066`, `PMR-158`,
+`PMR-161`, `PMR-162`, and `PMR-165` that say you start the session or
+run the probe.
+
+| Component | Requests | Starting commit |
+| --- | --- | --- |
+| provenance-review | `PMR-162`, then `PMR-066` in a second, separate session | `b249346` |
+| threat-modeler | `PMR-161` (two short probe sessions, one per profile; they change nothing) | `21d8cc2` |
+| cheri-riscv-notes | `PMR-158`, and a proposal for `PMR-165` | `888f658` |
+| communications | `PMR-148` | `1f66802` |
+
+What to know before you say it:
+
+- The sessions would run without you watching. Pushing would be blocked
+  by rules that match command text, which is not a sandbox, and two of
+  the four repositories have public remotes. The Project Manager would
+  add a Git-level push block if its test of one passes, and confirm
+  afterwards that no remote-tracking ref moved.
+- Every result would be a local commit after the starting commit above,
+  so it could be discarded.
+- No push is part of it. `push both` still confirms the two coordination
+  pushes, and each public component push needs your own confirmation.
+- `PMR-165` yields a proposal only; recording any reference needs your D4
+  approval.
+
+If you would rather run any of these yourself, the per-request sections
+and the launch table below are unchanged. Making this automation standing
+is a separate yes.
+
 ## P0 publication-safety hold and remediation (`PMD-20261108-001`) — closed
 
 **2026-11-10: closed, and the hold is lifted** (`PMD-20261110-003`). The
@@ -402,7 +446,18 @@ remote-tracking refs; if the remote still holds the earlier branches, they
 then appear as remote-tracking refs. The Project Manager never fetches,
 clones, copies, or recovers a repository.
 
-## P1 Back up the analysis-workbook (no PMR)
+## P1 Back up the analysis-workbook (no PMR) — done 2026-11-26
+
+**Done (153rd turn).** Your helper run, started at 2026-11-26T04:12:35Z,
+pushed `main` (57 commits, `4cf44d0..2a44ecb`) to the private `origin`
+and verified it; `main` is 0/0 with `origin/main`. The log is
+`scratch/owner-actions/owner-actions-20261126T041235Z.log`.
+
+To back up the coordination repositories, say `push both` to the Project
+Manager; no command is needed. The optional checkout step is in "P3
+Workbook checkout branch" below.
+
+Earlier text:
 
 Why: the workbook's `main` is 57 commits ahead of its private `origin`.
 The Supervisor Domains v0.9 review (`2bee820`), the CopyFail session
@@ -757,6 +812,21 @@ Tell it which local-only branches to back up to the private `origin`
 (default: all except `6e93461f`, unless you revisit that decision), with no
 force push, tag, or merge into the development branch. The Project Manager
 writes nothing in Beryllium, and no Project Manager gate follows.
+
+## P3 Workbook checkout branch (no PMR): optional
+
+Your choice: switch the workbook's checkout to `main`. Why: the checkout
+is on `integration/all-work-private`, which has no upstream, while the
+backup helper pushes `main`. Both name the same commit today, so the
+switch changes no file. Afterwards a later backup is the one helper
+command again, and the Project Manager can apply the two pending queue
+status edits (`PMQ-053` and `PMQ-054`, both `duplicate`). Without the
+switch, each later backup needs `main` fast-forwarded first. Run it only
+when no workbook session is open:
+
+```sh
+git -C /home/jmorris/src/beryllium-project/analysis-workbook switch main
+```
 
 ## P3 PMR-161: threat-modeler skill-loading probe
 
@@ -1542,6 +1612,7 @@ Project Manager carry. Generic fleet agents cannot run any of these writes.
 | `PMR-068`, `PMR-113` | P4 | `bash ./project-manager/scripts/owner-session.sh launch helium-te-poc PMR-068 PMR-113` | Parked; preserve frozen refs and gates. |
 | `PMR-070`, `PMR-116` | P3 | `bash ./project-manager/scripts/owner-session.sh launch osr-claude PMR-070 PMR-116`; answer the component's ask-first gate before writing | Packet preloaded; never open `restricted-microsoft`. |
 | `PMR-107`, `PMR-137`, `PMR-154`, `PMR-164` | P3 | `bash ./project-manager/scripts/owner-session.sh launch osr-claude PMR-107 PMR-137 PMR-154 PMR-164`, only after you approve the ask-first OS-security session (see "P3 PMR-107, PMR-137, PMR-154, and PMR-164: OS-security pointer triage" above) | OS-security owner must decide the fifty-eight pointers (two are private decks) under its own source/redistribution rules. Do not combine with PMR-070/116 or treat this as class-2 carry. Unblocked on 2026-11-26, when `PMR-163` closed. |
+| `PMR-148` | P3 | `bash ./project-manager/scripts/owner-session.sh launch communications PMR-148` | Packet preloaded for gate adoption in the private communications repository; every push and submission stays yours. |
 | `PMR-141`, `PMR-151` | - | **Closed 2026-11-16 — do not launch.** | Gate adoption (`68f4379`) and the pinned launch lines (`015c561`) are verified and pushed. `PMR-118` and `PMR-123` closed on 2026-11-08 (verified at `8055bec`). |
 
 Do not paste a follow-up phrase. Every ordinary generated packet includes exact
@@ -1845,17 +1916,17 @@ at work `9d76048` / return `e6c8aad`. Final PMR-063 work `62bd071` / return
   owner session only when device-domain work is authorized or the CAP+TE
   trigger is reviewed. They authorize nothing.
 - **P3 PMR-085:** analysis-workbook `main` (synchronized at `3c9d2a3`,
-  now `4cf44d0` on both the private `origin` and `public`) contains the exact predecessor range through `ea72522`. Reconcile who
+  now `2a44ecb` on the private `origin` (since 2026-11-26) and `4cf44d0` on `public`) contains the exact predecessor range through `ea72522`. Reconcile who
   reviewed and authorized the encompassing push before closure. No force,
   publication, analysis disposition, or handshake authority follows.
-- **P3 PMR-088:** `main` (`3c9d2a3`, now `4cf44d0` on both the private `origin` and `public`) contains PMR-086 work `efbfdb8` and
+- **P3 PMR-088:** `main` (`3c9d2a3`, now `2a44ecb` on the private `origin` (since 2026-11-26) and `4cf44d0` on `public`) contains PMR-086 work `efbfdb8` and
   durable return `858a73b`. After `PMR-085`'s push evidence is independently
   reconciled, review the exact range with
   `git -C ../analysis-workbook diff ea72522..858a73b -- tests/validate-agent.sh HANDOFF.md`
   from `project-manager/`.
   This request was not dispatched or combined with PMR-086; no queue change,
   analysis disposition, publication, or gate follows.
-- **P4 PMR-089:** `main` (`3c9d2a3`, now `4cf44d0` on both the private `origin` and `public`) contains the frozen twelve-commit
+- **P4 PMR-089:** `main` (`3c9d2a3`, now `2a44ecb` on the private `origin` (since 2026-11-26) and `4cf44d0` on `public`) contains the frozen twelve-commit
   closure range `858a73b..8b5a301`. Do not close it until `PMR-085` plus
   `PMR-088` push evidence is independently reconciled. The request covers only that
   exact six-request housekeeping range,
@@ -1894,10 +1965,10 @@ at work `9d76048` / return `e6c8aad`. Final PMR-063 work `62bd071` / return
   exact historical ranges remain evidence. PMR-101 returned blocked and
   PMR-102 is superseded. That later backup allocation is now complete:
   PMR-105 covers clean topic range `9a4c5ef..34a8b50`.
-- **P4 PMR-095:** `main` (`3c9d2a3`, now `4cf44d0` on both the private `origin` and `public`) contains analysis-workbook carry
+- **P4 PMR-095:** `main` (`3c9d2a3`, now `2a44ecb` on the private `origin` (since 2026-11-26) and `4cf44d0` on `public`) contains analysis-workbook carry
   `5a646df` (`8b5a301..5a646df`); close only after predecessor push
   dispositions are reconciled.
-- **P4 PMR-097:** `main` (`3c9d2a3`, now `4cf44d0` on both the private `origin` and `public`) contains analysis-workbook carry
+- **P4 PMR-097:** `main` (`3c9d2a3`, now `2a44ecb` on the private `origin` (since 2026-11-26) and `4cf44d0` on `public`) contains analysis-workbook carry
   `8da398d` (`5a646df..8da398d`); close only after PMR-095's disposition is
   reconciled.
 - **Withdrawn PMR-073:** `PMD-20260918-003` records that the proven owner-worker path
@@ -1971,10 +2042,9 @@ so `push_sr` is no longer held; security-reviewer is public, so it
 publishes. The P1
 backup-and-checks script completed on 2026-11-10 (threat-modeler is
 pushed); the remaining component backups are the owner choices in this
-runbook (XRV's change set, Beryllium's local-only branches, and
-threat-modeler's unpushed `PMR-142` addendum `819f351`, whose push
-publishes it); the communications repository
-was backed up on 2026-11-05.
+runbook (XRV's change set and Beryllium's local-only branches;
+threat-modeler is 0/0 at `21d8cc2` since your 2026-11-25 push); the
+communications repository was backed up on 2026-11-05.
 
 For any other helper run from `project-manager/`, add
 `--skip push_pm,push_tm,push_sr` unless you intend to publish new commits
@@ -1997,9 +2067,11 @@ The relevant local component commits are:
   Private branch `analysis/k3-a100-service-design-private` is at
   owner return `5db4f2c`, 0 behind / 0 ahead of private `origin`
   `beryllium-project/analysis-workbook-private` since the human-run
-  `PMR-132` backup (closed 2026-10-13). Local `main` at `4cf44d0`, including
-  `d1f2caf` (CRQ-003) and `4cf44d0` (CRQ-004), is synchronized with the
-  private `origin/main` since the 2026-10-12 `PMR-129` split. The historical
+  `PMR-132` backup (closed 2026-10-13). Local `main` at `2a44ecb`, which
+  includes `d1f2caf` (CRQ-003) and `4cf44d0` (CRQ-004), is 0/0 with the
+  private `origin/main` since your 2026-11-26 push; before that, `main`
+  at `4cf44d0` had been synchronized since the 2026-10-12 `PMR-129`
+  split. The historical
   range contained by `origin/main` `3c9d2a3` includes Project Manager carry
   `c7cc0fa`, seven PMR-084
   owner commits through `ea72522`, and PMR-086 commits `efbfdb8` and
@@ -2097,11 +2169,10 @@ The relevant local component commits are:
   owner decides what to do with it;
 - `communications` clean `main` is at `1f66802`, 0/0 with its private
   `origin/main` since your 2026-11-05 push; nothing is pending;
-- `threat-modeler` clean `main` is at `PMR-142` addendum `819f351`, 1
-  ahead of public `origin/main` `d51833d` (2026-11-16): you pushed
-  `PMR-142` work `e59051f` and return `d51833d`, which published them,
-  after your 2026-11-10 backup run pushed `c4126b6..aba3350`; pushing the
-  addendum publishes it and is your choice;
+- `threat-modeler` clean `main` is at `21d8cc2`, 0/0 with public
+  `origin/main` since your 2026-11-25 push of `d51833d..21d8cc2`, which
+  published the `PMR-142` addendum `819f351` and the `PMR-159` and
+  `PMR-160` commits; nothing is pending;
 - `security-reviewer`: work `2bb4c98` and return `c2edac7` closed
   PMR-109/110; `PMR-111` is superseded; on 2026-11-08 your P0 `PMR-138`
   force push with lease made `main` `8055bec` 0/0 with its `origin`

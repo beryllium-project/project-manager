@@ -67,8 +67,19 @@
   checkout's `origin` is the private
   `beryllium-project/analysis-workbook-private`; the former `lx2` copy
   under `~/src/l1/src` is absent.
-- **Observed state:** on `l1` at 2026-11-26T02:27Z (152nd turn),
-  maintained inspection observes clean `integration/all-work-private`
+- **Observed state:** on `l1` at 2026-11-26T07:37Z (153rd turn), clean
+  `integration/all-work-private` is still checked out at `2a44ecb3`, with
+  no upstream, and local `main` at the same commit is 0 behind / 0 ahead
+  of `origin/main`: the responsible human's `owner-actions.sh --only
+  review,push_awb` run (started 2026-11-26T04:12:35Z) pushed `main`, 57
+  commits `4cf44d0..2a44ecb`, to the private `origin` and verified it. No
+  Copilot session was running in the checkout. The two due class-1 edits
+  (`PMQ-053`, `PMQ-054`) are still not carried, because a commit on the
+  checked-out branch would sit outside the backup that `push_awb` makes
+  of `main`. `public-candidate/analysis-workbook-framework` stays at
+  `2bf4899`, local only.
+  Earlier, on `l1` at 2026-11-26T02:27Z (152nd turn),
+  maintained inspection observed clean `integration/all-work-private`
   checked out at `2a44ecb3` ("docs: record the human-directed fast-forward
   of main (PMR-163)"), with no upstream; local `main` names the same
   commit and is 57 ahead of last-fetched `origin/main` `4cf44d0`. The
@@ -408,8 +419,8 @@ queue identifier collision between `main` and the research line, resolved
 by the owner at `0f8dab7` and `61bb7c1` with return `c8162ff` and
 checkpoint `2a44ecb`; the reissued pointers are `PMQ-140`..`PMQ-157`.
 The twenty new queue rows are routed to OS-security (`PMR-164`) and the
-CHERI notes (`PMR-165`). Backing up `main` to the private `origin` is the
-responsible human's push (`../outbox/OWNER-RUNBOOK.md`).
+CHERI notes (`PMR-165`). The responsible human backed up `main` to the
+private `origin` on 2026-11-26.
 
 `PMR-147` (P3, `PMD-20261108-001`): adopt the project-wide publication gate:
 a `Publication gate` instruction section, the trigger phrase `check
