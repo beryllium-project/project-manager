@@ -11,11 +11,23 @@
   specialists); skill `provenance-analysis`. All three profiles pin
   `claude-opus-5.5`, with `max` / `long_context` invocation defaults;
   `PMR-122` (work `22ba536`, shared return `5238a90`, both public) closed
-  on 2026-11-25. Tasking startup `PMR-066` stays separate; no hidden owner
-  exists.
+  on 2026-11-25. Tasking startup `PMR-066` closed on 2026-11-26 (work
+  `16ab7c6`); no hidden owner exists.
 - **Local instructions to read first:** `.github/copilot-instructions.md`,
   `HANDOFF.md`, `RESEARCH-SOURCES.md`
-- **Observed state (2026-11-25T08:29Z, 151st turn):** clean `main` at
+- **Observed state (2026-11-26T10:33Z, 154th turn):** clean `main` at
+  `f45f114`, 7 ahead and 0 behind last-fetched public `origin/main`
+  `5238a90`; no session is open there. On the responsible human's
+  `run the batch`, the Project Manager started two unattended owner
+  sessions (`PMD-20261126-003`): `PMR-162` (work `7e95bdf`, return
+  `ee6caa8`) aligned the publication wording with `PMD-20261125-002`,
+  and `PMR-066` (work `16ab7c6`, return `f45f114`) added the Project
+  Manager tasking startup. Both are verified and closed; no
+  `reviews/PRV-*` path changed. All seven commits are local, and pushing
+  them publishes them; the gate's read-only `check` of that range passes
+  (44 items) and its live audit passes (189 items), neither being
+  approval to publish.
+- **Earlier observed state (2026-11-25T08:29Z, 151st turn):** clean `main` at
   `b249346`, 3 ahead and 0 behind last-fetched public `origin/main`
   `5238a90`; no Copilot session was running there at 08:33Z.
   The `PMD-20261125-001` inventory checkpoint `535a591` and addenda
@@ -60,6 +72,7 @@ iteration, and publication-preparation evidence.
 ```sh
 copilot --model claude-opus-5.5 --reasoning-effort max --context long_context --yolo   # PMD-20261108-003
 /agent provenance-review                  # in Copilot CLI
+bash "${PWD%/*}/project-manager/scripts/project-tasking.sh" resolve .   # check Project Manager tasking (PMR-066)
 bash ./tests/validate-agent.sh
 bash ./scripts/validate-review.sh reviews/PRV-YYYYMMDD-NNN-short-name
 python3 ./scripts/render-review.py --check reviews/PRV-YYYYMMDD-NNN-short-name
@@ -71,14 +84,19 @@ python3 -I -B ~/.config/beryllium/publication-gate/bin/publication-gate audit --
 
 ## What the Project Manager may request
 
-`PMR-162` (P2, `PMD-20261125-002`): owner-only alignment of provenance
-publication wording and contract tests. The two already-public packages
-stay as is; future public pushes need the publication gate and the
-responsible human's explicit same-turn confirmation for that push. No
-existing package or checklist edit, promotion, clearance, or push. The
-request is committed and generated tasking is current since the 151st
-turn. Confirm the component is clean and idle, then use the direct
-command in `../outbox/OWNER-RUNBOOK.md`.
+No request is open for this component.
+
+Closed 2026-11-26 (154th turn, `PMD-20261126-003`): `PMR-162` (work
+`7e95bdf`, return `ee6caa8`), the owner-only alignment of publication
+wording and contract tests with `PMD-20261125-002`; and `PMR-066` (work
+`16ab7c6`, return `f45f114`), which maps `check Project Manager tasking`
+to the exact fail-closed resolver, the one sibling command the component
+admits. Both ran in unattended sessions that the Project Manager started
+once on the responsible human's `run the batch`, and both are local and
+unpushed. The `PMR-066` return notes that launcher packets give the
+resolver as an absolute path with `PM_TASKING_ROOT` and
+`PM_TASKING_WORKSPACE`, a form this component does not admit; its
+sessions compare the generated tasking view read-only instead.
 
 Closed 2026-11-25 (151st turn): publication-gate adoption `PMR-144`
 (work `03bf55e`) and profile pins `PMR-122` (work `22ba536`), both
@@ -86,7 +104,4 @@ verified at the shared public return `5238a90`.
 
 A new aspect review, an iteration of an existing review, or registration of
 `project-manager/` in its `RESEARCH-SOURCES.md` if that component chooses to
-cite Project Manager records. `PMR-066` asks the orchestrator to map
-`check Project Manager tasking` to the exact fail-closed resolver without
-session-history fallback. `PMR-066` stays separate; the direct `PMR-162` session neither
-performs it nor runs the parent tasking resolver.
+cite Project Manager records.

@@ -25,49 +25,28 @@ bash "${PWD%/*}/project-manager/scripts/project-tasking.sh" resolve .
 
 The command fails rather than showing stale or unreachable tasking.
 
-## Prepared owner batch: say `run the batch` (`PMD-20261126-002`)
+## Owner batch of 2026-11-26: done (`PMD-20261126-003`)
 
-On 2026-11-26 you said exactly `"there's a lot of busywork for me with
-all of this, can you just automate it and get it done?"`. The Project
-Manager can take the routine owner sessions off you, but your rules make
-those sessions yours to start, and you were not available when it asked
-whether your request changes that. So it prepared the batch below and
-started nothing.
+You said exactly `"run the batch"` (2026-11-26T09:24:53Z). The Project
+Manager started six owner sessions itself, checked each result, and
+closed what verified. Nothing was pushed, and that one-time permission
+is used up: the Project Manager starts no further owner session unless
+you say so again.
 
-**To run it, say `run the batch` to the Project Manager.** That is all.
-The Project Manager then rechecks that each component is clean and idle,
-starts the owner sessions itself, one at a time in each repository
-(local commits only, pushing blocked, `claude-opus-5.5` / `max` /
-`long_context`), checks each result against the component's handoff and
-commits, and closes what is verified. Your yes covers this batch only.
-It sets aside, for this batch, the notes on `PMR-066`, `PMR-158`,
-`PMR-161`, `PMR-162`, and `PMR-165` that say you start the session or
-run the probe.
+| Component | Request | Result | Commits (local, unpushed) |
+| --- | --- | --- | --- |
+| provenance-review | `PMR-162` publication rules | closed | work `7e95bdf`, return `ee6caa8` |
+| provenance-review | `PMR-066` tasking startup | closed | work `16ab7c6`, return `f45f114` |
+| threat-modeler | `PMR-161` skill-loading probe | closed; both profiles load the skill | none; repository unchanged |
+| cheri-riscv-notes | `PMR-158` tasking startup | closed | work `394678d`, return `313c71a` |
+| cheri-riscv-notes | `PMR-165` pointer triage | open: your D4 answer is needed | proposal only, in return `313c71a` |
+| communications | `PMR-148` publication gate | closed | work `e484a0d`, return `40538bb` |
 
-| Component | Requests | Starting commit |
-| --- | --- | --- |
-| provenance-review | `PMR-162`, then `PMR-066` in a second, separate session | `b249346` |
-| threat-modeler | `PMR-161` (two short probe sessions, one per profile; they change nothing) | `21d8cc2` |
-| cheri-riscv-notes | `PMR-158`, and a proposal for `PMR-165` | `888f658` |
-| communications | `PMR-148` | `1f66802` |
-
-What to know before you say it:
-
-- The sessions would run without you watching. Pushing would be blocked
-  by rules that match command text, which is not a sandbox, and two of
-  the four repositories have public remotes. The Project Manager would
-  add a Git-level push block if its test of one passes, and confirm
-  afterwards that no remote-tracking ref moved.
-- Every result would be a local commit after the starting commit above,
-  so it could be discarded.
-- No push is part of it. `push both` still confirms the two coordination
-  pushes, and each public component push needs your own confirmation.
-- `PMR-165` yields a proposal only; recording any reference needs your D4
-  approval.
-
-If you would rather run any of these yourself, the per-request sections
-and the launch table below are unchanged. Making this automation standing
-is a separate yes.
+To discard a result, the starting commits were provenance-review
+`b249346`, the CHERI notes `888f658`, and communications `1f66802`. The
+session logs and transcripts are in `scratch/owner-unattended/`. Three
+things are left for you: "P2 Back up the batch results" and "P4 PMR-165:
+your D4 answer", each in its place below, and `push both`.
 
 ## P0 publication-safety hold and remediation (`PMD-20261108-001`) — closed
 
@@ -555,7 +534,42 @@ fetched. Under your direction that GitHub is the backup
 `origin` after the session; `owner-actions.sh --only review,push_awb`
 pushes `main` only. The `public` remote stays push-disabled.
 
-## P2 PMR-162: Align provenance publication rules
+## P2 Back up the batch results (no PMR)
+
+Why: the batch's commits exist only on this workstation, and you directed
+that GitHub is the backup (`PMD-20261025-002`). The Project Manager
+pushes no component, so these are yours.
+
+**Communications and the CHERI notes (private remotes as you created
+them, so a backup only; the Project Manager has not checked the
+communications visibility itself).** One line pushes both:
+
+```sh
+git -C /home/jmorris/src/beryllium-project/communications push origin main && git -C /home/jmorris/src/beryllium-project/cheri-riscv-notes push origin main
+```
+
+The CHERI notes push starts that repository's validation workflow, which
+now also runs the new tasking check; the owner could not run the workflow
+locally, so look at its result once.
+
+**Provenance-review (public remote; pushing publishes).** It is seven
+commits ahead: the three inventory commits (`535a591`, `5b2ef38`,
+`b249346`) and the batch's four. Under `PMD-20261125-002` each public
+push is your own decision. The gate's read-only check of the seven passes
+(44 items), which is not approval. If you want them public:
+
+```sh
+git -C /home/jmorris/src/beryllium-project/provenance-review push origin main
+```
+
+The installed gate hook runs first and refuses the push on any finding.
+Afterwards tell the Project Manager `done`; it verifies with fetched refs
+and the gate's live audit.
+
+## P2 PMR-162: Align provenance publication rules — closed 2026-11-26
+
+**Closed (154th turn).** The owner aligned the rules in the batch (work `7e95bdf`, return `ee6caa8`; local and
+unpushed). Do not rerun it. The push decision is in "P2 Back up the batch results". Earlier text follows.
 
 You decided that `PRV-20260828-001` and `PRV-20260901-001` stay public
 as they are. Future packages may be published, with each public push
@@ -588,6 +602,12 @@ or evidence clearance, promotion, or visibility change follows.
 
 Its P1 requests are closed; the open ones are P2 to P4.
 
+**2026-11-26 (154th turn):** communications adopted the gate (`PMR-148`,
+work `e484a0d`, return `40538bb`; local and unpushed), and both
+threat-modeler profiles load the gate skill at runtime (`PMR-161`). Both
+are closed. Open: `PMR-143`, `PMR-145`, `PMR-146`, `PMR-147`, `PMR-149`,
+and `PMR-150`.
+
 **2026-11-25 (151st turn):** provenance-review's gate adoption
 (`PMR-144`, work `03bf55e`) and profile pins (`PMR-122`, work `22ba536`)
 are verified at the shared return `5238a90`, already public, and closed.
@@ -610,14 +630,14 @@ all closed 2026-11-16; P2 Beryllium (`PMR-143`, with `PMR-157`), Helium
 (`PMR-145`; otherwise parked, but its `public` remote
 makes it public-bound), and XRV (`PMR-146`, after its change set is
 committed); P3 analysis-workbook (`PMR-147`; its prerequisite `PMR-163`
-closed on 2026-11-26) and communications (`PMR-148`); P4 formal verification (`PMR-149`) and OS-security
+closed on 2026-11-26) and communications (`PMR-148`, closed 2026-11-26); P4 formal verification (`PMR-149`) and OS-security
 (`PMR-150`, ask first). The CHERI notes checkout, resolved on 2026-11-16
 (`PMD-20261116-001`), is private with no public remote, so no gate-adoption
-request is raised for it now; its startup re-adoption is `PMR-158`. Until a component adopts, `owner-actions.sh` and the global
+request is raised for it now; its startup re-adoption `PMR-158` closed on 2026-11-26. Until a component adopts, `owner-actions.sh` and the global
 pre-push hook, installed since 2026-11-08T07:25:02Z, gate its public pushes.
 
-Provenance-review still has not adopted the tasking resolver (open
-`PMR-066`); the inventory uses direct carry, not that resolver.
+Provenance-review adopted the tasking resolver on 2026-11-26 (`PMR-066`,
+closed); the earlier inventory used direct carry, not that resolver.
 
 ## P2 PMR-159 and P3 PMR-160: threat-modeler public-content alignment — closed 2026-11-25
 
@@ -828,7 +848,13 @@ when no workbook session is open:
 git -C /home/jmorris/src/beryllium-project/analysis-workbook switch main
 ```
 
-## P3 PMR-161: threat-modeler skill-loading probe
+## P3 PMR-161: threat-modeler skill-loading probe — closed 2026-11-26
+
+**Closed (154th turn).** In the batch, each profile loaded the gate skill through the skill tool; the
+maintainer then ran the gate's `check`, and the orchestrator only gave the command. Nothing changed in the
+repository. Two limits: the probes were non-interactive, and the probe prompt named the skill. If you ever
+see an interactive session fail to load the skill on the phrase alone, tell the Project Manager; the
+commands below still work for your own check. Earlier text follows.
 
 Why: the new `Publication gate` sections assume both threat-modeler
 profiles can load the user-level `beryllium-publication-gate` skill, but
@@ -846,7 +872,10 @@ Tell the Project Manager what each did. If either cannot load the skill, a
 threat-modeler owner session chooses under `PMR-161` between declaring the
 needed tool and reading the installed skill file directly.
 
-## P3 PMR-158 and P4 PMR-165: CHERI notes startup re-adoption and pointer triage
+## P3 PMR-158 and P4 PMR-165: CHERI notes startup re-adoption and pointer triage — PMR-158 closed 2026-11-26
+
+**154th turn.** `PMR-158` is closed (work `394678d`, return `313c71a`; local and unpushed); do not rerun it.
+`PMR-165` waits for your answer in "P4 PMR-165: your D4 answer" below. Earlier text follows.
 
 Why: your 2026-11-16 direction made the CHERI notes `main` at `888f658`
 canonical (`PMD-20261116-001`), but that history lacks the Project
@@ -943,6 +972,41 @@ about 2026-12-28. Tell the Project Manager your choice; it allocates an
 owner request if one is needed. The Project Manager never repairs, locks,
 or prunes worktrees.
 
+## P4 PMR-165: your D4 answer (`PMR-165-Q01`)
+
+Why it is yours: the CHERI notes repository lets no reference into its
+bibliography without your explicit approval (its gate D4). The owner
+session reviewed the nineteen workbook pointers and recorded nothing. Its
+proposal is in `cheri-riscv-notes/meta/handoff.md` under "Project Manager
+return".
+
+It proposes eight metadata-only entries:
+
+| Pointer | What it is |
+| --- | --- |
+| `PMQ-038` | DASICS, peer-reviewed in-process compartmentalization on RISC-V |
+| `PMQ-041` | Survey of hardware-assisted intra-address-space protections |
+| `PMQ-048` | Survey on thwarting memory corruption in RISC-V |
+| `PMQ-056` | CHERI-TrEE enclaves on capability machines |
+| `PMQ-060` | CHERI-Alliance purecap OpenSBI branch |
+| `PMQ-149` | Morello Linux PCuABI kernel mode |
+| `PMQ-150` | CHERI Alliance Linux adaptation roadmap |
+| `PMQ-151` | MMU-less Linux CHERI purecap case study |
+
+It treats `PMQ-152` as already covered by an existing entry and declines
+the other ten (`PMQ-037`, `PMQ-039`, `PMQ-040`, `PMQ-042`, `PMQ-043`,
+`PMQ-045`, `PMQ-046`, `PMQ-047`, `PMQ-110`, `PMQ-148`).
+
+Tell the Project Manager one of: `record nothing` (the safe default),
+`approve the eight`, or the pointers you approve. Approval lets a later
+owner session add metadata-only entries and commit locally. It allows no
+copying of source content, no push, and no publication. Then start that
+owner session:
+
+```sh
+bash /home/jmorris/src/beryllium-project/project-manager/scripts/owner-session.sh launch cheri-riscv-notes PMR-165
+```
+
 ## CRQ-004 single-model SOP alignment (`PMD-20261006-001`) — complete 2026-11-25
 
 The responsible human's `CRQ-004` instruction
@@ -995,7 +1059,7 @@ reports any mismatch, it stops.
 **Closed (151st turn):** the owner repinned all three profiles in
 `22ba536`; verified with return `5238a90` on public `main`. The owner
 reported passing validation, and no `reviews/PRV-*` package changed.
-Nothing to rerun or push. P3 `PMR-066` stays open and separate.
+Nothing to rerun or push. `PMR-066` closed on 2026-11-26 (work `16ab7c6`).
 
 ### P3 PMR-151: security-reviewer launch commands (`PMD-20261108-003`) — closed 2026-11-16
 
@@ -1071,11 +1135,10 @@ repository's visibility independently. The component's ignored `scratch/`
 folder (three prompt files) stays local by its own `.gitignore`. Do not
 re-run the command.
 
-Still to do, at the communications session's next start: tell it that the
-Project Manager registered the repository under `PMD-20261105-001` and
-that `main` is on its private `origin`, so it can update the "not yet
-registered" and "no remote" wording in its README and handoff and drop its
-pending next action of preparing a registration request.
+Done in part on 2026-11-26: the handoff at `40538bb` records the
+registered state and no longer plans a registration request. The README
+paragraph that still calls the repository not yet registered is P4
+`PMR-166`.
 
 ## Completed user-level governance installs (no PMR)
 
@@ -1599,8 +1662,10 @@ tasking-bootstrap bindings are consumed. No handshake is allocated, and
 PMR-064/117 are parked P4 under the exact return-to-hypervisor priority.
 
 The one-hundredth-turn fleet triage changed no owner boundary. PMR-066 and
-PMR-118 still require human-started owner sessions because those components
-have no adopted hidden owner. PMR-070/116 additionally retain OS-security's
+PMR-118 then required human-started owner sessions because those components
+have no adopted hidden owner; PMR-118 closed on 2026-11-08, and PMR-066
+closed on 2026-11-26 in a session the Project Manager started once on your
+`run the batch` (`PMD-20261126-003`). PMR-070/116 additionally retain OS-security's
 specific ask-first convention; the broad fleet direction is not that consent.
 PMR-107 remains an ask-first owner source decision and is not a class-2
 Project Manager carry. Generic fleet agents cannot run any of these writes.
@@ -1608,11 +1673,13 @@ Project Manager carry. Generic fleet agents cannot run any of these writes.
 | Request | Priority | One-command owner invocation | Packet boundary |
 | --- | --- | --- | --- |
 | `PMR-064`, `PMR-117` | P4 | **Parked — do not launch.** | PMR-120 adoption is closed. Resume only after explicit later direction and a separately allocated/closed native no-write handshake. |
-| `PMR-066` | P3 | `bash ./project-manager/scripts/owner-session.sh launch provenance-review PMR-066` | Packet preloaded for ordinary configuration maintenance. |
+| `PMR-066` | - | **Closed 2026-11-26 — do not launch.** | The tasking startup is verified at work `16ab7c6` / return `f45f114`. |
 | `PMR-068`, `PMR-113` | P4 | `bash ./project-manager/scripts/owner-session.sh launch helium-te-poc PMR-068 PMR-113` | Parked; preserve frozen refs and gates. |
 | `PMR-070`, `PMR-116` | P3 | `bash ./project-manager/scripts/owner-session.sh launch osr-claude PMR-070 PMR-116`; answer the component's ask-first gate before writing | Packet preloaded; never open `restricted-microsoft`. |
 | `PMR-107`, `PMR-137`, `PMR-154`, `PMR-164` | P3 | `bash ./project-manager/scripts/owner-session.sh launch osr-claude PMR-107 PMR-137 PMR-154 PMR-164`, only after you approve the ask-first OS-security session (see "P3 PMR-107, PMR-137, PMR-154, and PMR-164: OS-security pointer triage" above) | OS-security owner must decide the fifty-eight pointers (two are private decks) under its own source/redistribution rules. Do not combine with PMR-070/116 or treat this as class-2 carry. Unblocked on 2026-11-26, when `PMR-163` closed. |
-| `PMR-148` | P3 | `bash ./project-manager/scripts/owner-session.sh launch communications PMR-148` | Packet preloaded for gate adoption in the private communications repository; every push and submission stays yours. |
+| `PMR-148` | - | **Closed 2026-11-26 — do not launch.** | Gate adoption is verified at work `e484a0d` / return `40538bb`. |
+| `PMR-165` | P4 | `bash ./project-manager/scripts/owner-session.sh launch cheri-riscv-notes PMR-165`, after you answer `PMR-165-Q01` | The owner makes all nineteen pointer dispositions final under your D4 answer. |
+| `PMR-166` | P4 | `bash ./project-manager/scripts/owner-session.sh launch communications PMR-166` | Packet preloaded for the tasking startup and the stale README registration paragraph; every push and submission stays yours. |
 | `PMR-141`, `PMR-151` | - | **Closed 2026-11-16 — do not launch.** | Gate adoption (`68f4379`) and the pinned launch lines (`015c561`) are verified and pushed. `PMR-118` and `PMR-123` closed on 2026-11-08 (verified at `8055bec`). |
 
 Do not paste a follow-up phrase. Every ordinary generated packet includes exact
@@ -2044,7 +2111,9 @@ backup-and-checks script completed on 2026-11-10 (threat-modeler is
 pushed); the remaining component backups are the owner choices in this
 runbook (XRV's change set and Beryllium's local-only branches;
 threat-modeler is 0/0 at `21d8cc2` since your 2026-11-25 push); the
-communications repository was backed up on 2026-11-05.
+communications repository was backed up on 2026-11-05 and holds two
+unpushed batch commits since 2026-11-26, as do the CHERI notes, while
+provenance-review holds seven ("P2 Back up the batch results").
 
 For any other helper run from `project-manager/`, add
 `--skip push_pm,push_tm,push_sr` unless you intend to publish new commits
@@ -2141,8 +2210,10 @@ The relevant local component commits are:
   backup request `PMR-091` is closed from script and inspection evidence;
   `main`, `public`, tags, and every other branch were unchanged;
 - `cheri-riscv-notes` is resolved since 2026-11-16 (`PMD-20261116-001`;
-  canonical `main` `888f658`, 0/0 with its private `origin`; nothing to
-  push). Last recorded before the 2026-10-21 replacement: clean local
+  canonical `main` `888f658` on its private `origin`). Since 2026-11-26
+  clean `main` is at `313c71a`, 2 ahead: `PMR-158` work `394678d` and
+  return `313c71a` are local and unpushed, and the push is yours. Last
+  recorded before the 2026-10-21 replacement: clean local
   `docs/reconcile-project-status` at PMR-119 class-3 carry `7f67154`, 0
   behind / 3 ahead of last-fetched private `origin` `34a8b50`. PMR-114 work
   `8d1bc9d` / return `7fb49f4` and the PMR-119 carry were never pushed and
@@ -2167,8 +2238,15 @@ The relevant local component commits are:
   formal-verification commit is pending, though on 2026-11-05 the checkout
   also holds one untracked `inbox.txt`, which is not backed up until the
   owner decides what to do with it;
-- `communications` clean `main` is at `1f66802`, 0/0 with its private
-  `origin/main` since your 2026-11-05 push; nothing is pending;
+- `communications` clean `main` is at `40538bb`, 2 ahead of its private
+  `origin/main` (`1f66802`, your 2026-11-05 push): `PMR-148` work
+  `e484a0d` and return `40538bb` are local and unpushed, and the push is
+  yours;
+- `provenance-review` clean `main` is at `f45f114`, 7 ahead of public
+  `origin/main` `5238a90`: the inventory commits `535a591`, `5b2ef38`,
+  and `b249346`, `PMR-162` work `7e95bdf` and return `ee6caa8`, and
+  `PMR-066` work `16ab7c6` and return `f45f114`; pushing publishes them
+  and is your decision;
 - `threat-modeler` clean `main` is at `21d8cc2`, 0/0 with public
   `origin/main` since your 2026-11-25 push of `d51833d..21d8cc2`, which
   published the `PMR-142` addendum `819f351` and the `PMR-159` and

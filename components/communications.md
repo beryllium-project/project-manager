@@ -16,7 +16,19 @@
   configuration
 - **Local instructions to read first:** `.github/copilot-instructions.md`,
   `HANDOFF.md`, `README.md`
-- **Observed state:** clean `main` at `1f66802` ("Refresh the handoff with
+- **Observed state (2026-11-26T09:53Z, 154th turn):** clean `main` at
+  `40538bb`, 2 ahead and 0 behind its private `origin/main` `1f66802`;
+  no session is open there. On the responsible human's `run the batch`,
+  the Project Manager started one unattended owner session
+  (`PMD-20261126-003`). `PMR-148` is verified and closed: work `e484a0d`
+  adds a `## Publication gate` section to
+  `.github/copilot-instructions.md`, a contract test
+  `tests/validate-agent.sh`, and two README notes; return `40538bb`
+  refreshes `HANDOFF.md`, which now records the registered state. The
+  README still has one paragraph calling the repository not yet
+  registered (`PMR-166`). Both commits are local; the push is the
+  responsible human's
+- **Earlier observed state:** clean `main` at `1f66802` ("Refresh the handoff with
   the public repository's current state"), its only branch, tracking
   `origin/main` 0/0 with no tag (maintained inspection,
   2026-11-05T08:55Z on `l1`). Remote `origin` is
@@ -67,6 +79,7 @@ planned after the human authorizes that phase.
 
 ```sh
 copilot --model claude-opus-5.5 --reasoning-effort max --context long_context --yolo   # ordinary session; no custom agent
+bash tests/validate-agent.sh   # contract test for the Publication gate section (PMR-148)
 ```
 
 Before each commit of public-safe copy, the component's sessions run the
@@ -75,15 +88,20 @@ commit; that checker lives outside every repository.
 
 ## What the Project Manager may request
 
-`PMR-148` (P3, `PMD-20261108-001`): adopt the project-wide publication gate:
-a `Publication gate` instruction section, the trigger phrase `check
-publication gate`, the gate command among the allowed commands, and a
-contract test, returned without pushing. It also runs the gate's `scan-tree`
-on text before it is submitted outside Git; submissions stay
-responsible-human actions.
+`PMR-166` (P4, 2026-11-26): add the `check Project Manager tasking`
+startup mapping that `PMD-20261105-001` item 4 deferred to the first
+routed request, with contract-test coverage, and correct the README
+paragraph that still calls the repository not yet registered. A
+human-started session performs it; the Project Manager does not carry the
+README wording, because the component's rules require a phrasing check
+before every commit that the Project Manager cannot run.
 
-Class-3 registration wording in its README and handoff (stale after
-`PMD-20261105-001` and the 2026-11-05 backup; left to its next session, no
-request raised), a source-use report back to a source owner through the
-Project Manager, or sibling evidence it should cite. Every push,
+Closed 2026-11-26 (154th turn): `PMR-148` (work `e484a0d`, return
+`40538bb`), adoption of the project-wide publication gate: the
+instruction section, the trigger phrase, the three gate commands
+(`check`, `audit --all-refs`, and `scan-tree` for text submitted outside
+Git), and a contract test. Submissions stay responsible-human actions.
+
+A source-use report back to a source owner through the Project Manager,
+or sibling evidence it should cite. Every push,
 submission, publication, pull request, and email is the human's.

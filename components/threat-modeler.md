@@ -31,7 +31,18 @@
   `threat-model-review` step is now same-model.
 - **Local instructions to read first:** `.github/copilot-instructions.md`,
   `AGENT-INTERFACE.md`, `HANDOFF.md`, `RESEARCH-SOURCES.md`
-- **Observed state (2026-11-25T08:29Z, 151st turn):** clean `main` at
+- **Observed state (2026-11-26T10:33Z, 154th turn):** unchanged: clean
+  `main` at `21d8cc2eb265ea2a7194d2ba48dbe5f46fe91b49`, 0 behind / 0
+  ahead of public `origin/main`, and the gate's live audit passes (349
+  items). `PMR-161` is closed (`PMD-20261126-003`): in two
+  non-interactive probe sessions that the Project Manager started once
+  on the responsible human's `run the batch`, each user-facing profile
+  loaded the user-level gate skill through the skill tool; the
+  maintainer then ran the gate's `check`, and the orchestrator only gave
+  the command. Nothing was written. Limits: the probes were
+  non-interactive, and the probe prompt named the skill, so they show
+  that each profile can load it.
+- **Earlier observed state (2026-11-25T08:29Z, 151st turn):** clean `main` at
   `PMR-160` return `21d8cc2eb265ea2a7194d2ba48dbe5f46fe91b49`, 0 behind /
   0 ahead of `origin/main`. Over addendum `819f351`, the owner's direct
   session added `PMR-159` work `c9c5761` and return `51764ef` (package
@@ -166,8 +177,10 @@ git diff --check
 
 ## What the Project Manager may request
 
-`PMR-161` (P3): the runtime skill-loading probe from the `PMR-142`
-addendum; the responsible human runs it in two fresh sessions. Closed
+No request is open except parked `PMR-064` and `PMR-117`. Closed
+2026-11-26 (154th turn): `PMR-161`, the runtime skill-loading probe from
+the `PMR-142` addendum; both profiles load the skill, so no owner change
+was needed (the probes were non-interactive; see Observed state). Closed
 2026-11-25 (151st turn): `PMR-159` (decided 2026-11-16 by
 `PMD-20261116-002`: all threat-model content public; the owner aligned
 its rules at `c9c5761`) and `PMR-160` (superseding delivery records in

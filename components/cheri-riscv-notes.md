@@ -12,15 +12,28 @@
   before a reference enters the canonical inventory. The PMR-009 owner return
   records that path and two separate explicit D4 approvals
 - **Agent:** none
-- **Local instructions to read first:** `README.md`, `CONTRIBUTING.md`,
-  `meta/handoff.md` (non-standard handoff path), `automation/design.md`,
-  `automation/schema.md`, and the `.github/` policy files. PMR-071 added
-  `.github/copilot-instructions.md` and maintained
-  `automation/validate-project-tasking.mjs` (last recorded before the
-  2026-10-21 replacement; both are absent from the current checkout);
-  `CONTRIBUTING.md`,
+- **Local instructions to read first:** `.github/copilot-instructions.md`
+  (the ordinary owner startup surface, restored by `PMR-158` on
+  2026-11-26), `README.md`, `CONTRIBUTING.md`, `meta/handoff.md`
+  (non-standard handoff path), `automation/design.md`,
+  `automation/schema.md`, and the `.github/` policy files.
+  `automation/validate-project-tasking.mjs` checks the startup contract
+  and runs in the existing validation workflow; `CONTRIBUTING.md`,
   `meta/decisions.md`, and `meta/handoff.md` remain controlling
-- **Observed state:** **resolved on 2026-11-16** (`PMD-20261116-001`): the
+- **Observed state (2026-11-26T10:19Z, 154th turn):** clean `main` at
+  `313c71a`, 2 ahead and 0 behind its private `origin/main` `888f658`;
+  no session is open there. On the responsible human's `run the batch`,
+  the Project Manager started one unattended owner session
+  (`PMD-20261126-003`). `PMR-158` is verified and closed: work `394678d`
+  adds `.github/copilot-instructions.md` and
+  `automation/validate-project-tasking.mjs`, adds one validator step to
+  `.github/workflows/validate.yml`, and refreshes only the opening of
+  `meta/handoff.md`; return `313c71a` changes only `meta/handoff.md`.
+  For `PMR-165` the owner recorded nothing, proposes eight entries, one
+  already represented, and ten declined, and asks `PMR-165-Q01` (gate
+  D4). Both commits are local; the push is the responsible human's, and
+  the workflow has not run.
+- **Earlier observed state:** **resolved on 2026-11-16** (`PMD-20261116-001`): the
   responsible human said exactly `"cheri notes history, can't remember,
   assume yes"`, so the Project Manager treats the 2026-10-21 replacement as
   intended (a directed assumption, not an established fact). The canonical
@@ -139,31 +152,47 @@ one-to-one with it.
 
 ## Commands (run by the human, from the repository root)
 
-Last recorded before the 2026-10-21 replacement; the current checkout lacks
-`automation/validate-project-tasking.mjs`, so its second command fails
-until the checkout is resolved (`PMD-20261023-001`).
+As documented in the component's `.github/copilot-instructions.md` at
+`313c71a`; the tasking validator exists again since `PMR-158`.
+
+Tasking, from the registered workspace entry:
 
 ```sh
-node --check automation/*.mjs
+bash "${PWD%/*}/project-manager/scripts/project-tasking.sh" resolve .
+```
+
+Validation, from the repository root, with new files staged first:
+
+```sh
+for file in automation/*.mjs; do node --check "$file"; done
 node automation/validate-project-tasking.mjs
-node automation/build-wiki.mjs ../wiki-build [owner/repo]
 node automation/validate-corpus.mjs
+wiki_out="$(mktemp -d)"
+node automation/build-wiki.mjs "$wiki_out" agentic-os-research/cheri-riscv-notes
+rm -rf -- "$wiki_out"
+git diff HEAD --check
 ```
 
 ## What the Project Manager may request
 
-`PMR-158` (P3): restore the Project Manager tasking startup and handoff
-wording on the canonical `main`. `PMR-165` (P4, 2026-11-26): decide under
-the owner's own rules, including gate D4, whether to record nineteen
-workbook pointers (`PMQ-037`..`PMQ-043`, `PMQ-045`..`PMQ-048`, `PMQ-056`,
-`PMQ-060`, `PMQ-110`, and `PMQ-148`..`PMQ-152`); research intake only,
-and the Project Manager makes no class-2 carry. Both fit one direct
-human-started session (`../outbox/OWNER-RUNBOOK.md`).
+`PMR-165` (P4, 2026-11-26): decide under the owner's own rules,
+including gate D4, whether to record nineteen workbook pointers
+(`PMQ-037`..`PMQ-043`, `PMQ-045`..`PMQ-048`, `PMQ-056`, `PMQ-060`,
+`PMQ-110`, and `PMQ-148`..`PMQ-152`); research intake only, and the
+Project Manager makes no class-2 carry. On 2026-11-26 the owner returned
+`needs_human`: it proposes eight entries (`PMQ-038`, `PMQ-041`,
+`PMQ-048`, `PMQ-056`, `PMQ-060`, `PMQ-149`, `PMQ-150`, `PMQ-151`) and
+asks `PMR-165-Q01`; nothing is recorded until the responsible human
+answers, and an owner session then finishes all nineteen
+(`../outbox/OWNER-RUNBOOK.md`).
 
-No publication-gate adoption request is raised until the checkout is
-resolved (`PMD-20261108-001`). Until the gate is installed, only
-`owner-actions.sh` gates a public push from it; once installed, the global
-pre-push hook does too.
+Closed 2026-11-26 (154th turn): `PMR-158` (work `394678d`, return
+`313c71a`), which restored the Project Manager tasking startup and the
+handoff opening on the canonical `main`.
+
+No publication-gate adoption request is raised: the repository is
+private with no public remote (`PMD-20261108-001`). The installed global
+pre-push hook gates any public push from it.
 
 PMR-009 is closed: under the BibTeX-first canonical workflow, its owner return
 records PMQ-008 and PMQ-011 after separate D4 approvals at work `e95922f` /
