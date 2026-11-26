@@ -29,8 +29,12 @@
   three never-pushed commits are treated as lost, with no recovery. The
   lost startup adoption and handoff wording are re-raised as `PMR-158`
   (P3, a direct human-started session; `../outbox/OWNER-RUNBOOK.md` "P3
-  PMR-158"), and the fourteen pending ledger rows for this owner are
-  triaged in a later coordination turn. The checkout is carry-eligible
+  PMR-158 and P4 PMR-165"). On 2026-11-26 (152nd turn) the fourteen
+  pending ledger rows for this owner, with five more from workbook session
+  `AWB-20261124-001`, were triaged against `references/` and the wiki at
+  `888f658` and routed by P4 `PMR-165`; none has its own entry, and two
+  have a related entry that the owner judges. Recording any reference
+  needs the owner's D4 approval. The checkout is carry-eligible
   again. Earlier: **unresolved** (`PMD-20261023-001`,
   `PMD-20261025-001`). On `l1` at 2026-10-25T22:38Z, after the
   responsible human's rsync from `lx2`, the checkout is in the state the
@@ -147,6 +151,14 @@ node automation/validate-corpus.mjs
 ```
 
 ## What the Project Manager may request
+
+`PMR-158` (P3): restore the Project Manager tasking startup and handoff
+wording on the canonical `main`. `PMR-165` (P4, 2026-11-26): decide under
+the owner's own rules, including gate D4, whether to record nineteen
+workbook pointers (`PMQ-037`..`PMQ-043`, `PMQ-045`..`PMQ-048`, `PMQ-056`,
+`PMQ-060`, `PMQ-110`, and `PMQ-148`..`PMQ-152`); research intake only,
+and the Project Manager makes no class-2 carry. Both fit one direct
+human-started session (`../outbox/OWNER-RUNBOOK.md`).
 
 No publication-gate adoption request is raised until the checkout is
 resolved (`PMD-20261108-001`). Until the gate is installed, only

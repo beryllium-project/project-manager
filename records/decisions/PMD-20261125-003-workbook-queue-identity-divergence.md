@@ -130,6 +130,13 @@ failing while the queue check fails; no global maintenance is implied.
   "P1 PMR-163: reconcile the analysis-workbook queue", then tells the
   Project Manager `done`; the Project Manager verifies with
   `bash ./scripts/pull-queues.sh check`.
+- **Completed 2026-11-26 (152nd turn):** the owner session returned at
+  `2a44ecb` on `integration/all-work-private`, to which local `main` was
+  fast-forwarded on the responsible human's direction. The reissued
+  pointers are `PMQ-140`..`PMQ-157`. `bash ./scripts/pull-queues.sh check`
+  passes after `PML-0139`..`PML-0158` were appended. `PMR-163` is closed,
+  the hold in disposition 3 is lifted, and the exception in dispositions
+  4 and 5 has ended.
 
 ## Provenance
 

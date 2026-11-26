@@ -67,8 +67,31 @@
   checkout's `origin` is the private
   `beryllium-project/analysis-workbook-private`; the former `lx2` copy
   under `~/src/l1/src` is absent.
-- **Observed state:** on `l1` at 2026-11-25T08:25Z (151st turn;
-  `PMD-20261125-003`), maintained inspection observes clean `main` checked
+- **Observed state:** on `l1` at 2026-11-26T02:27Z (152nd turn),
+  maintained inspection observes clean `integration/all-work-private`
+  checked out at `2a44ecb3` ("docs: record the human-directed fast-forward
+  of main (PMR-163)"), with no upstream; local `main` names the same
+  commit and is 57 ahead of last-fetched `origin/main` `4cf44d0`. The
+  responsible human's launcher session for `PMR-163` (started
+  2026-11-26T01:58:03Z) merged `main` (`88b4e3a`) into this line at
+  `0f8dab7`, reissued the eighteen `AWB-20261124-001` pointers append-only
+  as `PMQ-140`..`PMQ-157` in `61bb7c1` (old number plus 106), recorded its
+  return at `c8162ff`, and, on the human's direction "fast fwd main to
+  this line", fast-forwarded `main`; owner-reported validation 438
+  passed, 0 failed. The checked-out queue holds `PMQ-001`..`PMQ-157`,
+  unique and contiguous; all 137 earlier workbook ledger rows match it by
+  raised date and title (two ledger titles are withheld by design), and
+  `pull-queues.sh check` passes with `PML-0139`..
+  `PML-0158`. `PMQ-138` and `PMQ-139` come from direct-human session
+  `AWB-20261118-001` (Supervisor Domains v0.9 review, `2bee820`). None of
+  `2bee820`, `88b4e3a`, `0f8dab7`, `61bb7c1`, `c8162ff`, or `2a44ecb` is
+  on a remote as last fetched. The session's Copilot process was still
+  running at 02:27Z, so the checkout stays a coordination lock, and the
+  two due class-1 edits (`PMQ-053`, `PMQ-054`) are not carried.
+  `public-candidate/analysis-workbook-framework` stays at `2bf4899`, not
+  read. `PMR-163` is closed.
+  Earlier, on `l1` at 2026-11-25T08:25Z (151st turn;
+  `PMD-20261125-003`), maintained inspection observed clean `main` checked
   out at `88b4e3ad` ("analysis: assess Copy Fail against CHERI and Linux
   VBS"), 1 ahead of and 0 behind last-fetched `origin/main` `4cf44d0`; the
   commit is on `main` only and on no remote. It adds the complete private
@@ -380,20 +403,21 @@ git diff --check
 
 ## What the Project Manager may request
 
-`PMR-163` (P1, `PMD-20261125-003`): resolve the queue identifier
-collision between `main` and the research line under the component's own
-identifier and append-only rules, bring the queue onto one checked-out
-line that carries every earlier row, and return the old-to-new mapping
-without pushing. Owner-only, in a human-started owner session; the
-Project Manager carries nothing and the hidden owner is not dispatched.
+Closed 2026-11-26 (152nd turn): `PMR-163` (`PMD-20261125-003`), the
+queue identifier collision between `main` and the research line, resolved
+by the owner at `0f8dab7` and `61bb7c1` with return `c8162ff` and
+checkpoint `2a44ecb`; the reissued pointers are `PMQ-140`..`PMQ-157`.
+The twenty new queue rows are routed to OS-security (`PMR-164`) and the
+CHERI notes (`PMR-165`). Backing up `main` to the private `origin` is the
+responsible human's push (`../outbox/OWNER-RUNBOOK.md`).
 
 `PMR-147` (P3, `PMD-20261108-001`): adopt the project-wide publication gate:
 a `Publication gate` instruction section, the trigger phrase `check
 publication gate`, the gate command among the allowed commands, and a
 contract test, returned without pushing. Housekeeping until publication is
-planned; the push-disabled `public` remote stays disabled. Sequenced after
-`PMR-163` since 2026-11-25, so that the adoption lands on the line that
-carries the queue.
+planned; the push-disabled `public` remote stays disabled. Its
+prerequisite `PMR-163` closed on 2026-11-26, so it is ready when the
+workbook is idle.
 
 A new analysis session on a named aspect and, only after `PMR-052` and
 `PMR-053` return, the bounded cap-talk follow-up inquiry under `PMR-054`.

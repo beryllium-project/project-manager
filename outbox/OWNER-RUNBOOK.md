@@ -1,7 +1,7 @@
 # Owner runbook: current open items
 
 **Maintained by:** `project-manager`
-**Last refreshed:** 2026-11-25
+**Last refreshed:** 2026-11-26
 **Workspace root:** parent of `project-manager/`; exact current root is
 recorded in `../COMPONENTS.md`
 
@@ -402,7 +402,51 @@ remote-tracking refs; if the remote still holds the earlier branches, they
 then appear as remote-tracking refs. The Project Manager never fetches,
 clones, copies, or recovers a repository.
 
-## P1 PMR-163: reconcile the analysis-workbook queue
+## P1 Back up the analysis-workbook (no PMR)
+
+Why: the workbook's `main` is 57 commits ahead of its private `origin`.
+The Supervisor Domains v0.9 review (`2bee820`), the CopyFail session
+(`88b4e3a`), and the queue reconciliation (`0f8dab7`, `61bb7c1`,
+`c8162ff`, `2a44ecb`) exist only on this workstation, and you directed
+that GitHub is the backup (`PMD-20261025-002`).
+
+Why you: the Project Manager pushes no component.
+
+Because `main` now equals `integration/all-work-private`, one helper run
+backs all of it up to the private `origin`
+(`beryllium-project/analysis-workbook-private`). The helper shows the
+commits and asks before pushing. The remote is private, so the gate
+passes it without scanning and nothing is published. Run it when no
+workbook session is writing:
+
+```sh
+cd /home/jmorris/src/beryllium-project/project-manager && bash ./scripts/owner-actions.sh --only review,push_awb
+```
+
+The `public` remote stays push-disabled. The local branch
+`public-candidate/analysis-workbook-framework` (`2bf4899`, a
+clean-history candidate) is not contained in `main` and has no upstream;
+backing it up is a separate choice in a workbook session.
+
+Two queue status edits also remain due in the workbook (`PMQ-053` and
+`PMQ-054`, both `duplicate`). The Project Manager carries them itself in
+a later turn, when the workbook is clean and idle. A carry made with
+`integration/all-work-private` checked out reaches the backup only after
+`main` is fast-forwarded again, because `push_awb` pushes `main`.
+
+## P1 PMR-163: reconcile the analysis-workbook queue — closed 2026-11-26
+
+**Closed (152nd turn).** Your launcher session, started at
+2026-11-26T01:58:03Z, merged `main` into `integration/all-work-private`
+and reissued the CopyFail session's eighteen pointers as
+`PMQ-140`..`PMQ-157` (old number plus 106). On your direction "fast fwd
+main to this line" it then fast-forwarded `main`, so both branches carry
+the same queue at `2a44ecb`. The Project Manager checked the queue
+against its ledger, the live queue check passes, and the seven pointer
+requests are unblocked. Nothing was pushed, so the section above is the
+backup. Nothing here needs rerunning; the text below is historical.
+
+Earlier text for `PMR-163`:
 
 Why: two lines of the workbook have handed out the same eighteen queue
 identifiers. Your 2026-11-24 CopyFail session (`AWB-20261124-001`) ran on
@@ -471,9 +515,8 @@ promotion, licensing, redistribution, and evidence-clearance checks;
 actual visibility and push confirmation are separate. Do not copy
 inventory details into policy or tests. `PMR-066` stays separate.
 
-The request is committed and generated tasking is current (the 151st
-turn; `PMD-20261125-003` keeps the Project Manager committing while the
-workbook queue check fails). Provenance `main` was observed clean at
+The request is committed and generated tasking is current (committed in
+the 151st turn). Provenance `main` was observed clean at
 `b249346` on 2026-11-25T08:29Z, with no Copilot session running there at
 08:33Z. That is point-in-time evidence: confirm that it is still clean
 and that the earlier owner session has exited. Then use a direct owner
@@ -511,8 +554,8 @@ which also corrected its handoff's description of the public `origin`),
 all closed 2026-11-16; P2 Beryllium (`PMR-143`, with `PMR-157`), Helium
 (`PMR-145`; otherwise parked, but its `public` remote
 makes it public-bound), and XRV (`PMR-146`, after its change set is
-committed); P3 analysis-workbook (`PMR-147`, after P1 `PMR-163`) and
-communications (`PMR-148`); P4 formal verification (`PMR-149`) and OS-security
+committed); P3 analysis-workbook (`PMR-147`; its prerequisite `PMR-163`
+closed on 2026-11-26) and communications (`PMR-148`); P4 formal verification (`PMR-149`) and OS-security
 (`PMR-150`, ask first). The CHERI notes checkout, resolved on 2026-11-16
 (`PMD-20261116-001`), is private with no public remote, so no gate-adoption
 request is raised for it now; its startup re-adoption is `PMR-158`. Until a component adopts, `owner-actions.sh` and the global
@@ -733,18 +776,27 @@ Tell the Project Manager what each did. If either cannot load the skill, a
 threat-modeler owner session chooses under `PMR-161` between declaring the
 needed tool and reading the installed skill file directly.
 
-## P3 PMR-158: CHERI notes startup re-adoption
+## P3 PMR-158 and P4 PMR-165: CHERI notes startup re-adoption and pointer triage
 
 Why: your 2026-11-16 direction made the CHERI notes `main` at `888f658`
 canonical (`PMD-20261116-001`), but that history lacks the Project
 Manager tasking startup and handoff wording that the lost `PMR-114` and
 `PMR-119` commits carried. `PMR-158` restores them in one owner session.
-The checkout has no tasking resolver yet, so use the direct-carry route:
-confirm it is clean and no other session is active there, then start:
+The checkout has no tasking resolver yet, so use the direct-carry route.
+
+P4 `PMR-165` (2026-11-26) asks the same owner to decide nineteen workbook
+pointers: fourteen that waited for this checkout to be resolved and five
+from your CopyFail session. It is research intake, and the owner's D4
+gate needs your explicit approval before any reference enters its
+inventory. The command below carries both requests in order; to do
+`PMR-158` alone, tell the session to stop after it.
+
+Confirm the checkout is clean and no other session is active there, then
+start:
 
 ```sh
 cd /home/jmorris/src/beryllium-project/cheri-riscv-notes
-copilot --no-auto-update --yolo --model claude-opus-5.5 --reasoning-effort max --context long_context -i "Carry Project Manager request PMR-158 under this repository's own rules. Read its row in /home/jmorris/src/beryllium-project/project-manager/outbox/component-requests.md with read-only file tools and run no parent or sibling command. Do only that request, validate with this repository's own checks, commit locally only if this repository's rules allow agent commits (otherwise leave the change for the responsible human to commit), append the owner return to meta/handoff.md using /home/jmorris/src/beryllium-project/project-manager/templates/owner-return.md, and do not push."
+copilot --no-auto-update --yolo --model claude-opus-5.5 --reasoning-effort max --context long_context -i "Carry Project Manager requests PMR-158 and then PMR-165 under this repository's own rules, keeping their scopes distinct. Read their rows in /home/jmorris/src/beryllium-project/project-manager/outbox/component-requests.md with read-only file tools and run no parent or sibling command. For PMR-165, read only the named rows of /home/jmorris/src/beryllium-project/analysis-workbook/outbox/pm-queue.md, and ask me before any reference enters the canonical inventory (gate D4). Validate with this repository's own checks, commit locally only if this repository's rules allow agent commits (otherwise leave the change for the responsible human to commit), append the owner return to meta/handoff.md using /home/jmorris/src/beryllium-project/project-manager/templates/owner-return.md, and do not push."
 ```
 
 Then tell the Project Manager `done`; it verifies the return. Private
@@ -1345,17 +1397,17 @@ remain excluded.
 `PMD-20260929-001` recorded authorization; and `PMD-20260929-002` records
 verified completion. Do not rerun `outbox/pmr105-push.sh`.
 
-## P3 PMR-107, PMR-137, and PMR-154: OS-security pointer triage
+## P3 PMR-107, PMR-137, PMR-154, and PMR-164: OS-security pointer triage
 
-**2026-11-25: `PMR-137` and `PMR-154` are blocked on P1 `PMR-163`.** The
-checked-out workbook queue no longer holds their rows (it holds other
-sources under `PMQ-034`..`PMQ-051` and nothing above `PMQ-051`), so wait
-until `PMR-163` closes, or launch with `PMR-107` alone, whose
-`PMQ-031`..`PMQ-033` are unaffected, once you approve the ask-first
-session and the checkout is clean:
+**2026-11-26: unblocked.** `PMR-163` is closed, and the checked-out
+workbook queue holds every row again. `PMR-164` adds fifteen pointers:
+the Supervisor Domains v0.9 Frozen release, the RISC-V specification
+milestone policy, and thirteen Linux kernel vulnerability and integrity
+pointers from your CopyFail session. Once you approve the ask-first
+session and the checkout is clean, one launch carries all four requests:
 
 ```sh
-bash /home/jmorris/src/beryllium-project/project-manager/scripts/owner-session.sh launch osr-claude PMR-107
+bash /home/jmorris/src/beryllium-project/project-manager/scripts/owner-session.sh launch osr-claude PMR-107 PMR-137 PMR-154 PMR-164
 ```
 
 The launcher refuses while the checkout has uncommitted files (five owner
@@ -1374,11 +1426,7 @@ already recorded there and ledgered `duplicate`.
 
 This component is ask-first. Before any owner write, the responsible human
 must approve starting the OS-security owner session. The exact prepared
-request is run from the workspace root:
-
-```sh
-bash ./project-manager/scripts/owner-session.sh launch osr-claude PMR-107 PMR-137 PMR-154
-```
+request is the launch command above.
 
 2026-11-10: `PMR-154` adds twenty-six more workbook pointers for the same
 session; `PMQ-101` and `PMQ-102` are your private conference decks, which
@@ -1493,7 +1541,7 @@ Project Manager carry. Generic fleet agents cannot run any of these writes.
 | `PMR-066` | P3 | `bash ./project-manager/scripts/owner-session.sh launch provenance-review PMR-066` | Packet preloaded for ordinary configuration maintenance. |
 | `PMR-068`, `PMR-113` | P4 | `bash ./project-manager/scripts/owner-session.sh launch helium-te-poc PMR-068 PMR-113` | Parked; preserve frozen refs and gates. |
 | `PMR-070`, `PMR-116` | P3 | `bash ./project-manager/scripts/owner-session.sh launch osr-claude PMR-070 PMR-116`; answer the component's ask-first gate before writing | Packet preloaded; never open `restricted-microsoft`. |
-| `PMR-107`, `PMR-137`, `PMR-154` | P3 | `bash ./project-manager/scripts/owner-session.sh launch osr-claude PMR-107 PMR-137 PMR-154`, only after you approve the ask-first OS-security session (see "P3 PMR-107, PMR-137, and PMR-154: OS-security pointer triage" above) | OS-security owner must decide the forty-three pointers (two are private decks) under its own source/redistribution rules. Do not combine with PMR-070/116 or treat this as class-2 carry. 2026-11-25: `PMR-137` and `PMR-154` are blocked on P1 `PMR-163`; until it closes, launch `PMR-107` alone. |
+| `PMR-107`, `PMR-137`, `PMR-154`, `PMR-164` | P3 | `bash ./project-manager/scripts/owner-session.sh launch osr-claude PMR-107 PMR-137 PMR-154 PMR-164`, only after you approve the ask-first OS-security session (see "P3 PMR-107, PMR-137, PMR-154, and PMR-164: OS-security pointer triage" above) | OS-security owner must decide the fifty-eight pointers (two are private decks) under its own source/redistribution rules. Do not combine with PMR-070/116 or treat this as class-2 carry. Unblocked on 2026-11-26, when `PMR-163` closed. |
 | `PMR-141`, `PMR-151` | - | **Closed 2026-11-16 — do not launch.** | Gate adoption (`68f4379`) and the pinned launch lines (`015c561`) are verified and pushed. `PMR-118` and `PMR-123` closed on 2026-11-08 (verified at `8055bec`). |
 
 Do not paste a follow-up phrase. Every ordinary generated packet includes exact
@@ -1746,8 +1794,8 @@ at work `9d76048` / return `e6c8aad`. Final PMR-063 work `62bd071` / return
   `"commit & push"` backed up, so no push is needed. The local
   `analysis/dasics-cheri-fallback-private` ref has no upstream; keeping or
   deleting it is the workbook owner's choice. PMQ-044 is routed by
-  `PMR-135`, which is blocked on P1 `PMR-163` since 2026-11-25; the eleven
-  CHERI notes rows wait for Project Manager triage after `PMR-163`.
+  `PMR-135`; the eleven CHERI notes rows are routed by `PMR-165` since
+  2026-11-26.
 
 - **Workbook publication decision (no PMR):** both workbook repositories
   are private, so nothing is exposed and nothing is urgent. The `PMR-130`
@@ -1760,9 +1808,8 @@ at work `9d76048` / return `e6c8aad`. Final PMR-063 work `62bd071` / return
   action); have the owner prepare a clean publication line; or publish an
   exact commit, naming what you accept. The Project Manager then records
   the decision.
-- **P4 PMR-131, PMR-135, and PMR-152:** **blocked on P1 `PMR-163` since
-  2026-11-25** (the checked-out workbook queue does not hold these rows;
-  do not launch until it closes). In one human-started XRV owner session, the
+- **P4 PMR-131, PMR-135, and PMR-152:** unblocked on 2026-11-26, when
+  `PMR-163` closed. In one human-started XRV owner session, the
   owner decides under its review-log rules whether to record PMQ-034..036
   and PMQ-044, PMQ-050, PMQ-055, PMQ-061, and PMQ-069 as pointer-only
   entries, and reports each as recorded, already represented, or declined.
@@ -1777,9 +1824,8 @@ at work `9d76048` / return `e6c8aad`. Final PMR-063 work `62bd071` / return
   change set is uncommitted, because it counts any change as dirty; see
   "P2 XRV uncommitted publication-preparation change set" first.
   `PMR-152` (2026-11-10) adds twenty-three more workbook pointers.
-- **P4 PMR-136 and PMR-153:** **blocked on P1 `PMR-163` since 2026-11-25**
-  (the checked-out workbook queue does not hold these rows; do not launch
-  until it closes). In a human-started formal-verification owner session (`PMR-153`, 2026-11-10, adds fourteen more workbook pointers),
+- **P4 PMR-136 and PMR-153:** unblocked on 2026-11-26, when `PMR-163`
+  closed. In a human-started formal-verification owner session (`PMR-153`, 2026-11-10, adds fourteen more workbook pointers),
   the owner decides under its bibliography rules whether to record PMQ-049
   (MILS component integration), PMQ-066 (TF-RMM CBMC application note),
   and PMQ-067 (Keystone secure-boot patch and bootrom measurement); TF-RMM
@@ -1867,8 +1913,9 @@ at work `9d76048` / return `e6c8aad`. Final PMR-063 work `62bd071` / return
 - **P3 PMR-107, PMR-137, and PMR-154:** after the responsible human satisfies
   OS-security's ask-first convention, triage only PMQ-031..033, the
   fourteen PMR-137 pointers, and the twenty-six PMR-154 pointers under the public-source rules; never access
-  restricted material. `PMR-137` and `PMR-154` are blocked on P1 `PMR-163`
-  since 2026-11-25; until it closes, launch `PMR-107` alone.
+  restricted material. `PMR-164` (2026-11-26) adds fifteen more pointers
+  for the same session; `PMR-137` and `PMR-154` are unblocked since
+  `PMR-163` closed on 2026-11-26.
 - **P4 PMR-125:** Project Manager-owned `CRQ-003` todo to investigate RVV
   use in the Beryllium hypervisor. The 2026-10-10 Beryllium hold ended on
   2026-10-11; the todo stays parked until you want the investigation

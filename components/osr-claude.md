@@ -20,7 +20,7 @@
   related index edits, with owner validation passing and no publication. It
   lists the analysis-workbook review of the proposal as pending; workbook
   session `AWB-20261023-001` records that review component-side. Pointer
-  triage `PMR-107`, `PMR-137`, and `PMR-154` (2026-11-10, twenty-six more) (P3, ask-first) are open; `PMR-137` and `PMR-154` are blocked on P1 `PMR-163` since 2026-11-25 (`PMD-20261125-003`), and `PMR-107` is not. Earlier: clean
+  triage `PMR-107`, `PMR-137`, `PMR-154` (2026-11-10, twenty-six more), and `PMR-164` (2026-11-26, fifteen more: the Supervisor Domains v0.9 Frozen release, the RISC-V milestone policy, and thirteen Linux kernel vulnerability and integrity pointers) (P3, ask-first) are open; `PMR-137` and `PMR-154` were blocked on `PMR-163` from 2026-11-25 until it closed on 2026-11-26. Earlier: clean
   `main` at `86645d4`, synchronized with private active `origin/main`;
   owner return records independently authorized executable-backlog
   integration with maintained checks passing and no restricted access. Clean root snapshot `58f8023` remains the reviewed
@@ -65,6 +65,12 @@ a `Publication gate` instruction section, the trigger phrase `check
 publication gate`, the gate command among the allowed commands, and a
 contract test, returned without pushing. Ask the responsible human first;
 never access the restricted subtree.
+
+Pointer triage `PMR-107`, `PMR-137`, `PMR-154`, and `PMR-164` (P3,
+ask-first): fifty-eight workbook pointers for one owner session, decided
+under the owner's public-source and redistribution rules, with no
+restricted access and no execution of any proof-of-concept, exploit, or
+tool.
 
 Removal of stale handoff statements (`PMR-002`, closed 2026-09-06: the owner
 applied the exact two-line replacement the Project Manager had recorded,
