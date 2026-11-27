@@ -6,6 +6,7 @@ Durable, cross-component coordination records owned by the Project Manager.
 | --- | --- | --- |
 | `assurance/` | Assurance-transfer records that summarize exact evidence boundaries carried between components | File name; each file states its component, revisions, and claim limits |
 | `decisions/` | Project Manager dispositions and coordination decisions | `PMD-YYYYMMDD-NNN-<slug>.md`, allocated by `scripts/new-record.sh` using UTC |
+| `archive/` | Frozen copies of the handoff and the owner runbook as they stood before `PMD-20261127-001` cut them to the current state. They are history: never update them, and read them only when a question needs it | File name states the last turn covered |
 
 Rules:
 
