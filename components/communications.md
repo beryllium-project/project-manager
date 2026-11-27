@@ -50,7 +50,7 @@ authorizes it.
 
 ```sh
 copilot --model claude-opus-5.5 --reasoning-effort max --context long_context --yolo   # ordinary session; no custom agent
-bash tests/validate-agent.sh   # contract test for the Publication gate section
+bash tests/validate-agent.sh   # contract test for its Project Manager tasking and Publication gate sections
 ```
 
 Before each commit of public-safe copy, sessions run the workstation
@@ -62,8 +62,11 @@ checker lives outside every repository.
 When no session is open here, the Project Manager may start unattended
 owner sessions with `scripts/owner-auto.sh run` and verifies each result. It
 makes no automatic backup: this component's rule requires the responsible
-human's consent at the time for every push, so pushes stay the human's until
-the responsible human changes that rule.
+human's consent at the time for every push, and general consent does not
+carry forward. `scripts/owner-auto.sh push` refuses it without
+`--human-confirmation` carrying the human's words for that push
+(`PMD-20261127-002`). Standing backups would need an owner request that
+changes the rule first, on the human's word.
 
 Observed state: `../../COMPONENTS.md` (parent registry). Open requests:
 `../outbox/component-requests.md`, or `check Project Manager tasking` in the

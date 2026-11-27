@@ -8,8 +8,8 @@
   `legacy-backup` and `msft-inactive` are inactive reference remotes for the
   former private backup and Microsoft-origin homes. Publication is blocked
   on the responsible human's disclosure decision, and any visibility change
-  also waits for this component's adoption of the publication gate and the
-  gate's `audit` of every ref (`PMD-20261108-001`).
+  also waits for the publication gate's `audit` of every ref
+  (`PMD-20261108-001`).
 - **Ownership:** private research survey (XRV), owner-maintained. The
   Project Manager writes here only to carry class-3 Project Manager-role
   wording under
@@ -46,11 +46,16 @@ non-CHERI comparisons include Supervisor Domain Isolation / SmMTT.
 - Update `HANDOFF.md` before every push and include that update in the
   pushed change set.
 
-## Commands
+## Commands (from `../cheri-hypervisor-research`; the Project Manager runs none)
 
-No build, test, or lint toolchain is configured in its committed state;
-owner review and `git diff --check` are the checks. The Project Manager runs
-none.
+```sh
+python -m mkdocs build --strict           # wiki build (Python 3.14, requirements-wiki.txt)
+python -m unittest discover -s tests      # repository tests
+git diff --check
+```
+
+No research-system build or lint toolchain is configured; research content
+is checked by owner review.
 
 ## Automation (`PMD-20261127-001`)
 

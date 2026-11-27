@@ -18,6 +18,7 @@ Usage:
                     [--note <file>] [--agent <name>]
   owner-auto.sh verify <component> <base-commit>
   owner-auto.sh push <component> [--public-confirmation "<exact statement>"]
+                     [--human-confirmation "<exact statement>"]
   owner-auto.sh sessions
 
 run       start one unattended owner session for open requests assigned to
@@ -31,14 +32,18 @@ run       start one unattended owner session for open requests assigned to
 verify    read-only: commits after <base-commit> with their paths and
           trailers, worktree state, remote-tracking refs, and tag count.
 push      fast-forward the checked-out branch to its upstream remote. A
-          private remote is a backup and needs no confirmation. A public
+          private remote is a backup and needs no confirmation, except
+          where the component's own rules bar an automated push
+          (communications, Helium): those need --human-confirmation with
+          the responsible human's exact words for that push
+          (PMD-20261127-002). OS-security needs PM_OSR_CONSENT. A public
           remote needs --public-confirmation with the responsible human's
           exact words for that push, and a passing publication gate check.
           Never forces, never pushes tags, never touches Beryllium.
 sessions  read-only: live Copilot CLI sessions and their directories.
 
 Environment: PM_OWNER_AUTO_TIMEOUT (seconds, default 7200); PM_OSR_CONSENT
-(the responsible human's exact yes for OS-security sessions).
+(the responsible human's exact yes for OS-security sessions and backups).
 EOF
 }
 
@@ -66,6 +71,10 @@ copilot_home=${COPILOT_HOME:-$HOME/.copilot}
 time_limit=${PM_OWNER_AUTO_TIMEOUT:-7200}
 decision=PMD-20261127-001
 max_sessions=4
+# Components whose own rules bar an automated push. PMD-20261127-001 changes
+# no component's rules, so these are pushed only with the responsible
+# human's words for that push (PMD-20261127-002).
+push_needs_human_words=(communications helium-te-poc)
 # Every launch pins the single-model SOP (PMD-20261006-001, PMD-20261108-003).
 copilot_model=claude-opus-5.5
 copilot_effort=max
@@ -531,7 +540,7 @@ cmd_verify() {
 }
 
 cmd_push() {
-    local confirmation='' branch upstream remote counts behind ahead pid url kind log
+    local confirmation='' human_words='' name branch upstream remote counts behind ahead pid url kind log
     (($# >= 1)) || { usage; exit 2; }
     resolve_component "$1"
     shift
@@ -543,10 +552,22 @@ cmd_push() {
             shift
             [[ -n $confirmation ]] || die "--public-confirmation needs the responsible human's exact words"
             ;;
+        --human-confirmation)
+            (($# >= 2)) || die "--human-confirmation needs the responsible human's exact words"
+            human_words=$2
+            shift
+            [[ -n $human_words ]] || die "--human-confirmation needs the responsible human's exact words"
+            ;;
         *) die "unknown argument: $1" ;;
         esac
         shift
     done
+    for name in "${push_needs_human_words[@]}"; do
+        [[ $component != "$name" || -n $human_words ]] ||
+            die "$component's own rules bar an automated push; it needs the responsible human's words for this push (--human-confirmation; PMD-20261127-002)"
+    done
+    [[ $component != osr-claude || -n ${PM_OSR_CONSENT:-} ]] ||
+        die "OS-security is ask-first: set PM_OSR_CONSENT to the responsible human's exact yes for that repository"
     branch=$(git_safe -C "$component_root" symbolic-ref --quiet --short HEAD 2>/dev/null) ||
         die "$component is on a detached HEAD"
     upstream=$(git_safe -C "$component_root" rev-parse \
@@ -579,6 +600,8 @@ cmd_push() {
     {
         printf 'component\t%s\nbranch\t%s\nupstream\t%s\nahead\t%s\n' "$component" "$branch" "$upstream" "$ahead"
         printf 'head\t%s\nremote-visibility\t%s\n' "$(git_safe -C "$component_root" rev-parse --verify HEAD)" "${kind:-unknown}"
+        [[ -z $human_words ]] || printf 'human-confirmation\t%s\n' "$human_words"
+        [[ $component != osr-claude ]] || printf 'os-security-consent\t%s\n' "${PM_OSR_CONSENT:-}"
     } >"$log"
     case $kind in
     private) ;;

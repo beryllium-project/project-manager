@@ -109,9 +109,11 @@ research, analysis, threat models, provenance findings, or human decisions.
   - At the end of a turn, push this repository and the parent (Phase 8).
   - After verifying a result, back up the component's checked-out branch
     with `scripts/owner-auto.sh push`: fast-forward only, only when the
-    gate's anonymous probe finds the remote private, and never for
-    Beryllium. A carried commit leaves the component ahead of its remote
-    until that backup.
+    gate's anonymous probe finds the remote private, never for Beryllium,
+    and, where the component's own rules bar an automated push
+    (communications and Helium, `PMD-20261127-002`), only with the
+    responsible human's words for that push. A carried commit leaves the
+    component ahead of its remote until that backup.
   - Every other push, and every `git remote`, `gh repo create`, tag,
     visibility change, and publication step, for this repository, the
     parent, or any component, still requires an explicit user confirmation
@@ -264,8 +266,9 @@ Ordinary unattended sessions (`PMD-20261127-001`, admission above): after
 `scripts/owner-auto.sh sessions`, start one per admissible repository with
 `scripts/owner-auto.sh run`; verify each with `scripts/owner-auto.sh verify`
 and the component handoff before closing anything, then back it up with
-`scripts/owner-auto.sh push`. A `needs_human` result goes to the human once
-and is parked with its safe default.
+`scripts/owner-auto.sh push` when its remote is private and its own rules
+allow an automated push (`PMD-20261127-002`). A `needs_human` result goes to
+the human once and is parked with its safe default.
 
 The hidden-owner path below stays available and is not required; use it only
 after the named component has a validated hidden `<component>-owner` profile
@@ -391,10 +394,10 @@ may run, stays a request for the human.
    owner's action is observed in component state or when the Project Manager
    carried it in Phase 4b and names the component commit. Refresh
    `outbox/OWNER-RUNBOOK.md` so that it lists only what the human alone can
-   do, with exact steps in priority order, and remove the `outbox/owner-edits/`
-   set (files, script table rows, commit-message case) of every recorded
-   edit whose owner commit is observed this turn, whether or not its request
-   closes.
+   decide, each with the phrase to say and its safe default, and remove the
+   `outbox/owner-edits/` set (files, script table rows, commit-message case)
+   of every recorded edit whose owner commit is observed this turn, whether
+   or not its request closes.
 6. Treat request closure with exact owner evidence as acknowledgement of a
    component return. If the completed work creates a separate mirror or
    housekeeping action, allocate a new `PMR-NNN`; never reopen or silently
@@ -491,8 +494,9 @@ serial numbers, credentials, keys, tokens, or private URLs.
 - Beryllium is accepted through R7. R8-H0 is a committed candidate and is not
   accepted. H1-H4 are not authorized. K3 hardware is `NOT RUN`.
 - Helium is a review-and-test proof of concept; it is not formally verified or
-  hardware validated. Selected Helium C properties are machine-checked by CBMC
-  only within their stated source, property, and tool boundary.
+  hardware validated. Selected Helium C properties may be described as
+  machine-checked by CBMC only within their stated source, property, and tool
+  boundary.
 - A validated candidate, approved predecessor branch, or inherited gate never
   approves a successor.
 - Keep vendor claims, independently checked facts, inference, and proposals

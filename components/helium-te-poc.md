@@ -23,9 +23,9 @@ across a fenced G-stage root switch) and the bounded-verification pathfinder
 for Beryllium.
 
 Helium is a review-and-test proof of concept and is not formally verified or
-hardware validated. Selected Helium C properties are machine-checked by CBMC
-through Tier 8, only within their stated source, property, and tool
-boundary. The component states that the responsible human selected Tier 8 as
+hardware validated. Selected Helium C properties may be described as
+machine-checked by CBMC, through Tier 8, only within their stated source,
+property, and tool boundary. The component states that the responsible human selected Tier 8 as
 the endpoint of Helium's formal-verification experimentation and that the
 approved Tier 8 refs stay frozen. Its statements, including what stays
 outside the proof boundary, are recorded without review in
@@ -74,9 +74,11 @@ make toolcheck         # lightweight tools/syntax/policy/host-fixture gate
 
 When no session is open here, the Project Manager starts unattended owner
 sessions with `scripts/owner-auto.sh run`, on the checked-out private
-`for-review` line only, verifies each result, and backs that line up to the
-private `origin` with `scripts/owner-auto.sh push`. It never pushes to the
-`public` remote.
+`for-review` line only, and verifies each result. Helium's handoff says
+automation must not push, so `scripts/owner-auto.sh push` refuses it without
+`--human-confirmation` carrying the responsible human's words for that push
+of `for-review` to the private `origin` (`PMD-20261127-002`). The Project
+Manager never pushes to the `public` remote.
 
 Observed state: `../../COMPONENTS.md` (parent registry). Open requests:
 `../outbox/component-requests.md`, or `check Project Manager tasking` in the

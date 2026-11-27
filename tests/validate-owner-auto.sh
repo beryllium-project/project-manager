@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Contract tests for scripts/owner-auto.sh (PMD-20261127-001). Everything
+# Contract tests for scripts/owner-auto.sh (PMD-20261127-001,
+# PMD-20261127-002). Everything
 # runs in a sandbox with a Copilot stub, a gate stub, and local remotes.
 # No real session is started and nothing outside the sandbox is written.
 
@@ -59,7 +60,7 @@ sys.exit(2)
 PYEOF
 printf '/outbox/tasking/*.md\n/scratch/\n/scripts/gate-refuses\n' >"$pm/.gitignore"
 printf '# Global startup status fixture\n' >"$ws/SOT.md"
-for name in alpha beta gamma beryllium-hypervisor osr-claude; do
+for name in alpha beta gamma beryllium-hypervisor osr-claude communications; do
     printf '# %s\n' "$name" >"$pm/components/$name.md"
 done
 cat >"$pm/outbox/component-requests.md" <<'TABLE'
@@ -96,6 +97,7 @@ make_component beta private-beta
 make_component gamma public-gamma
 make_component beryllium-hypervisor -
 make_component osr-claude -
+make_component communications private-communications
 
 run_env=(env PM_TASKING_ROOT="$pm" PM_TASKING_WORKSPACE="$ws"
     COPILOT_HOME="$copilot_home" COPILOT_BIN="$sandbox/copilot-stub"
@@ -234,6 +236,25 @@ if [[ $(git --git-dir="$remotes/private-beta.git" rev-parse main) == "$(git -C "
 else
     fail "the private remote received the commit"
 fi
+
+# A component whose own rules bar an automated push (PMD-20261127-002).
+printf 'more\n' >>"$ws/communications/work.txt"
+fixture_git -C "$ws/communications" commit -qam "communications owner work"
+communications_remote_before=$(git --git-dir="$remotes/private-communications.git" rev-parse main)
+expect_exit "push refuses a component whose own rules bar an automated push" 1 \
+    auto push communications
+expect_last "push names the component's own rules" "own rules bar an automated push"
+if [[ $(git --git-dir="$remotes/private-communications.git" rev-parse main) == "$communications_remote_before" ]]; then
+    pass "the remote is unchanged after that refusal"
+else
+    fail "the remote is unchanged after that refusal"
+fi
+expect_exit "push backs it up with the human's words for that push" 0 \
+    auto push communications --human-confirmation "push communications"
+log=$(sed -n 's/^owner-auto push: .*; log \(.*\)$/\1/p' "$sandbox/last.out" | head -n 1)
+expect_file_text "the push log quotes the human's words" "$log" "push communications"
+expect_exit "push refuses OS-security without the human's yes" 1 auto push osr-claude
+expect_last "push names the ask-first rule" "ask-first"
 
 printf 'more\n' >>"$ws/gamma/work.txt"
 fixture_git -C "$ws/gamma" commit -qam "gamma owner work"

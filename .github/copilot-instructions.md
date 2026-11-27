@@ -84,7 +84,7 @@ Use `execute` only for:
   `add <exact paths>`, and `commit`, only while carrying a request under
   `PMD-20260904-003` in a carry-eligible component.
 
-Every other `git -C <component>` subcommand (`reset`, `clean`, `checkout`,
+Every other `git -C <component>` subcommand (`reset`, `clean`, `checkout`, `switch`,
 `stash`, `rebase`, `branch`, `push`, `remote`, `tag`, `commit --amend`) and
 every other command inside a component are prohibited; a component push runs
 only through `scripts/owner-auto.sh push`, and observed component state comes
@@ -204,8 +204,11 @@ By the responsible human's standing direction, without asking each time:
   `python3 -I -B scripts/publication-gate.py check --remote origin` passes.
 - After verifying a result, it backs up the component's checked-out branch
   with `scripts/owner-auto.sh push`: fast-forward only, only when the gate's
-  anonymous probe finds the remote private, and never for Beryllium. A
-  carried commit leaves the component ahead of its remote until that backup.
+  anonymous probe finds the remote private, never for Beryllium, and, where
+  the component's own rules bar an automated push (communications and
+  Helium, `PMD-20261127-002`), only with the responsible human's words for
+  that push. A carried commit leaves the component ahead of its remote
+  until that backup.
 - Every other push, and every `git remote`, `gh repo create`, tag,
   visibility change, and publication step, for this repository, the parent,
   or any component, still requires an explicit user confirmation in the same

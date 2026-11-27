@@ -6,9 +6,9 @@
 recorded in `../COMPONENTS.md`
 
 The Project Manager does the routine work itself (`PMD-20261127-001`): it
-starts owner sessions, checks their results, backs up private repositories,
-and pushes the two coordination repositories. This file lists only what
-needs you. The step lists it replaced are frozen in
+starts owner sessions, checks their results, backs up private repositories
+where their own rules allow it, and pushes the two coordination
+repositories. This file lists only what needs you. The step lists it replaced are frozen in
 `records/archive/OWNER-RUNBOOK-through-turn-154.md`.
 
 ## Decisions waiting for you
@@ -19,8 +19,8 @@ push you confirmed, so you copy no command.
 | Decision | Say | Until you do |
 | --- | --- | --- |
 | Publish the local commits in the two public tool repositories? provenance-review holds 7 (its rule updates and the 25 Nov inventory notes) and threat-modeler holds 3 (startup rules). The publication gate's check passes for both. | `publish both`, `publish provenance`, or `publish threat-modeler` | They stay on this workstation only, with no backup. |
-| May the Project Manager run sessions in OS-security? Eight requests wait there. It never opens the restricted material. | `os-security yes` | Those requests keep waiting; nothing breaks. |
-| May the Project Manager back up communications without asking? That repository's own rule requires your consent at each push. | `communications backups yes` | Its 2 new commits stay on this workstation only. |
+| May the Project Manager run sessions in OS-security and back up their results to its private remote? Eight requests wait there. It never opens the restricted material. | `os-security yes` | Those requests keep waiting; nothing breaks. |
+| Back up communications and Helium to their private remotes? Their own rules bar an automated push: communications needs your consent at each push, and Helium's handoff says automation must not push. | `back up both` (this once), or `always back up both` (their owner sessions change those rules first) | 2 new commits in each stay on this workstation only. |
 
 Optional, with no deadline; the safe default already applies:
 
@@ -29,6 +29,8 @@ Optional, with no deadline; the safe default already applies:
 - `helium exception` lets Helium's instructions name the publication-gate
   skill literally (`PMR-145-Q01`). Default: they name it by its role,
   because Helium's source policy rejects the project's retired name.
+- `workbook branch back` returns the analysis-workbook checkout to
+  `integration/all-work-private`. Default: it stays on `main`.
 
 ## To stop or narrow the automation
 
@@ -46,15 +48,19 @@ from the workspace root:
 bash ./project-manager/scripts/owner-session.sh launch <component> <PMR-NNN>
 ```
 
-In any owner session, `check Project Manager tasking` shows that
-component's open requests. An owner session that uses a sibling's research
+In an owner session, `check Project Manager tasking` shows that component's
+open requests (not yet in OS-security, where that startup is one of the
+waiting requests). An owner session that uses a sibling's research
 loads `cross-repo-collaboration` first (`PMD-20260917-001`).
 
 ## What the Project Manager never does for you
 
-- Publish anything, change a repository's visibility, create a repository or
-  a remote, tag, or force-push.
-- Push a component to a public remote without your word for that push.
+- Publish anything, or push a component to a public remote, without your
+  word for that push.
+- Push communications or Helium, whose own rules bar an automated push,
+  without your word for that push.
+- Change a repository's visibility, create a repository or a remote, tag,
+  force-push, or switch a component's branch.
 - Start a session in Beryllium, which is your own working repository. Its
   open requests are picked up when one of its sessions checks tasking.
 - Start a session in OS-security without your yes, or open its restricted

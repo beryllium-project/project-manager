@@ -49,9 +49,10 @@ tools/md-to-html.sh           # regenerate registered HTML
 
 ## Automation (`PMD-20261127-001`)
 
-Sessions only after the responsible human's yes for this repository:
-`scripts/owner-auto.sh run` refuses OS-security without `PM_OSR_CONSENT`
-carrying those exact words. With that yes, and no session open here, the
+Sessions and backups only after the responsible human's yes for this
+repository: `scripts/owner-auto.sh` refuses OS-security unless
+`PM_OSR_CONSENT` is set; the Project Manager sets it to the human's words,
+which the run logs. With that yes, and no session open here, the
 Project Manager starts unattended owner sessions, verifies each result, and
 backs up the checked-out branch to the private `origin` with
 `scripts/owner-auto.sh push`. Without it, the Project Manager gives the

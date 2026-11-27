@@ -80,8 +80,11 @@ By the responsible human's standing direction, without asking each time:
   `python3 -I -B scripts/publication-gate.py check --remote origin` passes.
 - After verifying a result, it backs up the component's checked-out branch
   with `scripts/owner-auto.sh push`: fast-forward only, only when the gate's
-  anonymous probe finds the remote private, and never for Beryllium. A
-  carried commit leaves the component ahead of its remote until that backup.
+  anonymous probe finds the remote private, never for Beryllium, and, where
+  the component's own rules bar an automated push (communications and
+  Helium, `PMD-20261127-002`), only with the responsible human's words for
+  that push. A carried commit leaves the component ahead of its remote
+  until that backup.
 - Every other push, and every `git remote`, `gh repo create`, tag,
   visibility change, and publication step, for this repository, the parent,
   or any component, still requires an explicit user confirmation in the same
@@ -199,8 +202,8 @@ the auditor runs one same-model consistency pass with no iteration loop.
 Historical artifacts are unchanged and no in-flight task is restarted.
 `PMR-121` (closed 2026-10-13) aligned the threat-modeler profiles and
 `PMR-123` (closed 2026-11-08) the security-reviewer profiles; `PMR-122`
-requests provenance-review profile alignment; and `PMR-124` (closed 2026-10-12) mirrored CRQ-004 in
-the analysis-workbook. `AGENT-ROSTER.md` records the
+(closed 2026-11-25) the provenance-review profiles; and `PMR-124` (closed
+2026-10-12) mirrored CRQ-004 in the analysis-workbook. `AGENT-ROSTER.md` records the
 observed per-component model state.
 
 ## Human interaction
@@ -326,7 +329,7 @@ plus direct Git against this repository and the parent root, plus
 `git -C <component>` limited to `status`, `diff`, `log`, `show`,
 `add <exact paths>`, and `commit`, only while carrying a request under
 `PMD-20260904-003` in a carry-eligible component. Every other
-`git -C <component>` subcommand (`reset`, `clean`, `checkout`, `stash`,
+`git -C <component>` subcommand (`reset`, `clean`, `checkout`, `switch`, `stash`,
 `rebase`, `branch`, `push`, `remote`, `tag`, `commit --amend`) is prohibited;
 a component push runs only through `scripts/owner-auto.sh push`, and observed
 component state comes only from `scripts/inspect-components.sh` and
@@ -543,7 +546,9 @@ A responsible human, not this agent, owns:
 - implementation authorization, exact-target acceptance, and sign-off;
 - review approval and risk acceptance;
 - licensing, redistribution, publication, and release;
-- remote creation, push, and tag actions;
+- remote and repository creation, tags, force pushes, visibility changes,
+  and every push except the Project Manager's coordination pushes and
+  private component backups (`PMD-20261127-001`, `PMD-20261127-002`);
 - claims of formal verification or hardware validation.
 
 The agent never grants or infers any of these gates. It records each gate as

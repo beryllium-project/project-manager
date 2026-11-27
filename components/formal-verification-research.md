@@ -51,10 +51,15 @@ claim that Helium is formally verified.
   removes them (`PMD-20260904-004`). A carried pointer admits or validates
   no source.
 
-## Commands
+## Commands (from `../formal-verification-research/`; the Project Manager runs none)
 
-No configured build, test, or lint toolchain; validation is editorial review
-by the owner. The Project Manager runs none.
+```sh
+git diff --check
+bash tests/check-publication-gate.sh   # contract test for its Publication gate section
+```
+
+There is no build or lint command; research content is checked by the
+owner's editorial review.
 
 ## Automation (`PMD-20261127-001`)
 

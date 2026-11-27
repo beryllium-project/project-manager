@@ -9,8 +9,9 @@
 # application of the exact owner-side text edits recorded as PMR requests,
 # an opt-in search for retained PM artifact candidates, and the fetch that
 # lets the next coordination turn observe the result. It ends with the open
-# requests listed by priority (outbox/component-requests.md; exact steps in
-# outbox/OWNER-RUNBOOK.md).
+# requests listed by priority (outbox/component-requests.md). The Project
+# Manager works through them itself (PMD-20261127-001); the decisions that
+# wait for the human are in outbox/OWNER-RUNBOOK.md.
 #
 # This script is never executed by the Project Manager agent, in any mode:
 # fetch, remote creation, gh, component pushes, and every write inside a
@@ -1196,7 +1197,7 @@ print_list() {
 # external input).
 still_yours() {
     local file=$pm_root/outbox/component-requests.md
-    printf '\nStill yours: open requests by priority (P0 first); exact steps in outbox/OWNER-RUNBOOK.md\n'
+    printf '\nOpen requests by priority (P0 first). The Project Manager works through them itself (PMD-20261127-001); what needs you is in outbox/OWNER-RUNBOOK.md\n'
     if [[ ! -f $file ]]; then
         printf '  (outbox/component-requests.md not found)\n'
         return 0
@@ -1209,7 +1210,7 @@ still_yours() {
             if (length(req) > 150) req = substr(req, 1, 147) "..."
             printf "  - %s %s (%s): %s\n", trim($8), trim($2), trim($4), req
         }' "$file" | sort -k2,2 -k3,3
-    printf '  - the runbook also lists the items that are not requests (Beryllium gates) and the items closed since the last turn\n'
+    printf '  - the current position and the open human gates are in HANDOFF.md\n'
     return 0
 }
 

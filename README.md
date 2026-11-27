@@ -124,7 +124,8 @@ worktree or only earlier changes; at most four sessions, one writer per
 repository). At the end of a turn it pushes this
 repository, after the publication gate's `check`, and the parent, and it
 backs up verified component work to private remotes with
-`scripts/owner-auto.sh push`. Any component push to a public remote, force
+`scripts/owner-auto.sh push`, where the component's own rules allow an
+automated push (`PMD-20261127-002`). Any component push to a public remote, force
 push, tag, new remote or repository, visibility change, and publication
 still needs the human's explicit same-turn confirmation.
 
@@ -389,19 +390,9 @@ bash "${PWD%/*}/project-manager/scripts/project-tasking.sh" resolve .
 `check Project Manager tasking` means run that exact resolver from the
 logical workspace entry. An agent must stop on failure; it must not search
 session history, task databases, background agents, prior chat, or memory as
-a fallback. Component-owned entry points are tracked by
-`PMR-063..PMR-072`. PMR-108's 2026-10-01 inventory found the SOT startup
-anchor already active for Project Manager, analysis-workbook,
-formal-verification-research, and provenance-review. Distinct owner requests
-`PMR-113`, `PMR-116`, and `PMR-117` are the three remaining child-owned
-gaps; security-reviewer `PMR-118` closed on 2026-11-08.
-Beryllium PMR-112 is complete at owner work `2313cbe0`, return `55b568b4`,
-and checkpoint `93819fd9`; as of the 2026-10-11 refs inspection all three
-are contained in last-fetched `origin`. CHERI notes PMR-114 is complete at
-owner work `8d1bc9d` / return `7fb49f4`, which were never pushed and have
-no known local copy after the 2026-10-25 return to `l1`
-(`PMD-20261025-001`), and XRV PMR-115 is complete at owner work/return
-`7361de4`, which remains local and unpushed.
+a fallback. Every registered component has adopted this startup and the
+SOT anchor except OS-security, where `PMR-070` (tasking) and `PMR-116` (SOT
+anchor) stay open behind its ask-first rule.
 
 From the workspace root, use
 `bash ./project-manager/scripts/project-tasking.sh resolve <component>`.

@@ -60,9 +60,9 @@ Never open `../osr-claude/sources/restricted-microsoft/`.
    only paths inside the request's class, and names the request identifier;
    every `open` row carries a priority `P0`-`P4` (`P0` added by
    `PMD-20261108-001`) and every other row `-`, and
-   `outbox/OWNER-RUNBOOK.md` lists only what the human alone can do, each
-   item with the same priority as its request and steps consistent with the
-   request text and the recorded edit files in `outbox/owner-edits/`.
+   `outbox/OWNER-RUNBOOK.md` lists only what the human alone can decide,
+   each item consistent with its request, with the handoff's "Needs you"
+   table, and with the recorded edit files in `outbox/owner-edits/`.
 7. Wording discipline: acceptance, approval, sign-off, publication, release,
    formal-verification, and hardware-validation claims appear only as open
    gates or as named human records; assurance boundaries use the exact
