@@ -19,8 +19,7 @@ is unanswered.
 ### Needs you
 
 Nothing. Your three answers of 2026-11-27 are carried out, and no open
-request needs a decision from you now. The choices below are optional,
-and their safe defaults already apply.
+request needs a decision from you now.
 
 Optional, with no deadline; the safe default already applies:
 
@@ -51,9 +50,9 @@ Optional, with no deadline; the safe default already applies:
 
 | Area | State |
 | --- | --- |
-| This turn (156, on `l1`) | You said `"publish both, is-security yes, back up both."`, which the Project Manager read as the three phrases it had offered, the middle one as `os-security yes` (`PMD-20261127-003`). It published the local commits of provenance-review (7) and threat-modeler (3) after the publication gate's check passed for each; backed up communications and Helium to their private remotes, once; and ran two OS-security sessions, both verified: your HotSoS link catalog of 2026-11-02 is committed as it stood, the tasking startup and the publication gate are adopted, and 58 research pointers are triaged (52 recorded, 1 already present, 5 declined), all backed up to its private remote. |
+| This turn (156, on `l1`) | You said `"publish both, is-security yes, back up both."`, which the Project Manager read as the three phrases it had offered, the middle one as `os-security yes` (`PMD-20261127-003`). It published the local commits of provenance-review (7) and threat-modeler (3) after the publication gate's check passed for each; backed up communications and Helium to their private remotes, once; and ran three OS-security sessions and one analysis-workbook session, all verified: your HotSoS link catalog of 2026-11-02 is committed as it stood (the Project Manager's reading of your yes; you may amend or revert it), the tasking startup and the publication gate are adopted, and 58 research pointers are triaged (55 recorded, three of them after the workbook corrected their locators, 1 already present, 2 declined: your two private decks, which have no public copy). The workbook session also checked the two decks' recorded hashes; one was wrong and is corrected. Everything is backed up to the private remotes. |
 | Coordination repositories | The Project Manager pushes both at the end of each turn: this repository (public, only after the gate check passes) and the parent (private). |
-| Open requests | 11, down from 36 two turns ago. None needs a decision from you now. |
+| Open requests | 10, down from 36 two turns ago. None needs a decision from you now. |
 | Beryllium | Your own working repository; a session is open there. The Project Manager watches it by lock-free status only, starts nothing in it, and writes nothing. |
 | Assurance wording | Beryllium is accepted through R7. R8-H0 is a committed candidate and is not accepted. H1-H4 are not authorized. K3 hardware is `NOT RUN`. Helium is a review-and-test proof of concept, not formally verified or hardware validated. Beryllium's own records describe its later stages; Project Manager records do not adopt them. |
 
@@ -93,7 +92,6 @@ they wait on:
 | Beryllium's own sessions | `PMR-143` and `PMR-157` (P2), `PMR-155` and `PMR-156` (P4); a Beryllium session picks them up with `check Project Manager tasking` |
 | Your optional approval (`approve the eight`) | `PMR-165` (eight proposed CHERI notes references) |
 | Parked ideas (`schedule rvv`, `schedule oss alignment`) | `PMR-125` (an RVV investigation), `PMR-076` (an OSS-alignment skill) |
-| The Project Manager, next | `PMR-171` (OS-security: three pointers that the workbook re-raised with corrected locators) |
 
 ## Components
 
@@ -114,7 +112,7 @@ Observed state is in `../COMPONENTS.md`; rules and commands for each are in
 | `cheri-riscv-notes` | private | Level with its remote. Eight proposed references wait for your optional approval. |
 | `cheri-hypervisor-research` (XRV) | private | Level with its remote. Publication stays blocked on your disclosure decision. |
 | `formal-verification-research` | private | Level with its remote. Your `inbox.txt` is untouched. |
-| `osr-claude` (OS-security) | private | Sessions run under your yes. Tasking startup and gate adopted; 52 pointers recorded and 5 declined; level with its remote. Your `inbox.txt` is untouched and unopened. The cap-talk request waits for the archive owners. |
+| `osr-claude` (OS-security) | private | Sessions run under your yes. Tasking startup and gate adopted; 55 pointers recorded and 2 declined; level with its remote. Your HotSoS link catalog is committed as it stood. Your `inbox.txt` is untouched and unopened. The cap-talk request waits for the archive owners. |
 
 ## Standing rules
 

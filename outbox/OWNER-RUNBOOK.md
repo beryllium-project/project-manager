@@ -8,8 +8,8 @@ recorded in `../COMPONENTS.md`
 The Project Manager does the routine work itself (`PMD-20261127-001`): it
 starts owner sessions, checks their results, backs up private repositories
 where their own rules allow it, and pushes the two coordination
-repositories. This file lists only what needs you. The step lists it replaced are frozen in
-`records/archive/OWNER-RUNBOOK-through-turn-154.md`.
+repositories. This file lists only what needs you. The step lists it
+replaced are frozen in `records/archive/OWNER-RUNBOOK-through-turn-154.md`.
 
 ## Decisions waiting for you
 
@@ -17,8 +17,7 @@ When a decision waits, say its phrase to the Project Manager. It then does
 the work, including any push you confirmed, so you copy no command.
 
 Nothing. Your three answers of 2026-11-27 are carried out, and no open
-request needs a decision from you now. The choices below are optional,
-and their safe defaults already apply.
+request needs a decision from you now.
 
 Optional, with no deadline; the safe default already applies:
 
