@@ -65,8 +65,12 @@ When no session is open here, the Project Manager starts unattended owner
 sessions with `scripts/owner-auto.sh run`, verifies each result, and backs
 up the checked-out branch to the private `origin` with
 `scripts/owner-auto.sh push`; a branch without an upstream is not pushed,
-since choosing one is the responsible human's decision. It may instead
-dispatch the hidden owner for one exact PMR while the workbook is idle.
+since choosing one is the responsible human's decision. The local branch
+`public-candidate/analysis-workbook-framework` is such a branch: backing it
+up needs the human's word (`back up workbook candidate`) and a push of a
+branch that is not checked out, which `scripts/owner-auto.sh push` does not
+do yet. It may instead dispatch the hidden owner for one exact PMR while
+the workbook is idle.
 
 Observed state: `../../COMPONENTS.md` (parent registry). Open requests:
 `../outbox/component-requests.md`, or `check Project Manager tasking` in the

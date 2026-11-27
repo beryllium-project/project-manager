@@ -17,7 +17,8 @@ When a decision waits, say its phrase to the Project Manager. It then does
 the work, including any push you confirmed, so you copy no command.
 
 Nothing. Your three answers of 2026-11-27 are carried out, and no open
-request waits for a decision from you.
+request needs a decision from you now. The choices below are optional,
+and their safe defaults already apply.
 
 Optional, with no deadline; the safe default already applies:
 
@@ -27,11 +28,22 @@ Optional, with no deadline; the safe default already applies:
 - `approve the eight` adds the eight references that the CHERI notes owner
   proposed to its bibliography (`PMR-165-Q01`). Default: nothing is recorded.
 - `helium exception` lets Helium's instructions name the publication-gate
-  skill literally (`PMR-145-Q01`). Default: they name it by its role,
-  because Helium's source policy rejects the project's retired name.
+  skill and its installed path literally (`PMR-145-Q01`). Default: they
+  name both by role, because Helium's source policy rejects the project's
+  retired name.
 - `workbook branch back` returns the analysis-workbook checkout to
   `integration/all-work-private`. Default: it stays on `main`, where the
   Project Manager switched it on 2026-11-27 (`PMD-20261127-002`).
+- `back up workbook candidate` puts the one local-only commit on the
+  workbook's `public-candidate/analysis-workbook-framework` branch on its
+  private remote. Default: it stays on this workstation only.
+- `schedule rvv` starts the parked RVV investigation (`PMR-125`), and
+  `schedule oss alignment` the parked OSS-alignment skill (`PMR-076`),
+  which also needs the location of your `kcopilotd` project. Default: both
+  stay parked.
+- `register beryllium-cheri` makes the unregistered `beryllium-cheri/`
+  directory at the workspace root a managed component. Default: it stays
+  ignored and untouched.
 
 ## To stop or narrow the automation
 

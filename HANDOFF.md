@@ -19,7 +19,8 @@ is unanswered.
 ### Needs you
 
 Nothing. Your three answers of 2026-11-27 are carried out, and no open
-request waits for a decision from you.
+request needs a decision from you now. The choices below are optional,
+and their safe defaults already apply.
 
 Optional, with no deadline; the safe default already applies:
 
@@ -29,11 +30,22 @@ Optional, with no deadline; the safe default already applies:
 - `approve the eight` adds the eight references that the CHERI notes owner
   proposed to its bibliography (`PMR-165-Q01`). Default: nothing is recorded.
 - `helium exception` lets Helium's instructions name the publication-gate
-  skill literally (`PMR-145-Q01`). Default: they name it by its role,
-  because Helium's source policy rejects the project's retired name.
+  skill and its installed path literally (`PMR-145-Q01`). Default: they
+  name both by role, because Helium's source policy rejects the project's
+  retired name.
 - `workbook branch back` returns the analysis-workbook checkout to
   `integration/all-work-private`. Default: it stays on `main`, where the
   Project Manager switched it on 2026-11-27 (`PMD-20261127-002`).
+- `back up workbook candidate` puts the one local-only commit on the
+  workbook's `public-candidate/analysis-workbook-framework` branch on its
+  private remote. Default: it stays on this workstation only.
+- `schedule rvv` starts the parked RVV investigation (`PMR-125`), and
+  `schedule oss alignment` the parked OSS-alignment skill (`PMR-076`),
+  which also needs the location of your `kcopilotd` project. Default: both
+  stay parked.
+- `register beryllium-cheri` makes the unregistered `beryllium-cheri/`
+  directory at the workspace root a managed component. Default: it stays
+  ignored and untouched.
 
 ### Overall position
 
@@ -41,7 +53,7 @@ Optional, with no deadline; the safe default already applies:
 | --- | --- |
 | This turn (156, on `l1`) | You said `"publish both, is-security yes, back up both."`, which the Project Manager read as the three phrases it had offered, the middle one as `os-security yes` (`PMD-20261127-003`). It published the local commits of provenance-review (7) and threat-modeler (3) after the publication gate's check passed for each; backed up communications and Helium to their private remotes, once; and ran two OS-security sessions, both verified: your HotSoS link catalog of 2026-11-02 is committed as it stood, the tasking startup and the publication gate are adopted, and 58 research pointers are triaged (52 recorded, 1 already present, 5 declined), all backed up to its private remote. |
 | Coordination repositories | The Project Manager pushes both at the end of each turn: this repository (public, only after the gate check passes) and the parent (private). |
-| Open requests | 11, down from 36 two turns ago. None waits for a decision from you. |
+| Open requests | 11, down from 36 two turns ago. None needs a decision from you now. |
 | Beryllium | Your own working repository; a session is open there. The Project Manager watches it by lock-free status only, starts nothing in it, and writes nothing. |
 | Assurance wording | Beryllium is accepted through R7. R8-H0 is a committed candidate and is not accepted. H1-H4 are not authorized. K3 hardware is `NOT RUN`. Helium is a review-and-test proof of concept, not formally verified or hardware validated. Beryllium's own records describe its later stages; Project Manager records do not adopt them. |
 
@@ -79,9 +91,9 @@ they wait on:
 | --- | --- |
 | The cap-talk archive owners' reply to you | `PMR-052` (OS-security), then `PMR-053` (XRV), then `PMR-054` (workbook). Tell the Project Manager when they reply. |
 | Beryllium's own sessions | `PMR-143` and `PMR-157` (P2), `PMR-155` and `PMR-156` (P4); a Beryllium session picks them up with `check Project Manager tasking` |
-| Your optional approval | `PMR-165` (eight proposed CHERI notes references) |
-| Parked ideas, yours to schedule | `PMR-076` (an OSS-alignment skill), `PMR-125` (an RVV investigation) |
-| The Project Manager, next | `PMR-170` (workbook: metadata corrections that the OS-security triage reported) |
+| Your optional approval (`approve the eight`) | `PMR-165` (eight proposed CHERI notes references) |
+| Parked ideas (`schedule rvv`, `schedule oss alignment`) | `PMR-125` (an RVV investigation), `PMR-076` (an OSS-alignment skill) |
+| The Project Manager, next | `PMR-171` (OS-security: three pointers that the workbook re-raised with corrected locators) |
 
 ## Components
 
@@ -91,10 +103,10 @@ Observed state is in `../COMPONENTS.md`; rules and commands for each are in
 | Component | Remote | Now |
 | --- | --- | --- |
 | `project-manager` | public | This repository. Pushed each turn after the gate check. |
-| parent workspace | private | Pushed each turn. `beryllium-cheri/` is unregistered and ignored; say `register beryllium-cheri` if you want it managed. |
+| parent workspace | private | Pushed each turn. `beryllium-cheri/` is unregistered and ignored. |
 | `beryllium-hypervisor` | private | Your session is open; nothing started or written there. Four requests wait for its own sessions. |
 | `helium-te-poc` | private review line; its `public` remote is never pushed by the Project Manager | Level with its private remote after your `back up both`. Its handoff still bars an automated push, so the next backup needs your word. |
-| `analysis-workbook` | private; its `public` remote is push-disabled | On `main`, level with its remote. One commit on the local branch `public-candidate/analysis-workbook-framework` is on no remote; its upstream is yours to choose. |
+| `analysis-workbook` | private; its `public` remote is push-disabled | On `main`, level with its remote. One commit on the local branch `public-candidate/analysis-workbook-framework` is on no remote. |
 | `threat-modeler` | public | Level with its remote after your `publish both`. The model run stays paused. |
 | `provenance-review` | public | Level with its remote after your `publish both`. |
 | `security-reviewer` | public | Level with its remote. Nothing open. |

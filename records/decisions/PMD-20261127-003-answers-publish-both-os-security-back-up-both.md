@@ -75,16 +75,21 @@ provenance-review, threat-modeler, OS-security, communications, and Helium.
 4. **The uncommitted catalog.** Every OS-security session must update
    `HANDOFF.md`, which the uncommitted catalog also changes, so the other
    requests build on it. The Project Manager raises `PMR-169`, which asks
-   the owner session to commit the four catalog paths as they stand, as
-   it did for XRV under `PMR-167`. The owner session decides under the
-   component's own rules and returns `needs_human` if they forbid it.
+   the owner session to commit the four catalog paths as they stand. The
+   offered phrase did not mention the catalog: this is the Project
+   Manager's reading of the yes together with the earlier direction to
+   resolve open items itself (`PMD-20261127-001`). The owner session
+   decides under the component's own rules and returns `needs_human` if
+   they forbid it. The commit is a backup of work that the component's
+   handoff records as completed; the human may amend or revert it.
    `inbox.txt` stays untracked, unopened, and untouched.
 5. **`back up both`.** This is the responsible human's word for two
    private pushes, this once: communications `main` through `22df3bf` and
    Helium `for-review` through `567ed34`. The Project Manager makes them
    with `scripts/owner-auto.sh push --human-confirmation "back up both"`.
    It changes neither component's rule; later pushes there need the
-   human's word again, or `always back up both`.
+   human's word again, or `always back up both`, after which their owner
+   sessions change those two rules first (`PMD-20261127-002`).
 6. **What stays open.** `PMR-052` still waits for the cap-talk archive
    owners, and `PMR-053` and `PMR-054` wait for it.
 

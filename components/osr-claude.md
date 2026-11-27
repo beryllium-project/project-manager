@@ -8,11 +8,13 @@
   material moves only through a responsible-human-approved plan into the
   responsible human's separate private `os-security-restricted-sources`
   repository, by manual human transfer.
-- **Ownership:** agent-owned research archive; ask the responsible human
-  before any modification. Carry-eligible in principle under
+- **Ownership:** agent-owned research archive, ask-first. The responsible
+  human's yes of 2026-11-27 covers Project Manager-run owner sessions and
+  the backups of their results (`PMD-20261127-003`). Carry-eligible in
+  principle under
   `../records/decisions/PMD-20260904-003-standing-carry-authority.md`, but
-  the Project Manager asks first, per this convention, and never touches
-  `sources/restricted-microsoft/`.
+  for its own carries the Project Manager still asks first, and it never
+  touches `sources/restricted-microsoft/`.
 - **Agent:** reusable Copilot skill `.github/skills/os-security-research/`;
   the owner workflow is tool-neutral and Copilot-capable. Its instructions
   read `workspace://SOT.md` first and map `check Project Manager tasking`
@@ -47,7 +49,8 @@ standalone HTML, and a reusable research skill.
 ```sh
 tools/md-to-html.sh --check          # verify registered Markdown/HTML pairs
 tools/md-to-html.sh                  # regenerate registered HTML
-bash tools/check-agent-contract.sh   # contract test for its tasking and Publication gate sections
+bash tools/check-agent-contract.sh   # contract test for its tasking and Publication gate sections and the skill's startup section
+git diff --check
 ```
 
 ## Automation (`PMD-20261127-001`)
