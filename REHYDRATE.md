@@ -22,8 +22,9 @@ a workstation from the repositories below plus the per-workstation steps in
 this file. Never copy `~/.copilot` hooks, hook configuration, settings, or
 session state between hosts: the governance installer renders host-specific
 files from this repository, and copied files fail `check`. The responsible
-human runs these commands. The Project Manager never clones or installs,
-and pushes only on an explicit same-turn human confirmation. Current
+human runs these commands. The Project Manager never clones or installs; it
+pushes without a same-turn confirmation only this repository, the parent,
+and private component backups (`PMD-20261127-001`). Current
 branches, ahead/behind counts, and the exact workspace root are in
 `../COMPONENTS.md`.
 
@@ -187,7 +188,7 @@ Then start Copilot in `project-manager/` with
 
 | State | Location | How it is restored |
 | --- | --- | --- |
-| Unpushed commits and local-only branches | Every repository | A fresh clone lacks them. `../COMPONENTS.md` lists ahead counts and local-only commits. Back them up first: the Project Manager and parent with the human-run `bash ./scripts/owner-actions.sh --only push_pm`, which checks tips and, since `PMD-20261108-001`, runs the publication gate before every push step, refusing public pushes until the gate is installed (`beryllium-project/project-manager` stays public by the responsible human's decision, `PMD-20261012-001`, so that step publishes; default runs include it and the public `push_tm` and `push_sr`, and `--skip push_pm,push_tm,push_sr` omits all three), and components under their owners' rules and a human push decision (pushes to the public `threat-modeler`, `security-reviewer`, and `provenance-review` publish; `PMD-20261012-002`; security-reviewer was private only for its P0 repair, `PMD-20261108-002`, and is public again since 2026-11-10, `PMD-20261110-002`). |
+| Unpushed commits and local-only branches | Every repository | A fresh clone lacks them. `../COMPONENTS.md` lists ahead counts and local-only commits. Back them up first: the Project Manager and parent with the human-run `bash ./scripts/owner-actions.sh --only push_pm`, which checks tips and, since `PMD-20261108-001`, runs the publication gate before every push step, refusing public pushes until the gate is installed (`beryllium-project/project-manager` stays public by the responsible human's decision, `PMD-20261012-001`, so that step publishes; default runs include it and the public `push_tm` and `push_sr`, and `--skip push_pm,push_tm,push_sr` omits all three), and components under their owners' rules, the Project Manager backing up private remotes itself (`PMD-20261127-001`) and a public push staying a human push decision (pushes to the public `threat-modeler`, `security-reviewer`, and `provenance-review` publish; `PMD-20261012-002`; security-reviewer was private only for its P0 repair, `PMD-20261108-002`, and is public again since 2026-11-10, `PMD-20261110-002`). |
 | Retained Project Manager artifacts | `../files/` (ignored by the parent) | Restore from a backup if the responsible human keeps one (none is recorded in Project Manager records), and locate candidates with the human-run `bash ./scripts/owner-actions.sh --only files_search --files-search --files-root <dir>`. `PMD-20260906-002` and `PMD-20260912-002` hold the inventory; `PMD-20260916-004` records the selection. The link resolves only on `l1`, canonical again since 2026-11-15; on `lx2` it dangles, and the artifacts on `l1` have no GitHub backup (`PMD-20261115-001`). |
 | Linked worktrees | `../worktrees/` and owner-chosen paths | Component-owned; the owner recreates them with `git worktree add`. Closed `PMR-127` repaired Beryllium's seven registrations at the current root path; five under a former session-state directory stay unrepaired (see `../COMPONENTS.md`). |
 | Component-ignored data | For example analysis-workbook quarantine copies, XRV `review-inbox/` PDFs, and communications `scratch/` prompts | Owner-managed under each component's rules. |

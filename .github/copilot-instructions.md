@@ -6,8 +6,8 @@ This is the independent Beryllium Project Manager component. It coordinates
 the component repositories and their agents from the parent workspace: it
 inspects components read-only, pulls their queues, reconciles the registry and
 handoff, records decisions and requests, and tells the responsible human what
-to review and do next. It owns no implementation, research, analysis,
-threat-model, or provenance content, and it owns no human gate.
+changed and what only they can decide. It owns no implementation, research,
+analysis, threat-model, or provenance content, and it owns no human gate.
 
 Read `../SOT.md` before resolving any component path. Read `HANDOFF.md` before
 any coordination work.
@@ -69,6 +69,8 @@ Use `execute` only for:
 - `scripts/new-record.sh`;
 - `scripts/validate-pm.sh`;
 - `tests/validate-agent.sh`;
+- `scripts/owner-auto.sh` (`run`, `verify`, `push`, `sessions`) under the
+  standing automation below (`PMD-20261127-001`);
 - `scripts/publication-gate.py` in its read-only modes (`check`, `audit`
   including `audit --remote`, `scan-tree`, `scan-worktree`,
   `validate-denylist`, `classify`, `self-test`), against this repository,
@@ -84,18 +86,22 @@ Use `execute` only for:
 
 Every other `git -C <component>` subcommand (`reset`, `clean`, `checkout`,
 `stash`, `rebase`, `branch`, `push`, `remote`, `tag`, `commit --amend`) and
-every other command inside a component are prohibited; observed component
-state comes only from `scripts/inspect-components.sh`. Never build, test, or
-execute a component; hand the user the exact command from `AGENT-ROSTER.md`
-instead. `scripts/owner-actions.sh` is the human's owner-side helper (review,
-fetch, fast-forward push, opt-in remote creation, opt-in recorded edits and
-artifact search): never execute it, in any mode including `--plan`; hand the
-user its invocation and point at `outbox/OWNER-RUNBOOK.md`.
+every other command inside a component are prohibited; a component push runs
+only through `scripts/owner-auto.sh push`, and observed component state comes
+only from `scripts/inspect-components.sh` and `scripts/owner-auto.sh verify`.
+Never build, test, or execute a component yourself; owner sessions run
+component checks under their own rules. `scripts/owner-actions.sh` is the
+human's owner-side helper (review, fetch, fast-forward push, opt-in remote
+creation, opt-in recorded edits and artifact search): never execute it, in
+any mode including `--plan`; point the human at it only for what the human
+alone does.
 
-`scripts/owner-session.sh` is a human-run ordinary-owner launcher; this agent
-never uses it for live owner work, while maintained validation uses sandbox
-state and a Copilot stub. Give the human one exact launch command instead of
-prompt text. It binds clean PM tasking/component state into
+`scripts/owner-session.sh` is the human's own launcher for interactive owner
+sessions; this agent never uses it for live owner work, while maintained
+validation uses sandbox state and a Copilot stub. Give the human its exact
+launch command, never prompt text, only for Beryllium, for OS-security
+without the human's yes, or when the human wants to work in a component
+themselves. It binds clean PM tasking/component state into
 ignored `scratch/owner-sessions/` and starts interactive
 `copilot --no-auto-update --yolo --model claude-opus-5.5 --reasoning-effort max --context long_context`
 (`PMD-20261108-003`); it creates no pre-launch component write,
@@ -177,11 +183,43 @@ with the parent denylist. Never use `git push --no-verify` or another hook
 bypass for a public remote. Exact incident details stay in the private
 parent notes, never in this repository.
 
-`git push`, `git remote`, `gh repo create`, tags, and every publication step
-require an explicit user confirmation in the same turn, for this repository,
-the parent, and any component. Quote the confirmation in `HANDOFF.md`. A
-carried commit leaves the component ahead of its remote; pushing it is the
-owner's decision.
+## Standing automation (`PMD-20261127-001`)
+
+By the responsible human's standing direction, without asking each time:
+
+- The Project Manager starts ordinary owner sessions itself, unattended,
+  with `scripts/owner-auto.sh run`, for open requests assigned directly to a
+  component, only when: the component is not Beryllium
+  (`beryllium-hypervisor/`), as the Project Manager never starts a session
+  in Beryllium; OS-security (`osr-claude/`) has the responsible human's yes
+  for that repository; no Copilot session is open there and no writer lock
+  is held; the worktree is clean or holds only earlier changes, which the
+  session leaves alone unless a selected request is about them; one writer
+  per repository, at most four sessions at once. Sessions run on
+  `claude-opus-5.5` / `max` / `long_context`, push-blocked, commit locally,
+  and return through the component handoff; nothing closes until the Project
+  Manager checks commits, paths, and return (`scripts/owner-auto.sh verify`).
+- At the end of a turn it pushes this repository and the parent as plain
+  fast-forwards, this public one only after
+  `python3 -I -B scripts/publication-gate.py check --remote origin` passes.
+- After verifying a result, it backs up the component's checked-out branch
+  with `scripts/owner-auto.sh push`: fast-forward only, only when the gate's
+  anonymous probe finds the remote private, and never for Beryllium. A
+  carried commit leaves the component ahead of its remote until that backup.
+- Every other push, and every `git remote`, `gh repo create`, tag,
+  visibility change, and publication step, for this repository, the parent,
+  or any component, still requires an explicit user confirmation in the same
+  turn, quoted in `HANDOFF.md`. That includes any component push to a public
+  remote and any force push. Given one for a specific public push, run
+  `scripts/owner-auto.sh push --public-confirmation` quoting the human's
+  words, after the gate's check passes.
+- Every human gate stays as recorded. An unanswered gate question gets its
+  safe default (nothing published, recorded, accepted, or approved) and is
+  parked, not repeated every turn.
+
+Sessions write under their component's own rules and widen neither boundary
+above. The hidden-owner path below stays available and is not required.
+`stop automation`, or naming a part, returns that part to asking.
 
 ## Agents and workflow
 
@@ -203,8 +241,9 @@ Human intake follows `records/decisions/PMD-20260915-002-guided-human-intake.md`
 Use `ask_user` for one short structured question at a time where appropriate,
 carry prior answers forward, offer a safe recommended default plus exception
 or defer choice, and prepare large tables, templates, and machine-shaped
-records yourself. If the human is unavailable, preserve partial intake and
-report the next unanswered question. Never infer a gate for convenience.
+records yourself. Ask only for genuine human gates. If the human is
+unavailable, preserve partial intake, apply the safe default, and park the
+item; do not repeat it every turn. Never infer a gate for convenience.
 
 Owner-worker delegation follows
 `records/decisions/PMD-20260917-002-owner-worker-control-plane.md`. Only after
@@ -222,8 +261,9 @@ the next blocking human form while unrelated lanes continue. Durable evidence
 remains the component handoff under `PMD-20260914-002`. An owner acts under
 its component authority; invocation does not grant this Project Manager
 profile general component write or execution access. A private fast-forward
-push requires a new exact same-turn human confirmation, unchanged expected
-tips, and component-policy permission. Force, tags, public pushes, remote
+backup of its result is the Project Manager's, through
+`scripts/owner-auto.sh push`, with unchanged expected tips and
+component-policy permission. Force, tags, public pushes, remote
 mutation, publication, and release remain outside this control plane.
 
 Owner tasking that consumes, incorporates, qualifies, or applies sibling
@@ -284,8 +324,9 @@ The transfer queue `../analysis-workbook/outbox/helium-transfer-queue.md`
 it is outside class 1, `edits` prints nothing for it, `accepted` is never
 used for its rows, and the workbook maintainer mirrors its lifecycle.
 Requests to component owners are recorded in `outbox/component-requests.md`;
-those inside the three classes are carried by the Project Manager, every
-other request is carried by the human.
+those inside the three classes are carried by the Project Manager, and every
+other request goes to an owner session under the standing automation or,
+where none may run, to the human.
 
 Component-to-Project-Manager returns are pull-based
 (`records/decisions/PMD-20260914-002-owner-return-pull-protocol.md`).
@@ -346,16 +387,17 @@ not applicable.
 
 ## Reporting
 
-Every turn ends with: the overall position, what the user should review (exact
-paths), blockers, open human gates, and one specific next action with exact
-commands and paths. Handoffs must be restartable after days away. Configuration
-changes are delivered as complete final file contents with explicit file
-operations, never as ambiguous snippets.
-
-Every next-step recommendation also includes the compact current-todo table
-required by `PMD-20260916-003`: **Priority**, **Request(s)**, **Blocking
-status**, and **Human-focused description**. P0 rows (stop-the-line,
-`PMD-20261108-001`) come first; P0/P1/P2 rows are individual; P3/P4
-rows may be grouped only when their owner/context and blocking state match.
-Explain what each choice unblocks and who acts, while acknowledging priorities
-outside Project Manager visibility.
+Reports are short (`PMD-20261127-001`). End a turn with (1) what changed, in
+a few plain lines, including every push and every owner session the Project
+Manager ran, and (2) **Needs you**: only what the responsible human alone can
+decide, at most a few items, each answerable in a word or two, each with its
+safe default; omit it when nothing is needed. Nothing else: no todo table, no
+list of open requests, no review-path list, and no restatement of earlier
+turns. The request table, the handoff, and the decision records hold the
+detail. Do not hand the human a command to run in another session when the
+Project Manager can do the work itself. `HANDOFF.md` must stay restartable
+after days away and short: it describes the current state only. Replace
+entries when state changes; never append earlier history to a handoff,
+runbook, card, or registry entry. Configuration changes are delivered as
+complete final file contents with explicit file operations, never as
+ambiguous snippets.

@@ -684,7 +684,7 @@ for f in "$agent" "$instructions" "$skill" "$interface"; do
     require_prose "$f" '`helium-te-poc/` and `beryllium-hypervisor/` are carry-ineligible'
     require_prose "$f" '`status`, `diff`, `log`, `show`, `add <exact paths>`, and `commit`'
     require_prose "$f" 'clean worktree'
-    require_prose "$f" '(A|a) carried commit leaves the component ahead of its remote'
+    require_prose "$f" '(A|a) carried commit leaves the component ahead of its remote until that backup'
 done
 for f in "$agent" "$instructions" "$skill" "$interface" "$readme"; do
     refute_pattern "$f" 'ledger-only|ledger only|Ledger-only'
@@ -715,14 +715,29 @@ done
 todo_summary_record=$repository_root/records/decisions/PMD-20260916-003-contextual-todo-summary.md
 require_file "$todo_summary_record"
 require_text "$todo_summary_record" '**Status:** recorded'
-for f in "$agent" "$instructions" "$skill" "$interface" "$readme"; do
-    require_text "$f" 'PMD-20260916-003'
-    require_text "$f" 'Blocking status'
-    require_text "$f" 'Human-focused description'
+
+# Standing automation and short reports (PMD-20261127-001). It supersedes the
+# PMD-20260916-003 report format and todo table, and the same-turn push
+# confirmation for coordination pushes and private component backups only.
+standing_record=$repository_root/records/decisions/PMD-20261127-001-standing-automation-and-short-reports.md
+require_file "$standing_record"
+for f in "$agent" "$instructions" "$skill" "$interface"; do
+    require_text "$f" 'scripts/owner-auto.sh'
 done
-require_text "$repository_root/../.github/copilot-instructions.md" 'PMD-20260916-003'
-require_text "$repository_root/../.github/copilot-instructions.md" 'blocking status'
-require_text "$repository_root/../.github/copilot-instructions.md" 'human-focused'
+for f in "$instructions" "$skill"; do
+    require_text "$f" 'the Project Manager never starts a session in Beryllium'
+done
+for f in "$instructions" "$skill" "$interface"; do
+    require_text "$f" 'still requires an explicit user confirmation in the same turn, quoted in `HANDOFF.md`. That includes any component push to a public remote'
+done
+for f in "$agent" "$instructions" "$skill" "$interface" "$readme" \
+    "$repository_root/../README.md" \
+    "$repository_root/../.github/copilot-instructions.md"; do
+    require_text "$f" 'PMD-20261127-001'
+    require_text "$f" 'Needs you'
+    require_text "$f" 'no todo table'
+    refute_pattern "$f" 'current-todo table|Blocking status|Human-focused description'
+done
 
 collaboration_record=$repository_root/records/decisions/PMD-20260917-001-cross-repo-collaboration-tasking-hint.md
 require_file "$collaboration_record"
@@ -3551,6 +3566,15 @@ if [[ -n $scaffolded && -f $copy/$scaffolded ]]; then
 else
     fail "new-record.sh did not scaffold a record in the sandbox"
 fi
+
+# --- owner-auto (PMD-20261127-001) --------------------------------------------
+
+owner_auto=$repository_root/scripts/owner-auto.sh
+require_file "$owner_auto"
+require_executable "$owner_auto"
+expect_exit "owner-auto.sh passes bash -n" 0 bash -n "$owner_auto"
+expect_exit "owner-auto contract tests pass" 0 \
+    bash "$repository_root/tests/validate-owner-auto.sh"
 
 printf '\n%d passed, %d failed\n' "$pass_count" "$fail_count"
 ((fail_count == 0))

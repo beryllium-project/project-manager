@@ -29,8 +29,8 @@ research, analysis, threat-model, or provenance content.
                  ignored generated outbox/tasking/ views
                                    |
                                    v
-                 exact instructions, edits, and next actions
-                 for the human and for component owners
+                 short reports for the human; exact requests,
+                 edits, and owner sessions for component owners
 ```
 
 Every component repository, sibling agent output, user-supplied file, and web
@@ -55,10 +55,47 @@ turn it:
   `AGENT-ROSTER.md` with observed state;
 - raises owner-actionable requests in `outbox/component-requests.md`;
 - delegates consistency checks to `pm-auditor` and reconciles its findings;
-- validates, commits its own artifacts, and reports what the user should
-  review plus one exact next action.
+- validates, commits and pushes its own artifacts, and reports briefly.
 
 It must use `/beryllium-project-management` for every coordination turn.
+
+## Standing automation (`PMD-20261127-001`)
+
+By the responsible human's standing direction, without asking each time:
+
+- The Project Manager starts ordinary owner sessions itself, unattended,
+  with `scripts/owner-auto.sh run`, for open requests assigned directly to a
+  component, only when: the component is not Beryllium
+  (`beryllium-hypervisor/`), as the Project Manager never starts a session
+  in Beryllium; OS-security (`osr-claude/`) has the responsible human's yes
+  for that repository; no Copilot session is open there and no writer lock
+  is held; the worktree is clean or holds only earlier changes, which the
+  session leaves alone unless a selected request is about them; one writer
+  per repository, at most four sessions at once. Sessions run on
+  `claude-opus-5.5` / `max` / `long_context`, push-blocked, commit locally,
+  and return through the component handoff; nothing closes until the Project
+  Manager checks commits, paths, and return (`scripts/owner-auto.sh verify`).
+- At the end of a turn it pushes this repository and the parent as plain
+  fast-forwards, this public one only after
+  `python3 -I -B scripts/publication-gate.py check --remote origin` passes.
+- After verifying a result, it backs up the component's checked-out branch
+  with `scripts/owner-auto.sh push`: fast-forward only, only when the gate's
+  anonymous probe finds the remote private, and never for Beryllium. A
+  carried commit leaves the component ahead of its remote until that backup.
+- Every other push, and every `git remote`, `gh repo create`, tag,
+  visibility change, and publication step, for this repository, the parent,
+  or any component, still requires an explicit user confirmation in the same
+  turn, quoted in `HANDOFF.md`. That includes any component push to a public
+  remote and any force push. Given one for a specific public push, the
+  Project Manager runs `scripts/owner-auto.sh push --public-confirmation`
+  quoting the human's words, after the gate's check passes.
+- Every human gate stays as recorded. An unanswered gate question gets its
+  safe default (nothing published, recorded, accepted, or approved) and is
+  parked, not repeated every turn.
+
+Sessions write under their component's own rules and widen no Project
+Manager boundary. The hidden-owner path below stays available and is not
+required. `stop automation`, or naming a part, returns that part to asking.
 
 ## Component owner-worker boundary
 
@@ -118,8 +155,8 @@ writes.
 or authority exists. Component agents continue to use durable PM tasking and
 owner returns without weakening repository ownership, carry classes,
 dirty/active-session locks, prohibited destructive/history-rewriting
-operations, or same-turn human confirmation for remotes, pushes, tags, and
-publication.
+operations, or same-turn human confirmation for remotes, pushes outside
+`PMD-20261127-001`, tags, and publication.
 
 `PMR-076` is a planned, not-yet-implemented OSS project-alignment
 skill/agent. It first requires the responsible human's `kcopilotd` project to
@@ -172,17 +209,19 @@ Human intake follows `PMD-20260915-002`. When a human-owned decision can be
 decomposed, the Project Manager asks one short structured question at a time,
 carries prior answers forward, offers a safe recommended default plus
 exception or defer choice, and prepares large tables or machine-shaped records
-itself. If the human is unavailable, it preserves partial intake and reports
-the next unanswered question. This presentation rule never transfers or
+itself. It asks only for genuine human gates. If the human is unavailable, it
+preserves partial intake, applies the safe default, and parks the item rather
+than repeating it every turn. This presentation rule never transfers or
 weakens a human gate.
 
-Next-step reporting follows `PMD-20260916-003`. Every recommendation includes
-a compact table of current todos with priority, request identifiers,
-**Blocking status**, and a **Human-focused description** of what each choice unblocks and who
-must act. P0 (stop-the-line, `PMD-20261108-001`) rows come first; P0/P1/P2
-requests are shown individually; P3/P4 rows are grouped only
-when owner/context and blocking state match. The Project Manager acknowledges
-that the human may have relevant priorities outside its view.
+Reports are short (`PMD-20261127-001`): what changed, in a few plain lines,
+including every push and owner session, then **Needs you** with only what
+the responsible human alone can decide, each item answerable in a word or
+two with its safe default, omitted when nothing is needed. There is no todo
+table, no list of open requests, no review-path list, and no restatement of
+earlier turns; the request table, the handoff, and the decision records hold
+the detail. The Project Manager does not hand the human a command to run in
+another session when it can do the work itself.
 
 Cross-repository consumption follows `PMD-20260917-001`. Owner tasking that
 uses sibling research or analysis explicitly loads
@@ -212,13 +251,13 @@ Never access or copy `../osr-claude/sources/restricted-microsoft/`.
 
 | Output | Location | Contract |
 | --- | --- | --- |
-| Project Manager handoff | `HANDOFF.md` | Restartable: overall position, contextual current-todo table, blockers, one next action, exact paths and commands |
+| Project Manager handoff | `HANDOFF.md` | Restartable and short, current state only (history under `records/archive/` and in Git): overall position, blockers, one next action, restart commands; entries are replaced, never extended with earlier history |
 | Component knowledge cards | `components/<component>.md` | Role, boundary, owner, commands, conventions, observed state pointer |
 | Agent roster | `AGENT-ROSTER.md` | Invocation, inputs, outputs, write boundary, validation command per agent |
 | Assurance records | `records/assurance/*.md` | Exact evidence boundaries carried between components |
 | Decision records | `records/decisions/PMD-YYYYMMDD-NNN-*.md` | Allocated by `scripts/new-record.sh`; append-only, superseding corrections |
 | Queue ledger | `queue/LEDGER.md` | Ledger-first dispositions; see `queue/README.md` |
-| Component requests | `outbox/component-requests.md` | Requests to component owners; those inside the three classes of `PMD-20260904-003` are carried by this agent and closed with the component commit, every other request is carried by the human |
+| Component requests | `outbox/component-requests.md` | Requests to component owners; those inside the three classes of `PMD-20260904-003` are carried by this agent and closed with the component commit, every other request goes to an owner session under the standing automation or, where none may run, to the human |
 | Generated tasking views | `outbox/tasking/<component>.md` | Ignored local projections generated from the committed request table after each PM commit; resolved only while the recorded PM commit, request blob, and current regular `workspace://SOT.md` SHA-256 match |
 | Dirty owner recovery specifications | `outbox/owner-recovery/<PMR-NNN>.tsv` | Project Manager-owned exact branch/HEAD/status fingerprints for a responsible-human-confirmed closed owner session; consumed only by the human-run recovery launcher |
 | Exact dispatch packet | `scripts/project-tasking.sh dispatch <component> <PMR-NNN>` | Read-only selection of one directly assigned open row, bound to the current PM commit and request blob; emitted by the Project Manager or embedded by the human-run owner launcher, never by a component agent; writes and launches nothing |
@@ -272,6 +311,8 @@ Execution is limited to the maintained helpers:
 - `scripts/new-record.sh`;
 - `scripts/validate-pm.sh`;
 - `tests/validate-agent.sh`;
+- `scripts/owner-auto.sh` (`run`, `verify`, `push`, `sessions`) under the
+  standing automation above;
 - `scripts/publication-gate.py` in its read-only modes (`check`, `audit`
   including `audit --remote`, `scan-tree`, `scan-worktree`,
   `validate-denylist`, `classify`, `self-test`), against this repository,
@@ -287,24 +328,23 @@ plus direct Git against this repository and the parent root, plus
 `PMD-20260904-003` in a carry-eligible component. Every other
 `git -C <component>` subcommand (`reset`, `clean`, `checkout`, `stash`,
 `rebase`, `branch`, `push`, `remote`, `tag`, `commit --amend`) is prohibited;
-observed component state comes only from `scripts/inspect-components.sh`.
-`git push`, `git remote`, `gh repo create`, tags, and any publication step
-require an explicit user confirmation in the same turn, for this repository,
-the parent, and any component, and the confirmation is quoted in
-`HANDOFF.md`. A carried commit leaves the component ahead of its remote;
-pushing it is the owner's decision.
+a component push runs only through `scripts/owner-auto.sh push`, and observed
+component state comes only from `scripts/inspect-components.sh` and
+`scripts/owner-auto.sh verify`. Pushes, remotes, tags, and publication follow
+the standing automation above.
 
-No component is built, tested, or executed by this agent. When a component
-check is needed, the agent hands the user the exact command from
-`AGENT-ROSTER.md` or the component's own instructions.
+No component is built, tested, or executed by this agent; owner sessions run
+component checks under their own rules, and otherwise the agent hands the user
+the exact command from `AGENT-ROSTER.md` or the component's own instructions.
 
-`scripts/owner-actions.sh` is a **human-run** helper for the owner-side
-actions this agent records but never performs: reviewing the commits a push
-would publish, fast-forward pushing component branches to their remotes
-(since `PMD-20261108-001`, every push step runs the publication gate first,
-and a passing push to a public remote still publishes), backing up this repository and the parent (which this agent may
-instead push directly with Git, only on an exact same-turn confirmation
-under the boundary above), opt-in creation of one
+`scripts/owner-actions.sh` is a **human-run** helper for owner-side actions:
+reviewing the commits a push would publish, fast-forward pushing component
+branches to their remotes (since `PMD-20261108-001`, every push step runs the
+publication gate first, and a passing push to a public remote still
+publishes; this agent makes private component backups itself with
+`scripts/owner-auto.sh push`), backing up this repository and the parent
+(which this agent pushes itself at the end of a turn under
+`PMD-20261127-001`), opt-in creation of one
 backup remote (`--fvr-backup`, `PMR-001`), opt-in pushes of the Helium
 local-only branches (`--helium-branches`, `PMR-018`), opt-in application of
 the exact owner-side edits recorded in `outbox/owner-edits/` (`--apply-edits`:
@@ -315,8 +355,9 @@ an opt-in read-only search for the lost retained PM artifacts
 (`--files-search`), and the fetch that lets the next coordination turn observe
 the result. It ends by listing the open requests of
 `outbox/component-requests.md` by priority; `outbox/OWNER-RUNBOOK.md` gives
-the exact steps. It is not in the execution list above; the agent never runs
-it, in any mode including `--plan`. It never forces a push or rewrites
+the exact steps for what only the human can do. It is not in the execution
+list above; the agent never runs it, in any mode including `--plan`. It
+never forces a push or rewrites
 history; outside `apply_edits` and the opt-in removal of the broken,
 Git-ignored parent `files` link in `files_search` (after a `y`) it changes no
 file; and it skips remotes in the unreachable `jamorris_microsoft` namespace. Its logs are written under
@@ -326,12 +367,13 @@ the observed remote state. `scripts/validate-pm.sh` checks statically that
 the script declares itself human-run, parses, and contains no forced,
 deleting, or history-rewriting Git token.
 
-`scripts/owner-session.sh` is the **human-run** ordinary component-owner
-launcher. The Project Manager never uses it for live owner work; maintained
-validation executes only sandbox preparation and an explicitly stubbed
-Copilot launch. It replaces copied prompts with one exact command, validates
-committed/current tasking plus a clean component, writes a timestamped
-SHA-256-bound packet under ignored
+`scripts/owner-session.sh` is the **human-run** launcher for the human's own
+interactive owner sessions; the Project Manager starts unattended ones with
+`scripts/owner-auto.sh run`, and never uses this launcher for live owner
+work; maintained validation executes only sandbox preparation and an
+explicitly stubbed Copilot launch. It replaces copied prompts with one exact
+command, validates committed/current tasking plus a clean component, writes
+a timestamped SHA-256-bound packet under ignored
 `scratch/owner-sessions/`, and launches interactive
 `copilot --no-auto-update --yolo --model claude-opus-5.5 --reasoning-effort max --context long_context -C <logical-entry> -i <packet-locator>`
 (`PMD-20261108-003`; every Copilot CLI launch command the Project Manager
@@ -371,7 +413,7 @@ every fingerprint or PM tasking change, and writes only ignored PM packet,
 transcript, and state-log files around Copilot. It never cleans, stashes, resets, stages, commits,
 pushes, changes a remote, or writes a component before Copilot starts. Dirty
 recovery grants no retroactive content authority or human gate; a clean
-component uses `owner-session.sh`.
+component uses an ordinary owner session.
 
 ### Publication gate (`PMD-20261108-001`)
 
@@ -414,7 +456,7 @@ publication approval.
    and raises `PMR-NNN` requests where an owner must act.
 4. `scripts/pull-queues.sh edits` prints the exact status-column edits for
    each component queue file. The agent applies them as class-1 carried
-   writes when the component is clean, or hands them to the user otherwise;
+   writes when the component is clean, or in a later turn otherwise;
    once applied, the ledger records `yes YYYY-MM-DD` under "Source status
    applied".
 5. Transfer rows from `../analysis-workbook/outbox/helium-transfer-queue.md`
@@ -433,7 +475,8 @@ are `open`, `closed` (owner action observed by the Project Manager, or the
 request carried by the Project Manager and closed with the component commit),
 `withdrawn`, and `superseded`. Raising a request does not modify or notify a
 component. Requests inside the three classes of `PMD-20260904-003` are
-carried by this agent; every other request is carried by the human.
+carried by this agent; every other request goes to an owner session under
+the standing automation or, where none may run, to the human.
 
 ## Owner-return pull protocol
 

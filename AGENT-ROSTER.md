@@ -1,10 +1,12 @@
 # Agent roster
 
 How every Beryllium project agent is invoked, what it consumes and produces,
-where it may write, and how it is validated. Until a component adopts a
-hidden owner worker, the Project Manager orchestrates by handing the human
-these exact invocations and reading each agent's outputs. Under
-`PMD-20260917-002`, it may later invoke a distinct adopted component-local
+where it may write, and how it is validated. The Project Manager orchestrates
+by starting unattended ordinary owner sessions itself with
+`scripts/owner-auto.sh run` (`PMD-20261127-001`) and reading each agent's
+outputs; it hands the human these exact invocations only for Beryllium, for
+OS-security without the human's yes, or for the human's own work. Under
+`PMD-20260917-002`, it may also invoke a distinct adopted component-local
 owner for one exact PMR; it still never runs the component command itself.
 Its direct writes inside a component remain limited to carried requests in
 the three classes of
@@ -393,26 +395,31 @@ Reviews include a hyperlinked prior-art summary with a clear latest iteration.
 
 ## Orchestration rules
 
-- The Project Manager dispatches work by giving the human the exact
-  invocation above and, when useful, a `PMR-NNN` request in
+- The Project Manager dispatches work as a `PMR-NNN` request in
   `outbox/component-requests.md`. Under `PMD-20260904-003` it carries three
   classes of request itself (queue status edits, metadata-only source-index
   entries, Project Manager-role wording), committing inside the eligible
-  component with the request identifier; every other request is handed to the
-  human until a validated hidden owner worker is adopted. It never writes
-  into a component's `inbox/`, and never writes `helium-te-poc/` or
-  `beryllium-hypervisor/`.
-- For a direct ordinary owner session, the Project Manager gives the human one
-  exact `bash ./project-manager/scripts/owner-session.sh launch <component>
+  component with the request identifier; every other request goes to an
+  owner session it starts under `PMD-20261127-001`, or to an adopted hidden
+  owner, and only otherwise to the human. It never writes into a component's
+  `inbox/`, and never writes `helium-te-poc/` or `beryllium-hypervisor/`.
+- For an ordinary owner session, the Project Manager starts it itself,
+  unattended, with `scripts/owner-auto.sh run` when admission holds (never
+  Beryllium; OS-security only after the responsible human's yes; no open
+  Copilot session or held writer lock; a clean worktree or only earlier
+  changes; one writer per repository; at most four sessions), and verifies
+  the result before closing anything. For the
+  human's own interactive session it gives the human one exact
+  `bash ./project-manager/scripts/owner-session.sh launch <component>
   <PMR-NNN>...` command instead of prompt text. The human-run helper validates
   PM tasking/component state, writes the complete private packet under ignored
   PM scratch, and launches interactive
   `copilot --no-auto-update --yolo --model claude-opus-5.5 --reasoning-effort max --context long_context`
   (`PMD-20261108-003`).
   The Project Manager never uses it for live owner work; maintained tests use
-  only sandbox state and a Copilot stub. The human starts the real command and
-  answers genuine gates. Multiple PMRs may share one ordinary session only when the
-  responsible human selected them and they retain distinct scope/evidence.
+  only sandbox state and a Copilot stub. Multiple PMRs may share one ordinary
+  session only when the responsible human selected them and they retain
+  distinct scope/evidence.
 - For a dirty component whose owner-session liveness may be unknown, the
   Project Manager posts one exact PMR, removes competing current rows, and
   regenerates the component's resolver view. The owner context retrieves the
@@ -425,21 +432,24 @@ Reviews include a hyperlinked prior-art summary with a clear latest iteration.
   It shares the writer lock, preloads the sole PMR, and retains a transcript
   and before/after state log under ignored PM scratch. The Project Manager
   never executes it, and it grants no retroactive content authority.
-- Owner-side pushes, fetches, remote creation, and the exact recorded
-  owner-side edits are the human's. From `project-manager/`,
+- Fetches, remote creation, public pushes, and the exact recorded owner-side
+  edits are the human's; the Project Manager makes private component backups
+  itself with `scripts/owner-auto.sh push` (`PMD-20261127-001`). From
+  `project-manager/`,
   `bash ./scripts/owner-actions.sh --plan` shows what is outgoing and
   reachable, and `bash ./scripts/owner-actions.sh` performs the fast-forward
   pushes with a prompt per step; `--apply-edits` adds the recorded edits
   (`outbox/owner-edits/`), diff first, committed by the human inside the
   component (see `README.md` "Owner actions" and `outbox/OWNER-RUNBOOK.md`,
-  which lists every open item by priority with exact steps). The parent
+  which lists only what the human alone can do). The parent
   repository currently pushes to `upstream`, not the retired `backup` remote
   name. The Project
-  Manager never runs that script; it hands the human this invocation and
-  records the result in the next coordination turn.
+  Manager never runs that script; it points the human at it only for what the
+  human alone does and records the result in the next coordination turn.
 - Every sibling orchestrator is declared `disable-model-invocation: true`, so
-  no agent can invoke another agent's orchestrator; the human starts each
-  direct engagement. The narrow `<component>-owner` exceptions are hidden
+  no agent can invoke another agent's orchestrator; the human, or the Project
+  Manager through `scripts/owner-auto.sh run`, starts each direct engagement.
+  The narrow `<component>-owner` exceptions are hidden
   `analysis-workbook-owner` (PM-invocable) and `threat-modeler-owner`
   (adopted at `e6aed9f` with `disable-model-invocation: false` /
   `user-invocable: false`, but not native-handshaken or PM-invocable); each

@@ -89,10 +89,20 @@ return durably through the component-owned handoff protocol in
 `PMD-20260914-002`; a live PM-invoked worker uses
 `templates/owner-agent-response.md`. Neither grants a human gate.
 
+## Project Manager-started owner sessions
+
+Under the standing automation of `PMD-20261127-001`, the Project Manager
+starts routine owner sessions itself, unattended, with
+`bash ./scripts/owner-auto.sh run <component> <PMR-NNN>...`. Each session is
+push-blocked, commits locally, and returns through the component handoff.
+The Project Manager never starts one in Beryllium, and starts one in
+OS-security only after the responsible human's yes for that repository.
+
 ## Human-started ordinary owner sessions
 
-Do not ask the responsible human to copy or paste an owner prompt. From the
-workspace root, give one exact command:
+When the responsible human wants to work in a component themselves, do not
+ask them to copy or paste an owner prompt. From the workspace root, give one
+exact command:
 
 ```sh
 bash ./project-manager/scripts/owner-session.sh launch <component> <PMR-NNN>...

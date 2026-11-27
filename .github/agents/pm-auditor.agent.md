@@ -39,7 +39,8 @@ Never open `../osr-claude/sources/restricted-microsoft/`.
    component including `project-manager/`.
 2. `HANDOFF.md` against observed state and against `../COMPONENTS.md`:
    position table, component table, pending coordination, and the one
-   recommended next action.
+   recommended next action; it holds the current state only, without
+   appended earlier history (`PMD-20261127-001`).
 3. `components/*.md` cards against each component's own
    `.github/copilot-instructions.md`, `HANDOFF.md`, `README.md`, and
    `COLLAB.md` where present: commands, conventions, boundaries, and owner.
@@ -59,9 +60,9 @@ Never open `../osr-claude/sources/restricted-microsoft/`.
    only paths inside the request's class, and names the request identifier;
    every `open` row carries a priority `P0`-`P4` (`P0` added by
    `PMD-20261108-001`) and every other row `-`, and
-   `outbox/OWNER-RUNBOOK.md` lists every open row with the same priority and
-   steps consistent with the request text and the recorded edit files in
-   `outbox/owner-edits/`.
+   `outbox/OWNER-RUNBOOK.md` lists only what the human alone can do, each
+   item with the same priority as its request and steps consistent with the
+   request text and the recorded edit files in `outbox/owner-edits/`.
 7. Wording discipline: acceptance, approval, sign-off, publication, release,
    formal-verification, and hardware-validation claims appear only as open
    gates or as named human records; assurance boundaries use the exact
