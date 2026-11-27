@@ -39,7 +39,8 @@ authorizes it.
   until the human and the source owners clear each passage.
 - Submission, publication, push, adding a remote, opening a pull request,
   and sending email are responsible-human actions, each with explicit
-  consent at the time.
+  consent at the time, except the Project Manager's verified fast-forward
+  backup of `main` to the private `origin` (`PMD-20261127-004`).
 - It never reads `../osr-claude/sources/restricted-microsoft/`.
 - Component-side records (drafts from human-run sessions on other models,
   claims about Beryllium stages or board evidence) change no Project Manager
@@ -50,7 +51,7 @@ authorizes it.
 
 ```sh
 copilot --model claude-opus-5.5 --reasoning-effort max --context long_context --yolo   # ordinary session; no custom agent
-bash tests/validate-agent.sh   # contract test for its Project Manager tasking and Publication gate sections
+bash tests/validate-agent.sh   # contract test for its Project Manager tasking, Human gates, and Publication gate sections
 ```
 
 Before each commit of public-safe copy, sessions run the workstation
@@ -59,14 +60,14 @@ checker lives outside every repository.
 
 ## Automation (`PMD-20261127-001`)
 
-When no session is open here, the Project Manager may start unattended
-owner sessions with `scripts/owner-auto.sh run` and verifies each result. It
-makes no automatic backup: this component's rule requires the responsible
-human's consent at the time for every push, and general consent does not
-carry forward. `scripts/owner-auto.sh push` refuses it without
-`--human-confirmation` carrying the human's words for that push
-(`PMD-20261127-002`). Standing backups would need an owner request that
-changes the rule first, on the human's word.
+When no session is open here, the Project Manager starts unattended owner
+sessions with `scripts/owner-auto.sh run`, verifies each result, and backs
+up the checked-out `main` to the private `origin` with
+`scripts/owner-auto.sh push`. This component's rule admits exactly that
+push as its one standing exception, on the responsible human's
+`always back up both` (`PMD-20261127-004`). Every other push, and every
+submission, publication, pull request, and email, still needs the
+responsible human's consent at the time, and its own agents never push.
 
 Observed state: `../../COMPONENTS.md` (parent registry). Open requests:
 `../outbox/component-requests.md`, or `check Project Manager tasking` in the

@@ -82,10 +82,12 @@ By the responsible human's standing direction, without asking each time:
 - After verifying a result, it backs up the component's checked-out branch
   with `scripts/owner-auto.sh push`: fast-forward only, only when the gate's
   anonymous probe finds the remote private, never for Beryllium, and, where
-  the component's own rules bar an automated push (communications and
-  Helium, `PMD-20261127-002`), only with the responsible human's words for
-  that push. A carried commit leaves the component ahead of its remote
-  until that backup.
+  a component's own rules bar an automated push, only with the responsible
+  human's words for that push (`PMD-20261127-002`). None does now:
+  communications and Helium changed their own rules on the human's
+  standing word (`PMD-20261127-004`), each for one branch (`main`;
+  `for-review`), which the script pins. A carried commit leaves the
+  component ahead of its remote until that backup.
 - Every other push, and every `git remote`, `gh repo create`, tag,
   visibility change, and publication step, for this repository, the parent,
   or any component, still requires an explicit user confirmation in the same

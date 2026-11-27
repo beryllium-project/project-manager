@@ -74,11 +74,12 @@ make toolcheck         # lightweight tools/syntax/policy/host-fixture gate
 
 When no session is open here, the Project Manager starts unattended owner
 sessions with `scripts/owner-auto.sh run`, on the checked-out private
-`for-review` line only, and verifies each result. Helium's handoff says
-automation must not push, so `scripts/owner-auto.sh push` refuses it without
-`--human-confirmation` carrying the responsible human's words for that push
-of `for-review` to the private `origin` (`PMD-20261127-002`). The Project
-Manager never pushes to the `public` remote.
+`for-review` line only, verifies each result, and backs that line up to the
+private `origin` with `scripts/owner-auto.sh push`. Helium's handoff admits
+exactly that push as its one standing exception, on the responsible human's
+`always back up both` (`PMD-20261127-004`), and only while `origin` is
+private. The Project Manager never pushes to the `public` remote, and no
+automation changes a remote, pushes another branch or a tag, or forces.
 
 Observed state: `../../COMPONENTS.md` (parent registry). Open requests:
 `../outbox/component-requests.md`, or `check Project Manager tasking` in the

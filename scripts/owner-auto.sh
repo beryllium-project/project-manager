@@ -33,17 +33,22 @@ verify    read-only: commits after <base-commit> with their paths and
           trailers, worktree state, remote-tracking refs, and tag count.
 push      fast-forward the checked-out branch to its upstream remote. A
           private remote is a backup and needs no confirmation, except
-          where the component's own rules bar an automated push
-          (communications, Helium): those need --human-confirmation with
-          the responsible human's exact words for that push
-          (PMD-20261127-002). OS-security needs PM_OSR_CONSENT. A public
+          where the component's own rules bar an automated push: such a
+          component needs --human-confirmation with the responsible
+          human's exact words for that push (PMD-20261127-002). None is
+          listed now; communications and Helium admit the backup of one
+          branch each, main and for-review, and another branch there
+          needs those words (PMD-20261127-004). OS-security needs
+          PM_OSR_CONSENT. A public
           remote needs --public-confirmation with the responsible human's
           exact words for that push, and a passing publication gate check.
           Never forces, never pushes tags, never touches Beryllium.
 sessions  read-only: live Copilot CLI sessions and their directories.
 
 Environment: PM_OWNER_AUTO_TIMEOUT (seconds, default 7200); PM_OSR_CONSENT
-(the responsible human's exact yes for OS-security sessions and backups).
+(the responsible human's exact yes for OS-security sessions and backups);
+PM_OWNER_AUTO_PUSH_NEEDS_WORDS (space-separated components to add to the
+push list that needs --human-confirmation).
 EOF
 }
 
@@ -72,9 +77,17 @@ time_limit=${PM_OWNER_AUTO_TIMEOUT:-7200}
 decision=PMD-20261127-001
 max_sessions=4
 # Components whose own rules bar an automated push. PMD-20261127-001 changes
-# no component's rules, so these are pushed only with the responsible
-# human's words for that push (PMD-20261127-002).
-push_needs_human_words=(communications helium-te-poc)
+# no component's rules, so a component listed here is pushed only with the
+# responsible human's words for that push (PMD-20261127-002). None is listed
+# now: communications and Helium changed their own rules on the responsible
+# human's standing word (PMD-20261127-004). The variable can only add names;
+# the tests use it for a fixture component.
+push_needs_human_words=()
+read -r -a push_needs_human_words <<<"${PM_OWNER_AUTO_PUSH_NEEDS_WORDS:-}"
+# Components whose own rules admit the Project Manager's backup of one named
+# branch only (PMD-20261127-004). Another branch there needs the responsible
+# human's words for that push.
+declare -A push_only_branch=([communications]=main [helium-te-poc]=for-review)
 # Every launch pins the single-model SOP (PMD-20261006-001, PMD-20261108-003).
 copilot_model=claude-opus-5.5
 copilot_effort=max
@@ -562,7 +575,7 @@ cmd_push() {
         esac
         shift
     done
-    for name in "${push_needs_human_words[@]}"; do
+    for name in ${push_needs_human_words[@]+"${push_needs_human_words[@]}"}; do
         [[ $component != "$name" || -n $human_words ]] ||
             die "$component's own rules bar an automated push; it needs the responsible human's words for this push (--human-confirmation; PMD-20261127-002)"
     done
@@ -570,6 +583,9 @@ cmd_push() {
         die "OS-security is ask-first: set PM_OSR_CONSENT to the responsible human's exact yes for that repository"
     branch=$(git_safe -C "$component_root" symbolic-ref --quiet --short HEAD 2>/dev/null) ||
         die "$component is on a detached HEAD"
+    if [[ -n ${push_only_branch[$component]:-} && $branch != "${push_only_branch[$component]}" && -z $human_words ]]; then
+        die "$component's own rules admit the Project Manager's backup of ${push_only_branch[$component]} only; pushing $branch needs the responsible human's words for that push (--human-confirmation; PMD-20261127-004)"
+    fi
     upstream=$(git_safe -C "$component_root" rev-parse \
         --abbrev-ref --symbolic-full-name '@{upstream}' 2>/dev/null) ||
         die "branch $branch of $component has no upstream; choosing one is the responsible human's decision"

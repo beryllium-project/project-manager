@@ -113,12 +113,12 @@ own instructions and return in the handoff named here.
 | Component | Agent material; owner return | Maintained check surface | Who runs it; write boundary | SOT / tasking startup |
 | --- | --- | --- | --- | --- |
 | `beryllium-hypervisor/` | Skills `helium-documentation`, `human-review-summary`, `reviewable-turn-summary`; `.github/copilot-instructions.md`, which adopts the single-model rule; no owner profile; returns in `planning/HANDOFF.md` | `./be status`, `./be model-check`, `./be check`, `./be docs-check`, `./be evaluate`, `./tests/r8/run-make.sh r8-check`; milestone lines document their own checks | The responsible human's own sessions; the Project Manager starts none, never writes there, and observes it by lock-free status only. Beryllium is accepted through R7. Beryllium R8-H0 is a committed candidate and is not accepted; H1-H4 are not authorized; K3 hardware is `NOT RUN`. Reconciling component-side acceptance records is deferred or open (`PMD-20260925-001`) | Active (SOT-first startup, fail-closed tasking contract) |
-| `helium-te-poc/` | Skill `helium-documentation`; `.github/copilot-instructions.md`; no model pin; returns in `HANDOFF.md` | `./he check`, `./he test`, `./he docs-check`, `./he evaluate` | Owner sessions on the private `for-review` line, never the `public` remote; never written by the Project Manager, and pushed only on the responsible human's word. Helium is a review-and-test proof of concept and is not formally verified or hardware validated | Active |
+| `helium-te-poc/` | Skill `helium-documentation`; `.github/copilot-instructions.md`; no model pin; returns in `HANDOFF.md` | `./he check`, `./he test`, `./he docs-check`, `./he evaluate` | Owner sessions on the private `for-review` line, never the `public` remote; never written by the Project Manager, which backs `for-review` up to the private `origin` (`PMD-20261127-004`). Helium is a review-and-test proof of concept and is not formally verified or hardware validated | Active |
 | `formal-verification-research/` | `.github/copilot-instructions.md`; `COLLAB.md` guest protocol; no model pin; returns in `HANDOFF.md` | `git diff --check`; `bash tests/check-publication-gate.sh` | Owner sessions; the Project Manager carries classes 2 and 3 | Active |
 | `osr-claude/` | Copilot skill `.github/skills/os-security-research/`; `.github/copilot-instructions.md`; no model pin; returns in `HANDOFF.md` | `tools/md-to-html.sh --check`; `bash tools/check-agent-contract.sh`; `git diff --check` | Owner sessions under the responsible human's yes of 2026-11-27 for this repository (`PMD-20261127-003`); carries only after asking first; nothing opens `sources/restricted-microsoft/` | Active |
 | `cheri-riscv-notes` | `.github/copilot-instructions.md`; `CONTRIBUTING.md`; `meta/decisions.md`; no model pin; returns in `meta/handoff.md` | `node --check` on each `automation/*.mjs`; `node automation/validate-project-tasking.mjs`; `node automation/validate-corpus.mjs`; `node automation/build-wiki.mjs` into a temporary directory; `git diff HEAD --check` | Owner sessions; class-3 carries only; a reference enters the bibliography only with the responsible human's D4 approval, and D5 (licensing, redistribution, publication) is the human's | Active |
 | `cheri-hypervisor-research` | `.github/copilot-instructions.md`; `COLLAB.md`; `review-log.md`; no model pin; returns in `HANDOFF.md` | `python -m mkdocs build --strict`; `python -m unittest discover -s tests`; `git diff --check` | Owner sessions; class-3 carries only, source intake request-only; publication is blocked on the responsible human's disclosure decision | Active |
-| `communications/` | `.github/copilot-instructions.md`, which adopts the single-model rule; `README.md`; no custom agent or skill; returns in `HANDOFF.md` | The workstation phrasing checker its README names, on public-safe copy before each commit (outside every repository); `bash tests/validate-agent.sh` | Owner sessions, which also take class-3 wording because its phrasing check precedes every commit; every push, submission, and publication is the human's, with consent at the time | Active |
+| `communications/` | `.github/copilot-instructions.md`, which adopts the single-model rule; `README.md`; no custom agent or skill; returns in `HANDOFF.md` | The workstation phrasing checker its README names, on public-safe copy before each commit (outside every repository); `bash tests/validate-agent.sh` | Owner sessions, which also take class-3 wording because its phrasing check precedes every commit; the Project Manager backs up `main` to the private `origin` (`PMD-20261127-004`); every other push, submission, and publication is the human's, with consent at the time | Active |
 
 ## Invocation and validation
 
@@ -181,9 +181,12 @@ python3 -I -B ./scripts/publication-gate.py audit --repo ../<component> --remote
 - After verifying a result, it backs up the checked-out branch with
   `scripts/owner-auto.sh push`: fast-forward only, only to a remote the
   gate's anonymous probe finds private, never for Beryllium or a branch
-  without an upstream, and for communications and Helium, whose own rules
-  bar an automated push, only with the responsible human's words for that
-  push (`PMD-20261127-002`). A public push, force push, tag, new remote or
+  without an upstream, and, where a component's own rules bar an automated
+  push, only with the responsible human's words for that push
+  (`PMD-20261127-002`); none does now, since communications and Helium
+  changed their rules on the human's standing word (`PMD-20261127-004`),
+  each for one branch (`main`; `for-review`), which the script pins.
+  A public push, force push, tag, new remote or
   repository, visibility change, or publication is the human's, each
   confirmed on its own; given one public-push confirmation, it runs
   `scripts/owner-auto.sh push --public-confirmation` with the human's words

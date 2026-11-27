@@ -13,7 +13,8 @@
 The handoff listed optional choices with their safe defaults. The
 responsible human took two of them. This record states their words, what
 each covers, and what the Project Manager does next. It touches
-communications, Helium, and the CHERI notes.
+communications, Helium, and the CHERI notes, and, for the queue mirror,
+the analysis-workbook.
 
 ## Inputs
 
@@ -73,8 +74,11 @@ communications, Helium, and the CHERI notes.
    and may add a curated-view row. It authorizes nothing in the
    question's `does_not_authorize` field: no copy or redistribution of a
    source, no wiki or SoK claim, no entry for a pointer that the owner
-   proposed to decline or to treat as already represented, and no
-   publication, licensing, or D5 decision.
+   proposed to decline or to treat as already represented, no change to
+   workbook queue statuses, no push, and no publication, licensing, or D5
+   decision. The queue statuses and the backup push in disposition 4 rest
+   on other grounds: class 1 of `PMD-20260904-003`, and disposition 3 of
+   `PMD-20261127-002`.
 4. **What the Project Manager does.** It starts one owner session in each
    of the three repositories, verifies each result, mirrors the nineteen
    CHERI notes dispositions into the queue, and backs the results up. The

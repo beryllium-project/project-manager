@@ -16,20 +16,20 @@ replaced are frozen in `records/archive/OWNER-RUNBOOK-through-turn-154.md`.
 When a decision waits, say its phrase to the Project Manager. It then does
 the work, including any push you confirmed, so you copy no command.
 
-Nothing. Your three answers of 2026-11-27 are carried out, and no open
-request needs a decision from you now.
+Nothing. Your answers of 2026-11-27 are carried out, and no open request
+needs a decision from you now.
 
 Optional, with no deadline; the safe default already applies:
 
-- `always back up both` lets the Project Manager back up communications and
-  Helium without asking each time; their owner sessions change those two
-  rules first. Default: it asks when either next has new commits.
-- `approve the eight` adds the eight references that the CHERI notes owner
-  proposed to its bibliography (`PMR-165-Q01`). Default: nothing is recorded.
 - `helium exception` lets Helium's instructions name the publication-gate
   skill and its installed path literally (`PMR-145-Q01`). Default: they
   name both by role, because Helium's source policy rejects the project's
   retired name.
+- `helium wording` has a Helium session add the word `publicly` to three
+  older sentences in its publication-policy and review documents that,
+  read alone, still say automation must not push. Default: they stay as
+  they are; Helium's handoff states the backup exception, and its owner
+  reads those sentences as being about public posting.
 - `workbook branch back` returns the analysis-workbook checkout to
   `integration/all-work-private`. Default: it stays on `main`, where the
   Project Manager switched it on 2026-11-27 (`PMD-20261127-002`).
@@ -47,8 +47,8 @@ Optional, with no deadline; the safe default already applies:
 ## To stop or narrow the automation
 
 Say `stop automation`, or name the part: `stop owner sessions`,
-`stop coordination pushes`, or `stop private backups`. The Project Manager
-then goes back to asking for that part.
+`stop coordination pushes`, `stop private backups`, or `stop os-security`.
+The Project Manager then goes back to asking for that part.
 
 ## If you want to work in a component yourself
 
@@ -68,8 +68,9 @@ loads `cross-repo-collaboration` first (`PMD-20260917-001`).
 
 - Publish anything, or push a component to a public remote, without your
   word for that push.
-- Push communications or Helium, whose own rules bar an automated push,
-  without your word for that push.
+- Push communications or Helium, other than the verified fast-forward
+  backup of `main` and `for-review` to their private `origin`, which you
+  made standing on 2026-11-27 (`PMD-20261127-004`).
 - Change a repository's visibility, create a repository or a remote, tag,
   force-push, or switch a component's branch.
 - Start a session in Beryllium, which is your own working repository. Its
