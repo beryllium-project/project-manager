@@ -391,8 +391,7 @@ bash "${PWD%/*}/project-manager/scripts/project-tasking.sh" resolve .
 logical workspace entry. An agent must stop on failure; it must not search
 session history, task databases, background agents, prior chat, or memory as
 a fallback. Every registered component has adopted this startup and the
-SOT anchor except OS-security, where `PMR-070` (tasking) and `PMR-116` (SOT
-anchor) stay open behind its ask-first rule.
+SOT anchor.
 
 From the workspace root, use
 `bash ./project-manager/scripts/project-tasking.sh resolve <component>`.

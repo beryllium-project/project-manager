@@ -14,7 +14,9 @@
   the Project Manager asks first, per this convention, and never touches
   `sources/restricted-microsoft/`.
 - **Agent:** reusable Copilot skill `.github/skills/os-security-research/`;
-  the owner workflow is tool-neutral and Copilot-capable.
+  the owner workflow is tool-neutral and Copilot-capable. Its instructions
+  read `workspace://SOT.md` first and map `check Project Manager tasking`
+  to the fail-closed resolver.
 - **Local instructions to read first:** `.github/copilot-instructions.md`,
   `HANDOFF.md`
 - **Owner return:** `HANDOFF.md`, section `Project Manager return`. No
@@ -43,21 +45,22 @@ standalone HTML, and a reusable research skill.
 ## Commands (from `../osr-claude/`; the Project Manager runs none)
 
 ```sh
-tools/md-to-html.sh --check   # verify registered Markdown/HTML pairs
-tools/md-to-html.sh           # regenerate registered HTML
+tools/md-to-html.sh --check          # verify registered Markdown/HTML pairs
+tools/md-to-html.sh                  # regenerate registered HTML
+bash tools/check-agent-contract.sh   # contract test for its tasking and Publication gate sections
 ```
 
 ## Automation (`PMD-20261127-001`)
 
-Sessions and backups only after the responsible human's yes for this
-repository: `scripts/owner-auto.sh` refuses OS-security unless
-`PM_OSR_CONSENT` is set; the Project Manager sets it to the human's words,
-which the run logs. With that yes, and no session open here, the
-Project Manager starts unattended owner sessions, verifies each result, and
-backs up the checked-out branch to the private `origin` with
-`scripts/owner-auto.sh push`. Without it, the Project Manager gives the
-human the exact `owner-session.sh` launch command instead. Nothing opens the
-restricted subtree.
+The responsible human said yes on 2026-11-27 to Project Manager-run
+sessions here and to private backups of their results (`PMD-20261127-003`);
+`stop os-security` ends it. `scripts/owner-auto.sh` refuses OS-security
+unless `PM_OSR_CONSENT` is set; the Project Manager sets it to the human's
+recorded words, which the run logs. When no session is open here, the
+Project Manager starts unattended owner sessions for recorded requests,
+verifies each result, and backs up the checked-out branch to the private
+`origin` with `scripts/owner-auto.sh push`. Its own carries still ask
+first. Nothing opens the restricted subtree.
 
 Observed state: `../../COMPONENTS.md` (parent registry). Open requests:
 `../outbox/component-requests.md`, or `check Project Manager tasking` in the

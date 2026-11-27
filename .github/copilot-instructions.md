@@ -192,7 +192,8 @@ By the responsible human's standing direction, without asking each time:
   component, only when: the component is not Beryllium
   (`beryllium-hypervisor/`), as the Project Manager never starts a session
   in Beryllium; OS-security (`osr-claude/`) has the responsible human's yes
-  for that repository; no Copilot session is open there and no writer lock
+  for that repository (given on 2026-11-27, `PMD-20261127-003`, until the
+  human says `stop os-security`); no Copilot session is open there and no writer lock
   is held; the worktree is clean or holds only earlier changes, which the
   session leaves alone unless a selected request is about them; one writer
   per repository, at most four sessions at once. Sessions run on

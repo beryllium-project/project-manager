@@ -13,24 +13,25 @@ repositories. This file lists only what needs you. The step lists it replaced ar
 
 ## Decisions waiting for you
 
-Say the phrase to the Project Manager. It then does the work, including any
-push you confirmed, so you copy no command.
+When a decision waits, say its phrase to the Project Manager. It then does
+the work, including any push you confirmed, so you copy no command.
 
-| Decision | Say | Until you do |
-| --- | --- | --- |
-| Publish the local commits in the two public tool repositories? provenance-review holds 7 (its rule updates and the 25 Nov inventory notes) and threat-modeler holds 3 (startup rules). The publication gate's check passes for both. | `publish both`, `publish provenance`, or `publish threat-modeler` | They stay on this workstation only, with no backup. |
-| May the Project Manager run sessions in OS-security and back up their results to its private remote? Eight requests wait there. It never opens the restricted material. | `os-security yes` | Those requests keep waiting; nothing breaks. |
-| Back up communications and Helium to their private remotes? Their own rules bar an automated push: communications needs your consent at each push, and Helium's handoff says automation must not push. | `back up both` (this once), or `always back up both` (their owner sessions change those rules first) | 2 new commits in each stay on this workstation only. |
+Nothing. Your three answers of 2026-11-27 are carried out, and no open
+request waits for a decision from you.
 
 Optional, with no deadline; the safe default already applies:
 
+- `always back up both` lets the Project Manager back up communications and
+  Helium without asking each time; their owner sessions change those two
+  rules first. Default: it asks when either next has new commits.
 - `approve the eight` adds the eight references that the CHERI notes owner
   proposed to its bibliography (`PMR-165-Q01`). Default: nothing is recorded.
 - `helium exception` lets Helium's instructions name the publication-gate
   skill literally (`PMR-145-Q01`). Default: they name it by its role,
   because Helium's source policy rejects the project's retired name.
 - `workbook branch back` returns the analysis-workbook checkout to
-  `integration/all-work-private`. Default: it stays on `main`.
+  `integration/all-work-private`. Default: it stays on `main`, where the
+  Project Manager switched it on 2026-11-27 (`PMD-20261127-002`).
 
 ## To stop or narrow the automation
 
@@ -49,8 +50,7 @@ bash ./project-manager/scripts/owner-session.sh launch <component> <PMR-NNN>
 ```
 
 In an owner session, `check Project Manager tasking` shows that component's
-open requests (not yet in OS-security, where that startup is one of the
-waiting requests). An owner session that uses a sibling's research
+open requests. An owner session that uses a sibling's research
 loads `cross-repo-collaboration` first (`PMD-20260917-001`).
 
 ## What the Project Manager never does for you
@@ -63,8 +63,9 @@ loads `cross-repo-collaboration` first (`PMD-20260917-001`).
   force-push, or switch a component's branch.
 - Start a session in Beryllium, which is your own working repository. Its
   open requests are picked up when one of its sessions checks tasking.
-- Start a session in OS-security without your yes, or open its restricted
-  material at all.
+- Open the restricted OS-security material at all. Sessions there run
+  under your yes of 2026-11-27 (`PMD-20261127-003`); say `stop os-security`
+  to end that.
 - Answer a gate: acceptance, approval, sign-off, licensing, redistribution,
   release, formal verification, or hardware validation.
 
