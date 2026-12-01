@@ -227,11 +227,11 @@ not been re-run since the 2026-10-25 return (`PMD-20261025-001`). On
 the repository source, the human reported `check` done, and the human's
 backup run logged it passing at 2026-11-10T08:57:46Z
 (`PMD-20261110-001`). On `l1`, canonical again since 2026-11-15, the
-installed hook script matched the repository source until 2026-12-01, and
-the human-run `check` passed every line on 2026-11-16T05:36:55Z
-(`PMD-20261115-001`). The hook source changed under `PMD-20261201-001` on
-2026-12-01, so `check` on `l1` fails until the human reinstalls;
-`HANDOFF.md` records the current status. The
+human-run `check` passed every line on 2026-11-16T05:36:55Z
+(`PMD-20261115-001`). After the hook source changed under
+`PMD-20261201-001`, the human reinstalled it on `l1` at
+2026-12-01T21:58Z, with no other session running, and reported that
+`check` passed; `HANDOFF.md` records the current status. The
 Project Manager reads such logs but did not run either mode against real
 user configuration or establish
 install-time session state. User-level hook state is per workstation

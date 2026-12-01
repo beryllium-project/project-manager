@@ -4,9 +4,9 @@
 **Contract:** `records/decisions/PMD-20261011-001-workspace-rehydration-contract.md`
 **Last reviewed:** 2026-12-01 on `l1`, for `PMD-20261201-001` (inventory
 unchanged; the Project Manager ran no clone or install; the governance hook
-source changed, so the `l1` governance `check` fails until the responsible
-human reinstalls; the publication gate's setup `check` last passed on
-2026-11-16).
+source changed, and the responsible human reinstalled it on `l1` at 21:58Z,
+with no other session running, and reported its `check` passing; the
+publication gate's setup `check` last passed on 2026-11-16).
 Earlier: 2026-11-15 on `l1`, after the return by rsync from `lx2`
 recorded by `PMD-20261115-001` (inventory unchanged; the Project Manager
 ran no clone or install; the `l1` publication gate and hook script matched

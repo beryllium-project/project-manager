@@ -16,25 +16,8 @@ replaced are frozen in `records/archive/OWNER-RUNBOOK-through-turn-154.md`.
 When a decision waits, say its phrase to the Project Manager. It then does
 the work, including any push you confirmed, so you copy no command.
 
-One action, not a phrase, because only you install user-level
-configuration:
-
-- **Reinstall the model hook** after your Beryllium session closes, while
-  no other Copilot session is working. The hook installed on `l1` still
-  enforces the old one-model rule, so it denies every task that names
-  another model the multi-model SOP admits (`PMD-20261201-001`), and
-  Beryllium's own session rule edits that hook before each review launch,
-  checked against the old copy. From the workspace root:
-  `bash ./project-manager/scripts/beryllium-governance.sh install && bash ./project-manager/scripts/beryllium-governance.sh check`.
-  Then begin your next Beryllium session with `check Project Manager
-  tasking`, so that `PMR-177` retires that per-launch edit before any
-  review launch; if a review launch ran first, run the `check` half again
-  and reinstall if it fails. A session already open keeps its loaded
-  environment and gets no `unlisted` model until it restarts
-  (`PMD-20260930-003`). Default: the old hook stays, and in-scope task
-  launches stay on `claude-opus-5.5`.
-
-Optional, with no deadline; the safe default already applies:
+None is due. Each of these is optional, with no deadline; the safe default
+already applies:
 
 - `sop everywhere` raises one request for each of the seven repositories
   without one (threat-modeler, analysis-workbook, Helium,
