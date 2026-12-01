@@ -223,8 +223,8 @@ is restarted. Under the superseded one-model rule, `PMR-121` (closed
 the provenance-review profiles, and `PMR-124` (closed 2026-10-12) mirrored
 CRQ-004 in the analysis-workbook. `PMR-174` (security-reviewer), `PMR-175`
 (provenance-review), `PMR-176` (communications), and `PMR-177`
-(beryllium-hypervisor) align the remaining one-model text with
-`PMD-20261201-001`. `AGENT-ROSTER.md` records the observed per-component
+(beryllium-hypervisor), all closed 2026-12-01, aligned the remaining
+one-model text with `PMD-20261201-001`. `AGENT-ROSTER.md` records the observed per-component
 model state.
 
 ## Human interaction

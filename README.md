@@ -177,7 +177,8 @@ orchestrator and `pm-auditor` pin `claude-opus-5.5`; the former
 scope-review agent and scope-management skill stay retired. Historical
 artifacts are unchanged. `PMR-174` (security-reviewer), `PMR-175`
 (provenance-review), `PMR-176` (communications), and `PMR-177`
-(beryllium-hypervisor) align their remaining one-model text; threat-modeler
+(beryllium-hypervisor) aligned their remaining one-model text (all closed
+2026-12-01); threat-modeler
 and analysis-workbook pin the default and need no change.
 
 The human-installed user-level hook matches `task|run_dynamic_workflow`
@@ -221,8 +222,9 @@ command completed on `lx2` (`"done above"`, 2026-10-01, at the earlier
 `lx2` location). That install was stale after the 2026-10-23 relocation and
 was replaced by a logged install whose `check` passed every line
 (`PMD-20261023-001`). On `l1` the responsible human reported the install
-done on 2026-10-13; its script was modified afterwards, and `check` has
-not been re-run since the 2026-10-25 return (`PMD-20261025-001`). On
+done on 2026-10-13; its script was modified afterwards, and `check` was
+not re-run there until 2026-11-16, after the 2026-10-25 return
+(`PMD-20261025-001`). On
 `lx2`, canonical from 2026-11-10 to 2026-11-15, the installed hook matched
 the repository source, the human reported `check` done, and the human's
 backup run logged it passing at 2026-11-10T08:57:46Z

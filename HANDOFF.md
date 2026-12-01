@@ -18,21 +18,8 @@ is unanswered.
 
 ### Needs you
 
-- **Reinstall the model hook** after your Beryllium session closes, while
-  no other Copilot session is working. Why: the hook installed on `l1`
-  still enforces the old one-model rule, so it denies every task that names
-  another model the new SOP admits (`PMD-20261201-001`); only you install
-  user-level configuration; and Beryllium's own session rule edits that
-  hook before each review launch, checked against the old copy. One line,
-  from the workspace root:
-  `bash ./project-manager/scripts/beryllium-governance.sh install && bash ./project-manager/scripts/beryllium-governance.sh check`.
-  Then begin your next Beryllium session with `check Project Manager
-  tasking`, so that `PMR-177` retires that per-launch edit before any
-  review launch; if a review launch ran first, run the `check` half again
-  and reinstall if it fails. Default: the old hook stays, and in-scope
-  task launches stay on `claude-opus-5.5`.
-
-Optional, with no deadline; the safe default already applies:
+Nothing. Each of these is optional, with no deadline, and its safe default
+already applies:
 
 - `sop everywhere` raises one request for each of the seven repositories
   without one (threat-modeler, analysis-workbook, Helium,
@@ -68,15 +55,17 @@ Optional, with no deadline; the safe default already applies:
 
 | Area | State |
 | --- | --- |
-| This turn (158, on `l1`) | You relaxed the model rule (`PMD-20261201-001`): `claude-opus-5.5` / `max` / `long_context` stays the default; the models the record names may run, each at its maximum, when you or a repository's own settings ask; `gpt-6-luna` is the default for mechanical tasks; code and security reviews default to a different model family; complex coding and planning get one review round. The Project Manager changed its hook, installer, tests, and documents, and asked four components to align their text (`PMR-174`..`PMR-177`). The owner sessions it started brought communications (backed up to its private remote, with your own commit `314fb89`, the FOSDEM 2027 RISC-V devroom proposal draft) and provenance-review in line; you committed security-reviewer's change, and on your `publish sop` (2026-12-01T07:38Z, `PMD-20261201-002`) the Project Manager published provenance-review `f45f114..9244460` and security-reviewer `015c561..b4497e5` after the gate's check passed. Beryllium's change waits for its own session. |
+| This turn (159, on `l1`) | You reinstalled the model hook at 21:58Z with no other session running, and its `check` passed, so the reinstalled hook now admits the models that the multi-model SOP (`PMD-20261201-001`) names, each at its maximum, when a launch names them. Your Beryllium session closed clean at `f24e162`, and the Project Manager verified and closed its four returns: `PMR-143` (publication gate adopted), `PMR-177` (model and review text aligned, with no more hook edits), `PMR-155` (the workbook's device-handoff checklist used in M14's planning), and `PMR-157`, whose answer, S7-A4 of the release step 7 plan that Beryllium's records show you accepted, satisfies the request: the internal copies stay private and are never published as they are, and the records repository is built without any entry and audited before its first push. It raised `PMR-178` so that the workbook's owner would receive that use report and mirror `CRQ-005` and `CRQ-006`, ran that session unattended, verified it, closed the request, and backed up the workbook (`b370c5e..437de98`, private). |
 | Coordination repositories | The Project Manager pushes both at the end of each turn: this repository (public, only after the gate check passes) and the parent (private). |
-| Open requests | 10. Only the hook reinstall above needs you. |
-| Beryllium | Your own working repository; a session is open there, clean at `1a7519e`. The Project Manager starts nothing in it and writes nothing; this turn it read its instructions and handoff only. |
+| Open requests | 6. None needs you. |
+| Beryllium | Your own working repository, clean at `f24e162` and equal to its private records branch. A session at the workspace root takes up Beryllium owner work after this turn; its tasking shows one request, `PMR-156` (P4). The Project Manager starts nothing there and writes nothing. |
 | Assurance wording | Beryllium is accepted through R7. R8-H0 is a committed candidate and is not accepted. H1-H4 are not authorized. K3 hardware is `NOT RUN`. Helium is a review-and-test proof of concept, not formally verified or hardware validated. Beryllium's own records describe its later stages; Project Manager records do not adopt them. |
 
 ### One recommended next action
 
-Reinstall the model hook after your Beryllium session closes (Needs you).
+None is due from you. In Beryllium, the root session's `check Project
+Manager tasking` now shows only `PMR-156`, which waits until the
+capability trigger is reviewed.
 
 ### Minimal restart commands
 
@@ -106,7 +95,7 @@ they wait on:
 | Waiting on | Requests |
 | --- | --- |
 | The cap-talk archive owners' reply to you | `PMR-052` (OS-security), then `PMR-053` (XRV), then `PMR-054` (workbook). Tell the Project Manager when they reply. |
-| Beryllium's own sessions | `PMR-143` and `PMR-157` (P2), `PMR-177` (P3), `PMR-155` and `PMR-156` (P4); a Beryllium session picks them up with `check Project Manager tasking`. Its handoff at `1a7519e` reports `PMR-143` completed, `PMR-155` done, and `PMR-157` partial, and holds `PMR-177` for your order, editing no hook meanwhile; the Project Manager verifies those returns once that session closes. |
+| Beryllium's own sessions | `PMR-156` (P4): if the capability and type-enforcement trigger is reviewed, consider the workbook's capability-verification checklist (`CRQ-006`). |
 | Parked ideas (`schedule rvv`, `schedule oss alignment`) | `PMR-125` (an RVV investigation), `PMR-076` (an OSS-alignment skill) |
 
 ## Components
@@ -118,13 +107,13 @@ Observed state is in `../COMPONENTS.md`; rules and commands for each are in
 | --- | --- | --- |
 | `project-manager` | public | This repository. Pushed each turn after the gate check. |
 | parent workspace | private | Pushed each turn. `beryllium-cheri/` is unregistered and ignored. |
-| `beryllium-hypervisor` | private | Your session is open; nothing started or written there. Five requests wait for its own sessions. |
+| `beryllium-hypervisor` | private | Clean at `f24e162`, equal to its private records branch. Your root session takes up its owner work after this turn; nothing is started or written there by the Project Manager. One request, `PMR-156`, waits for its sessions. |
 | `helium-te-poc` | private review line; its `public` remote is never pushed by the Project Manager | Level with its private remote. Its handoff now admits the Project Manager's backup of `for-review`, on your `always back up both`. |
-| `analysis-workbook` | private; its `public` remote is push-disabled | On `main`, level with its remote. One commit on the local branch `public-candidate/analysis-workbook-framework` is on no remote. |
+| `analysis-workbook` | private; its `public` remote is push-disabled | On `main` at `437de98`, level with its remote after this turn's `PMR-178` backup. One commit on the local branch `public-candidate/analysis-workbook-framework` is on no remote. |
 | `threat-modeler` | public | Level with its remote. The model run stays paused. |
 | `provenance-review` | public | Level with its remote at `9244460`: its model text follows the SOP, published on your `publish sop`. |
 | `security-reviewer` | public | Level with its remote at `b4497e5`: your commit of its SOP change, published on your `publish sop`. |
-| `communications` | private | Level with its remote at `7a405d9`: its instructions now follow the SOP, and the Project Manager backed that up with your own commit `314fb89`. Every submission, pull request, and email stays yours. |
+| `communications` | private | Level with its remote at `7a405d9`. It now holds one staged, uncommitted file, `talks/fosdem-2027/submitted.txt`, which the Project Manager has not opened or touched; it is not backed up until committed. Every submission, pull request, and email stays yours. |
 | `cheri-riscv-notes` | private | Level with its remote. The eight references you approved are in its bibliography as metadata-only entries; D5 stays open. |
 | `cheri-hypervisor-research` (XRV) | private | Level with its remote. Publication stays blocked on your disclosure decision. |
 | `formal-verification-research` | private | Level with its remote. Your `inbox.txt` is untouched. |
@@ -155,10 +144,10 @@ Observed state is in `../COMPONENTS.md`; rules and commands for each are in
   review round. The user-level hook fills missing values through
   `modifiedArgs`, so another model runs only when the launch names it; it
   denies a model the record does not name, any effort or context tier
-  other than the model's maximum, and in-scope `run_dynamic_workflow`. The
-  copy installed on `l1` predates this SOP, so its check fails and it
-  admits only `claude-opus-5.5` until you reinstall it while sessions are
-  idle (`PMD-20260930-003`; Needs you).
+  other than the model's maximum, and in-scope `run_dynamic_workflow`. You
+  reinstalled it on `l1` at 2026-12-01T21:58Z with no other session
+  running, and its `check` passed; reinstall again only while governed
+  sessions are idle (`PMD-20260930-003`).
 - **Publication gate:** every public push passes
   `scripts/publication-gate.py` (`PMD-20261108-001`); it is installed on
   `l1`, and its setup check last passed on 2026-11-16. A non-public model
