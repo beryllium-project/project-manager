@@ -209,26 +209,30 @@ require_text "$governance_hook_config" \
     '"matcher": "task|run_dynamic_workflow"'
 require_text "$governance_hook_config" '"timeoutSec": 30'
 require_text "$governance_hook_config" 'BERYLLIUM_TRACKED_TARGETS'
+require_text "$governance_hook_config" 'BERYLLIUM_UNLISTED_MODELS'
 require_text "$governance_hook" 'permissionDecision:"deny"'
 require_text "$governance_hook" 'modifiedArgs'
 require_text "$governance_hook" 'reasoning_effort'
 require_text "$governance_hook" 'context_tier'
 require_text "$governance_hook" 'claude-opus-5.5'
 require_text "$governance_hook" 'long_context'
-require_text "$governance_hook" 'PMD-20261006-001'
+require_text "$governance_hook" 'PMD-20261201-001'
+require_text "$governance_hook" 'BERYLLIUM_UNLISTED_MODELS'
 require_text "$governance_hook" \
-    'Beryllium SOP PMD-20261006-001 requires model claude-opus-5.5 for every task; other models are denied.'
+    'Beryllium SOP PMD-20261201-001 allows only the models it names, with claude-opus-5.5 as the default; other models are denied.'
 require_text "$governance_hook" \
-    'Beryllium SOP PMD-20261006-001 requires reasoning_effort max for every task; lower or other values are denied.'
+    "Beryllium SOP PMD-20261201-001 requires reasoning_effort \$required_effort, the selected model's maximum; other values are denied."
 require_text "$governance_hook" \
-    'Beryllium SOP PMD-20261006-001 requires context_tier long_context for every task; other values are denied.'
+    "Beryllium SOP PMD-20261201-001 requires context_tier \$required_context, the selected model's maximum; other values are denied."
 require_text "$governance_hook" 'git_parent ls-files -s --'
 refute_pattern "$governance_hook" \
     'curl[[:space:]]|wget[[:space:]]|sqlite3|>>[^#]*\.log'
 refute_pattern "$governance_hook" \
-    'gpt-5\.3-codex|xhigh|security-(evidence|research|finding-review)|beryllium-scope-review|capability exception'
+    'PMD-20261006-001|gpt-5\.3-codex|security-(evidence|research|finding-review)|beryllium-scope-review|capability exception'
 require_text "$governance_installer" 'HUMAN-RUN'
-require_text "$governance_installer" 'PMD-20261006-001'
+require_text "$governance_installer" 'PMD-20261201-001'
+require_text "$governance_installer" '.publication-gate/unlisted-models.json'
+require_text "$governance_installer" 'BERYLLIUM_UNLISTED_MODELS'
 require_text "$governance_installer" 'COPILOT_HOME'
 require_text "$governance_installer" 'settings.json'
 require_text "$governance_installer" 'disableAllHooks'
@@ -531,13 +535,21 @@ for f in "$agent" "$auditor"; do
     refute_pattern "$f" '^model: gpt-5.6-sol$'
     refute_pattern "$f" '^model: claude-opus-5$'
 done
-# Single-model SOP PMD-20261006-001 doc contract (C3-C6).
+# Model SOP PMD-20261201-001 doc contract.
 for f in "$agent" "$auditor" "$skill" "$instructions" "$interface" \
     "$roster" "$readme" "$handoff" "$repository_root/../README.md" \
     "$repository_root/../.github/copilot-instructions.md" \
     "$repository_root/../COMPONENTS.md" \
     "$repository_root/components/security-reviewer.md"; do
-    require_text "$f" 'PMD-20261006-001'
+    require_text "$f" 'PMD-20261201-001'
+done
+for f in "$agent" "$skill" "$instructions" "$interface" "$roster" \
+    "$readme" "$repository_root/../README.md" \
+    "$repository_root/../.github/copilot-instructions.md"; do
+    require_text "$f" 'gpt-6-luna'
+    require_prose "$f" 'different model family'
+    require_prose "$f" 'one review round'
+    refute_pattern "$f" 'Never switch to another model|use only one model|single-model, low-overhead SOP'
 done
 for f in "$agent" "$auditor" "$skill" "$instructions" "$interface" \
     "$roster" "$readme" "$repository_root/../README.md" \
@@ -607,7 +619,7 @@ for f in "$agent" "$auditor" "$skill"; do
         pass "${f#"$repository_root/"} front matter parses as a flat YAML mapping"
     fi
 done
-# PMD-20261006-001 pins one model in each Project Manager profile (C1).
+# Each Project Manager profile pins the SOP default model (PMD-20261201-001).
 for f in "$agent" "$auditor"; do
     if frontmatter_lines "$f" | grep -Fxq 'model: claude-opus-5.5'; then
         pass "${f#"$repository_root/"} front matter pins model: claude-opus-5.5"
@@ -619,9 +631,13 @@ done
 sop_record=$repository_root/records/decisions/PMD-20261006-001-single-model-low-overhead-sop.md
 require_file "$sop_record"
 require_text "$sop_record" '**Status:** recorded'
+require_text "$sop_record" '**Superseded by:** `PMD-20261201-001`'
+model_sop_record=$repository_root/records/decisions/PMD-20261201-001-multi-model-sop.md
+require_file "$model_sop_record"
+require_text "$model_sop_record" '**Status:** recorded'
 
 # Superseded governance records stay present and recorded; active documents
-# follow PMD-20261006-001 instead of their model, effort, and scope rules.
+# follow PMD-20261201-001 instead of their model, effort, and scope rules.
 governance_record=$repository_root/records/decisions/PMD-20260930-001-max-effort-scope-governance.md
 require_file "$governance_record"
 require_text "$governance_record" '**Status:** recorded'
@@ -833,7 +849,7 @@ require_text "$handoff" 'project-manager'
 require_text "$repository_root/records/assurance/helium-te-fv-pathfinder.md" '## Provenance'
 require_text "$repository_root/records/assurance/helium-te-fv-pathfinder.md" 'SPDX-License-Identifier: GPL-3.0-only'
 
-# --- single-model governance hook (PMD-20261006-001) -------------------------
+# --- model governance hook (PMD-20261201-001) --------------------------------
 
 governance_workspace=$sandbox/governance-workspace
 governance_external=$sandbox/governance-external
@@ -859,19 +875,24 @@ make_hook_payload() {
     fi
 }
 
+# hook_unlisted_models, when set, stands in for the installer-rendered
+# BERYLLIUM_UNLISTED_MODELS; otherwise that variable is removed.
 invoke_hook() {
     local payload=$1 root=$2 targets=$3
-    if [[ $root == __UNSET__ ]]; then
-        printf '%s\n' "$payload" |
-            env -u BERYLLIUM_PARENT_ROOT \
-                BERYLLIUM_TRACKED_TARGETS="$targets" \
-                bash "$governance_hook" 2>/dev/null
+    local -a hook_env=()
+    if [[ -n ${hook_unlisted_models+x} ]]; then
+        hook_env+=("BERYLLIUM_UNLISTED_MODELS=$hook_unlisted_models")
     else
-        printf '%s\n' "$payload" |
-            env BERYLLIUM_PARENT_ROOT="$root" \
-                BERYLLIUM_TRACKED_TARGETS="$targets" \
-                bash "$governance_hook" 2>/dev/null
+        hook_env=(-u BERYLLIUM_UNLISTED_MODELS)
     fi
+    if [[ $root == __UNSET__ ]]; then
+        hook_env=(-u BERYLLIUM_PARENT_ROOT "${hook_env[@]}")
+    else
+        hook_env+=("BERYLLIUM_PARENT_ROOT=$root")
+    fi
+    printf '%s\n' "$payload" |
+        env "${hook_env[@]}" BERYLLIUM_TRACKED_TARGETS="$targets" \
+            bash "$governance_hook" 2>/dev/null
 }
 
 expect_hook_deny() {
@@ -938,9 +959,15 @@ expect_hook_exact_deny() {
     fi
 }
 
-sop_model_reason='Beryllium SOP PMD-20261006-001 requires model claude-opus-5.5 for every task; other models are denied.'
-sop_effort_reason='Beryllium SOP PMD-20261006-001 requires reasoning_effort max for every task; lower or other values are denied.'
-sop_context_reason='Beryllium SOP PMD-20261006-001 requires context_tier long_context for every task; other values are denied.'
+sop_model_reason='Beryllium SOP PMD-20261201-001 allows only the models it names, with claude-opus-5.5 as the default; other models are denied.'
+sop_effort_reason_for() {
+    printf "Beryllium SOP PMD-20261201-001 requires reasoning_effort %s, the selected model's maximum; other values are denied." "$1"
+}
+sop_context_reason_for() {
+    printf "Beryllium SOP PMD-20261201-001 requires context_tier %s, the selected model's maximum; other values are denied." "$1"
+}
+sop_effort_reason=$(sop_effort_reason_for max)
+sop_context_reason=$(sop_context_reason_for long_context)
 sop_triple='{"model":"claude-opus-5.5","reasoning_effort":"max","context_tier":"long_context"}'
 
 base_task_args=$(jq -cn '{
@@ -1010,7 +1037,8 @@ expect_hook_pass \
 
 for agent_type in security-evidence explore general-purpose \
     beryllium-scope-review; do
-    for model in gpt-5.6-sol gpt-5.3-codex claude-opus-5 auto; do
+    for model in gpt-5.3-codex claude-opus-5 auto claude-opus-5.5-example \
+        example-denied-model fixture-unlisted-model; do
         task_args=$(jq -c --arg agent_type "$agent_type" \
             --arg model "$model" --argjson triple "$sop_triple" \
             '. + $triple + {agent_type:$agent_type,model:$model}' \
@@ -1066,7 +1094,7 @@ for context_json in '"default"' '"unknown"' 1; do
 done
 
 payload=$(make_hook_payload "$governance_workspace" task \
-    '{"agent_type":"explore","name":"fixture","model":"gpt-5.6-sol","reasoning_effort":"low","context_tier":"default"}')
+    '{"agent_type":"explore","name":"fixture","model":"gpt-5.3-codex","reasoning_effort":"low","context_tier":"default"}')
 expect_hook_exact_deny \
     "governance hook checks the model before effort and context" \
     "$payload" "$sop_model_reason"
@@ -1075,6 +1103,96 @@ payload=$(make_hook_payload "$governance_workspace" task \
 expect_hook_exact_deny \
     "governance hook checks effort before context" \
     "$payload" "$sop_effort_reason"
+
+# Each model that the SOP names runs only at its own maximum effort and
+# context tier, which the hook fills when they are absent.
+while read -r model effort context; do
+    model_args=$(jq -c --arg model "$model" '. + {model:$model}' \
+        <<<"$base_task_args")
+    model_expected=$(jq -c --arg effort "$effort" --arg context "$context" \
+        '. + {reasoning_effort:$effort,context_tier:$context}' \
+        <<<"$model_args")
+    payload=$(make_hook_payload "$governance_workspace" task "$model_expected")
+    expect_hook_pass \
+        "governance hook passes $model at $effort / $context" "$payload"
+    payload=$(make_hook_payload "$governance_workspace" task "$model_args")
+    expect_hook_modified_exact \
+        "governance hook fills $effort / $context for $model" \
+        "$payload" "$model_expected"
+done <<'EOF'
+claude-opus-5.5 max long_context
+claude-fable-5.2 max default
+claude-fable-5.1 max long_context
+gpt-6.2-sol max long_context
+gpt-5.6-sol max long_context
+gpt-6.2-astra max long_context
+gemini-4-neon xhigh long_context
+mai-code-2 max default
+gpt-6-luna max long_context
+gpt-5.6-luna max long_context
+EOF
+while read -r model effort context reason_kind reason_value; do
+    task_args=$(jq -c --arg model "$model" --arg effort "$effort" \
+        --arg context "$context" \
+        '. + {model:$model,reasoning_effort:$effort,context_tier:$context}' \
+        <<<"$base_task_args")
+    payload=$(make_hook_payload "$governance_workspace" task "$task_args")
+    if [[ $reason_kind == effort ]]; then
+        reason=$(sop_effort_reason_for "$reason_value")
+    else
+        reason=$(sop_context_reason_for "$reason_value")
+    fi
+    expect_hook_exact_deny \
+        "governance hook denies $model at $effort / $context" \
+        "$payload" "$reason"
+done <<'EOF'
+gemini-4-neon max long_context effort xhigh
+gpt-6-luna xhigh long_context effort max
+claude-fable-5.2 max long_context context default
+mai-code-2 max long_context context default
+gpt-6.2-sol max default context long_context
+EOF
+
+# Unlisted models come only from the installer-rendered table; a listed
+# model keeps its own maximum whatever that table says.
+hook_unlisted_models='{"fixture-unlisted-model":{"reasoning_effort":"max","context_tier":"long_context"},"claude-opus-5.5":{"reasoning_effort":"low","context_tier":"default"}}'
+unlisted_args=$(jq -c '. + {model:"fixture-unlisted-model"}' \
+    <<<"$base_task_args")
+payload=$(make_hook_payload "$governance_workspace" task "$unlisted_args")
+expect_hook_modified_exact \
+    "governance hook admits an unlisted model from its table and fills its maximum" \
+    "$payload" "$(jq -c '. + {reasoning_effort:"max",context_tier:"long_context"}' \
+        <<<"$unlisted_args")"
+payload=$(make_hook_payload "$governance_workspace" task \
+    "$(jq -c '. + {reasoning_effort:"xhigh"}' <<<"$unlisted_args")")
+expect_hook_exact_deny \
+    "governance hook holds an unlisted model to its maximum effort" \
+    "$payload" "$sop_effort_reason"
+payload=$(make_hook_payload "$governance_workspace" task \
+    "$(jq -c '. + {model:"claude-opus-5.5",reasoning_effort:"low",context_tier:"default"}' \
+        <<<"$base_task_args")")
+expect_hook_exact_deny \
+    "governance hook keeps a listed model's maximum over the unlisted table" \
+    "$payload" "$sop_effort_reason"
+for malformed_table in 'not-json' '[]' \
+    '{"Fixture Model":{"reasoning_effort":"max","context_tier":"long_context"}}' \
+    '{"fixture-unlisted-model":{"reasoning_effort":"max"}}' \
+    '{"fixture-unlisted-model":{"reasoning_effort":"max","context_tier":"long_context","note":"x"}}' \
+    '{"fixture-unlisted-model":{"reasoning_effort":"maximum","context_tier":"long_context"}}'; do
+    hook_unlisted_models=$malformed_table
+    payload=$(make_hook_payload "$governance_workspace" task \
+        "$(jq -c --argjson triple "$sop_triple" '. + $triple' \
+            <<<"$base_task_args")")
+    expect_hook_exact_deny \
+        "governance hook denies in scope with unlisted-model table $malformed_table" \
+        "$payload" \
+        'Beryllium governance hook has malformed unlisted-model configuration.'
+    payload=$(make_hook_payload "$governance_outside" task "$unlisted_args")
+    expect_hook_pass \
+        "governance hook ignores unlisted-model table $malformed_table outside scope" \
+        "$payload"
+done
+unset hook_unlisted_models
 
 payload=$(make_hook_payload "$governance_external" task \
     '{"agent_type":"explore","name":"fixture","reasoning_effort":"low"}')
@@ -1153,6 +1271,20 @@ else
 fi
 
 # --- sandbox user-level install/check ---------------------------------------
+
+# Every sandbox installer run uses a fixture parent with one tracked component
+# symlink, so that no test reads, copies, or depends on the real private
+# unlisted-model table (PMD-20261201-001).
+governance_parent=$sandbox/governance-parent
+mkdir -p "$governance_parent/project-manager/scripts" \
+    "$governance_parent/fixture-component"
+cp "$governance_installer" "$governance_hook" "$governance_hook_config" \
+    "$governance_parent/project-manager/scripts/"
+printf '# Fixture source of truth\n' >"$governance_parent/SOT.md"
+git -C "$governance_parent" init -q -b main
+ln -s fixture-component "$governance_parent/fixture-link"
+git -C "$governance_parent" add fixture-link
+governance_installer=$governance_parent/project-manager/scripts/beryllium-governance.sh
 
 governance_home=$sandbox/copilot-home
 mkdir -p "$governance_home"
@@ -1288,8 +1420,10 @@ for f in "${installed_governance_files[@]}"; do
         fail "governance installer did not copy a regular file: $f"
     fi
 done
-expected_parent_root=$(CDPATH= cd -- "$repository_root/.." && pwd -P)
+expected_parent_root=$(CDPATH= cd -- "$governance_parent" && pwd -P)
 require_text "$installed_config" "$expected_parent_root"
+require_text "$installed_config" \
+    "$(CDPATH= cd -- "$governance_parent/fixture-component" && pwd -P)"
 require_text "$installed_config" "$installed_hook"
 settings_after_hash=$(sha256sum "$governance_home/settings.json" |
     awk '{ print $1 }')
@@ -1702,6 +1836,95 @@ else
 fi
 expect_exit "governance check fails after sandbox uninstall" 1 \
     env COPILOT_HOME="$governance_home" bash "$governance_installer" check
+
+# The private unlisted-model table (PMD-20261201-001), exercised in a fixture
+# parent so that no real table is read, copied, or printed.
+table_parent=$sandbox/unlisted-table-parent
+table_home=$sandbox/unlisted-table-home
+mkdir -p "$table_parent/project-manager/scripts" "$table_home"
+cp "$governance_installer" "$governance_hook" "$governance_hook_config" \
+    "$table_parent/project-manager/scripts/"
+printf '# Fixture source of truth\n' >"$table_parent/SOT.md"
+git -C "$table_parent" init -q -b main
+cp "$settings_baseline" "$table_home/settings.json"
+table_installer=$table_parent/project-manager/scripts/beryllium-governance.sh
+table_config=$table_home/hooks/beryllium-governance.json
+table_file=$table_parent/.publication-gate/unlisted-models.json
+rendered_table() {
+    jq -r '.hooks.preToolUse[0].env.BERYLLIUM_UNLISTED_MODELS' "$table_config"
+}
+expect_exit "governance install renders without a private table" 0 \
+    env COPILOT_HOME="$table_home" bash "$table_installer" install
+if [[ $(rendered_table) == '{}' ]]; then
+    pass "governance install renders an empty unlisted-model table when none exists"
+else
+    fail "governance install did not render an empty unlisted-model table"
+fi
+mkdir -p "$table_parent/.publication-gate"
+cat >"$table_file" <<'EOF'
+{
+  "fixture-unlisted-model": {
+    "reasoning_effort": "max",
+    "context_tier": "long_context"
+  }
+}
+EOF
+expect_exit "governance check fails when the private table changes" 1 \
+    env COPILOT_HOME="$table_home" bash "$table_installer" check
+expect_exit "governance install embeds a valid private table" 0 \
+    env COPILOT_HOME="$table_home" bash "$table_installer" install
+if [[ $(rendered_table) == '{"fixture-unlisted-model":{"context_tier":"long_context","reasoning_effort":"max"}}' ]]; then
+    pass "governance install embeds the private table in compact sorted form"
+else
+    fail "governance install did not embed the private table exactly"
+fi
+expect_exit "governance check passes with the embedded private table" 0 \
+    env COPILOT_HOME="$table_home" bash "$table_installer" check
+hook_unlisted_models=$(rendered_table)
+payload=$(make_hook_payload "$governance_workspace" task \
+    "$(jq -c '. + {model:"fixture-unlisted-model",reasoning_effort:"max",context_tier:"long_context"}' \
+        <<<"$base_task_args")")
+expect_hook_pass "governance hook admits a model from the rendered private table" \
+    "$payload"
+unset hook_unlisted_models
+table_state=$(governance_file_state "$table_home/hooks/beryllium-governance-hook.sh" \
+    "$table_config")
+table_valid_copy=$sandbox/unlisted-table-valid.json
+cp "$table_file" "$table_valid_copy"
+# Each refused table leaves the managed files unchanged and is never printed.
+refused_table_case() {
+    local label=$1 message=$2 output status
+    output=$(env COPILOT_HOME="$table_home" \
+        bash "$table_installer" install 2>&1)
+    status=$?
+    if ((status == 1)) && grep -Fq -- "$message" <<<"$output" &&
+        ! grep -Fq 'fixture-unlisted-model' <<<"$output"; then
+        pass "governance install refuses a private table ($label) without printing it"
+    else
+        fail "governance install did not refuse a private table ($label) cleanly (exit $status)"
+    fi
+    if [[ $(governance_file_state "$table_home/hooks/beryllium-governance-hook.sh" \
+        "$table_config") == "$table_state" ]]; then
+        pass "governance refusal of a private table ($label) changes no managed file"
+    else
+        fail "governance refusal of a private table ($label) changed a managed file"
+    fi
+    expect_exit "governance check fails on a private table ($label)" 1 \
+        env COPILOT_HOME="$table_home" bash "$table_installer" check
+}
+printf '{"fixture-unlisted-model":{"reasoning_effort":"max"}}\n' >"$table_file"
+refused_table_case malformed 'private unlisted-model table is malformed'
+{ printf '[]\n'; cat "$table_valid_copy"; } >"$table_file"
+refused_table_case multi-document 'private unlisted-model table is malformed'
+: >"$table_file"
+refused_table_case empty 'private unlisted-model table is malformed'
+rm -f -- "$table_file"
+ln -s -- "$table_valid_copy" "$table_file"
+refused_table_case symlinked 'private unlisted-model table is not a regular file'
+rm -f -- "$table_file"
+mkdir -- "$table_file"
+refused_table_case directory 'private unlisted-model table is not a regular file'
+rmdir -- "$table_file"
 
 # --- inspect-components.sh ----------------------------------------------------------
 

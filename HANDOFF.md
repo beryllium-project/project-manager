@@ -1,6 +1,6 @@
 # Beryllium Project Manager handoff
 
-**Last updated:** 2026-11-27 (UTC)
+**Last updated:** 2026-12-01 (UTC)
 
 This file holds the current state only. The handoff as it stood through the
 154th turn is frozen in `records/archive/HANDOFF-through-turn-154.md`, and
@@ -18,11 +18,29 @@ is unanswered.
 
 ### Needs you
 
-Nothing. Your answers of 2026-11-27 are carried out, and no open request
-needs a decision from you now.
+- **Reinstall the model hook** after your Beryllium session closes, while
+  no other Copilot session is working. Why: the hook installed on `l1`
+  still enforces the old one-model rule, so it denies every task that names
+  another model the new SOP admits (`PMD-20261201-001`); only you install
+  user-level configuration; and Beryllium's own session rule edits that
+  hook before each review launch, checked against the old copy. One line,
+  from the workspace root:
+  `bash ./project-manager/scripts/beryllium-governance.sh install && bash ./project-manager/scripts/beryllium-governance.sh check`.
+  Then begin your next Beryllium session with `check Project Manager
+  tasking`, so that `PMR-177` retires that per-launch edit before any
+  review launch; if a review launch ran first, run the `check` half again
+  and reinstall if it fails. Default: the old hook stays, and in-scope
+  task launches stay on `claude-opus-5.5`.
 
 Optional, with no deadline; the safe default already applies:
 
+- `sop everywhere` raises one request for each of the seven repositories
+  without one (threat-modeler, analysis-workbook, Helium,
+  formal-verification, OS-security, and both CHERI repositories), so that
+  their own instructions state the review duties: a different model family
+  for code and security reviews, and one review round for complex coding
+  and planning. Default: they stay as they are; nothing in them
+  contradicts the SOP, and the hook governs their task launches.
 - `helium exception` lets Helium's instructions name the publication-gate
   skill and its installed path literally (`PMR-145-Q01`). Default: they
   name both by role, because Helium's source policy rejects the project's
@@ -50,16 +68,15 @@ Optional, with no deadline; the safe default already applies:
 
 | Area | State |
 | --- | --- |
-| This turn (157, on `l1`) | You said `"always back up both, approve the eight"` (`PMD-20261127-004`). The Project Manager ran three owner sessions, all verified. On your word, communications changed its push rule and Helium its handoff, so the Project Manager now backs up `main` and `for-review` there after each verified result without asking. The CHERI notes bibliography holds the eight metadata-only entries you approved; of the other eleven pointers, one was already represented and ten are declined. This turn's component results are backed up to their private remotes. |
+| This turn (158, on `l1`) | You relaxed the model rule (`PMD-20261201-001`): `claude-opus-5.5` / `max` / `long_context` stays the default; the models the record names may run, each at its maximum, when you or a repository's own settings ask; `gpt-6-luna` is the default for mechanical tasks; code and security reviews default to a different model family; complex coding and planning get one review round. The Project Manager changed its hook, installer, tests, and documents, asked four components to align their text (`PMR-174`..`PMR-177`), and backed up your own communications commit `314fb89` (the FOSDEM 2027 RISC-V devroom proposal draft) to its private remote. |
 | Coordination repositories | The Project Manager pushes both at the end of each turn: this repository (public, only after the gate check passes) and the parent (private). |
-| Open requests | 9, down from 36 three turns ago. None needs a decision from you now. |
-| Beryllium | Your own working repository; a session is open there. The Project Manager watches it by lock-free status only, starts nothing in it, and writes nothing. |
+| Open requests | 13. Only the hook reinstall above needs you. |
+| Beryllium | Your own working repository; a session is open there, clean at `70fad6a`. The Project Manager starts nothing in it and writes nothing; this turn it read its instructions and handoff only. |
 | Assurance wording | Beryllium is accepted through R7. R8-H0 is a committed candidate and is not accepted. H1-H4 are not authorized. K3 hardware is `NOT RUN`. Helium is a review-and-test proof of concept, not formally verified or hardware validated. Beryllium's own records describe its later stages; Project Manager records do not adopt them. |
 
 ### One recommended next action
 
-Nothing is required. When the cap-talk archive owners reply, tell the
-Project Manager, and it runs `PMR-052` and the two requests behind it.
+Reinstall the model hook after your Beryllium session closes (Needs you).
 
 ### Minimal restart commands
 
@@ -89,7 +106,8 @@ they wait on:
 | Waiting on | Requests |
 | --- | --- |
 | The cap-talk archive owners' reply to you | `PMR-052` (OS-security), then `PMR-053` (XRV), then `PMR-054` (workbook). Tell the Project Manager when they reply. |
-| Beryllium's own sessions | `PMR-143` and `PMR-157` (P2), `PMR-155` and `PMR-156` (P4); a Beryllium session picks them up with `check Project Manager tasking` |
+| Beryllium's own sessions | `PMR-143` and `PMR-157` (P2), `PMR-177` (P3), `PMR-155` and `PMR-156` (P4); a Beryllium session picks them up with `check Project Manager tasking`. Its handoff at `70fad6a` reports `PMR-143` completed, `PMR-155` done, and `PMR-157` partial; the Project Manager verifies those returns once that session closes. |
+| Owner sessions the Project Manager starts this turn | `PMR-174` (security-reviewer), `PMR-175` (provenance-review), `PMR-176` (communications) |
 | Parked ideas (`schedule rvv`, `schedule oss alignment`) | `PMR-125` (an RVV investigation), `PMR-076` (an OSS-alignment skill) |
 
 ## Components
@@ -101,13 +119,13 @@ Observed state is in `../COMPONENTS.md`; rules and commands for each are in
 | --- | --- | --- |
 | `project-manager` | public | This repository. Pushed each turn after the gate check. |
 | parent workspace | private | Pushed each turn. `beryllium-cheri/` is unregistered and ignored. |
-| `beryllium-hypervisor` | private | Your session is open; nothing started or written there. Four requests wait for its own sessions. |
+| `beryllium-hypervisor` | private | Your session is open; nothing started or written there. Five requests wait for its own sessions. |
 | `helium-te-poc` | private review line; its `public` remote is never pushed by the Project Manager | Level with its private remote. Its handoff now admits the Project Manager's backup of `for-review`, on your `always back up both`. |
 | `analysis-workbook` | private; its `public` remote is push-disabled | On `main`, level with its remote. One commit on the local branch `public-candidate/analysis-workbook-framework` is on no remote. |
 | `threat-modeler` | public | Level with its remote. The model run stays paused. |
-| `provenance-review` | public | Level with its remote. |
-| `security-reviewer` | public | Level with its remote. Nothing open. |
-| `communications` | private | Level with its remote. Its own rule now admits the Project Manager's backup of `main`, on your `always back up both`; every submission, pull request, and email stays yours. |
+| `provenance-review` | public | Level with its remote. `PMR-175` aligns its model text. |
+| `security-reviewer` | public | Level with its remote. `PMR-174` aligns its model text. |
+| `communications` | private | Level with its remote at `314fb89`, your own session commit, which the Project Manager backed up this turn. `PMR-176` aligns its model text. Every submission, pull request, and email stays yours. |
 | `cheri-riscv-notes` | private | Level with its remote. The eight references you approved are in its bibliography as metadata-only entries; D5 stays open. |
 | `cheri-hypervisor-research` (XRV) | private | Level with its remote. Publication stays blocked on your disclosure decision. |
 | `formal-verification-research` | private | Level with its remote. Your `inbox.txt` is untouched. |
@@ -130,15 +148,23 @@ Observed state is in `../COMPONENTS.md`; rules and commands for each are in
 - **Still yours, each time:** a component push to a public remote, a force
   push, a tag, a new remote or repository, a visibility change, and every
   publication.
-- **One model:** `claude-opus-5.5` / `max` / `long_context` for every agent
-  and session (`PMD-20261006-001`). The user-level hook injects those values
-  through `modifiedArgs` and denies `run_dynamic_workflow`; its read-only
-  check last passed on `l1` on 2026-11-16. Reinstall it only while sessions
-  are idle (`PMD-20260930-003`).
+- **Models:** `PMD-20261201-001`. The default is `claude-opus-5.5` /
+  `max` / `long_context`; the models the record names may run, each at its
+  maximum effort and context, when you or a repository's own settings ask;
+  mechanical tasks default to `gpt-6-luna`; code and security reviews
+  default to a different model family; complex coding and planning get one
+  review round. The user-level hook fills missing values through
+  `modifiedArgs`, so another model runs only when the launch names it; it
+  denies a model the record does not name, any effort or context tier
+  other than the model's maximum, and in-scope `run_dynamic_workflow`. The
+  copy installed on `l1` predates this SOP, so its check fails and it
+  admits only `claude-opus-5.5` until you reinstall it while sessions are
+  idle (`PMD-20260930-003`; Needs you).
 - **Publication gate:** every public push passes
   `scripts/publication-gate.py` (`PMD-20261108-001`); it is installed on
-  `l1`, and its setup check last passed on 2026-11-16. One model family is
-  non-public and is `unlisted` in public text (`PMD-20261126-001`).
+  `l1`, and its setup check last passed on 2026-11-16. A non-public model
+  is `unlisted` in public text, with nothing else said about it
+  (`PMD-20261126-001`).
 - **Workstation:** `l1` is canonical (`PMD-20261115-001`).
 - **Project Manager writes in components:** only the three carry classes of
   `PMD-20260904-003`; never Beryllium, Helium, an `inbox/`, or the

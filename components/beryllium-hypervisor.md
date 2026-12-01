@@ -12,11 +12,11 @@
   `../records/decisions/PMD-20260904-003-standing-carry-authority.md`, so
   every change is a `PMR-NNN` request for its own sessions.
 - **Agents:** none user-invocable and no owner profile; maintained skills
-  `helium-documentation`, `human-review-summary`, and
-  `reviewable-turn-summary`. Its committed instructions adopt the
-  `claude-opus-5.5` / `max` / `long_context` rule, equivalent to
-  `PMD-20261006-001`; its startup reads `workspace://SOT.md` and maps
-  `check Project Manager tasking` to the fail-closed resolver.
+  `helium-documentation`, `human-review-summary`, `project-snapshot`, and
+  `reviewable-turn-summary`. Its committed instructions state its own
+  session, sub-agent, and review model rules; its startup reads
+  `workspace://SOT.md` and maps `check Project Manager tasking` to the
+  fail-closed resolver.
 - **Local instructions to read first (on the checked-out branch):**
   `.github/copilot-instructions.md`, `planning/HANDOFF.md`,
   `planning/roadmap.md`, `LLM_POLICY_ALIGNMENT.md`

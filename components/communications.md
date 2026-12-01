@@ -12,9 +12,9 @@
   before every commit that the Project Manager cannot run, so such wording
   goes to an owner session.
 - **Agents:** no custom agent or skill; an ordinary Copilot session started
-  here follows `.github/copilot-instructions.md`, which adopts
-  `claude-opus-5.5` / `max` / `long_context`. Its README directs reading the
-  parent `SOT.md` before resolving a sibling path.
+  here follows `.github/copilot-instructions.md`, including its own
+  `Session configuration`. Its README directs reading the parent `SOT.md`
+  before resolving a sibling path.
 - **Local instructions to read first:** `.github/copilot-instructions.md`,
   `HANDOFF.md`, `README.md`
 - **Owner return:** `HANDOFF.md`, section `Project Manager return`. No
@@ -44,7 +44,7 @@ authorizes it.
 - It never reads `../osr-claude/sources/restricted-microsoft/`.
 - Component-side records (drafts from human-run sessions on other models,
   claims about Beryllium stages or board evidence) change no Project Manager
-  record: they make no exception to `PMD-20261006-001`, and K3 hardware
+  record: they make no exception to `PMD-20261201-001`, and K3 hardware
   stays `NOT RUN` in Project Manager assurance wording.
 
 ## Commands (from `../communications/`; the Project Manager runs none)

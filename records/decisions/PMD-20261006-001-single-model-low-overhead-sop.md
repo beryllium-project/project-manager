@@ -15,7 +15,7 @@
   `run_dynamic_workflow` remain); and `PMD-20260930-005` (the Codex
   capability exception, including the direct `security-reviewer` Codex
   session rule)
-- **Superseded by:** None
+- **Superseded by:** `PMD-20261201-001` (in part; see that record)
 
 ## Scope
 

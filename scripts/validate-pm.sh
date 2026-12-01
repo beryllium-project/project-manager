@@ -409,9 +409,9 @@ if ((check_parent)); then
     require_text "$parent/SOT.md" 'project-manager/'
     require_text "$parent/README.md" 'project-manager/'
     require_text "$parent/.github/copilot-instructions.md" '/agent project-manager'
-    require_text "$parent/README.md" 'PMD-20261006-001'
-    require_text "$parent/COMPONENTS.md" 'PMD-20261006-001'
-    require_text "$parent/.github/copilot-instructions.md" 'PMD-20261006-001'
+    require_text "$parent/README.md" 'PMD-20261201-001'
+    require_text "$parent/COMPONENTS.md" 'PMD-20261201-001'
+    require_text "$parent/.github/copilot-instructions.md" 'PMD-20261201-001'
     if [[ -f $parent/.gitignore ]] && grep -Fxq -- '/project-manager/' "$parent/.gitignore"; then
         pass "parent .gitignore ignores /project-manager/"
     else
@@ -659,8 +659,8 @@ if ((check_parent)); then
 fi
 
 # --- Copilot launch commands (PMD-20261108-003) ------------------------------
-# Every Copilot CLI launch given as current guidance names the single-model
-# SOP options on the same line. Files under records/, generated tasking views,
+# Every Copilot CLI launch given as current guidance names the SOP default
+# options on the same line. Files under records/, generated tasking views,
 # and the handoff's "What changed in this turn" history record what was run at
 # the time and are not rewritten. This is a guard on the usual one-line command
 # shapes, not a proof: a launch through a path or variable, or split across

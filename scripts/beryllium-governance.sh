@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # HUMAN-RUN installer/checker for Beryllium user-level Copilot CLI governance
-# under the single-model SOP PMD-20261006-001. The Project Manager agent never
+# under the model SOP PMD-20261201-001. The Project Manager agent never
 # runs install or uninstall against the real user configuration. Maintained
 # tests use only a sandbox COPILOT_HOME.
 
@@ -22,10 +22,15 @@ install changes nothing; inspect and remove that path manually. check is
 read-only and fails while a retired copy remains. uninstall removes only
 exact matching managed and retired files.
 
-Under PMD-20261006-001 the hook requires every in-scope task to use model
-claude-opus-5.5, reasoning_effort max, and context_tier long_context: absent,
-null, or empty values are filled through modifiedArgs, other values are
-denied, and in-scope run_dynamic_workflow is denied.
+Under PMD-20261201-001 the hook admits an in-scope task only on a model that
+the SOP names, at that model's maximum reasoning_effort and context_tier: an
+absent, null, or empty model is filled with the default claude-opus-5.5, and
+an absent, null, or empty effort or context tier with the model's maximum,
+through modifiedArgs; other values are denied, and in-scope
+run_dynamic_workflow is denied. install also embeds the optional private
+parent file .publication-gate/unlisted-models.json, which adds unlisted
+models, in the hook configuration; a malformed file stops install, and check
+fails when the installed configuration no longer matches it.
 
 Configuration, matcher, and environment changes require a new Copilot CLI
 session. A registered command hook executes the installed script path for each
@@ -69,6 +74,19 @@ parent_root=$(CDPATH= cd -- "$pm_root/.." && pwd -P) ||
 
 hook_source=$pm_root/scripts/beryllium-governance-hook.sh
 hook_config_source=$pm_root/scripts/beryllium-governance-hook.json.in
+unlisted_models_source=$parent_root/.publication-gate/unlisted-models.json
+
+# PMD-20261201-001: model identifier to exactly its maximum reasoning_effort
+# and context_tier, the shape that the hook validates again at run time.
+model_table_filter='
+    type == "object" and
+    all(to_entries[];
+        (.key | test("^[a-z0-9][a-z0-9.-]*$")) and
+        (.value | type == "object" and
+            (keys == ["context_tier", "reasoning_effort"]) and
+            (.reasoning_effort | IN("max", "xhigh", "high", "medium", "low")) and
+            (.context_tier | IN("long_context", "default"))))
+'
 
 copilot_home=${COPILOT_HOME:-${HOME:?HOME is not set}/.copilot}
 [[ $copilot_home == /* ]] || die "COPILOT_HOME must be an absolute path"
@@ -143,14 +161,35 @@ tracked_targets_json() {
     fi
 }
 
+# The private table never reaches output or an error message; only its
+# compact form is embedded in the rendered configuration. It must hold
+# exactly one JSON value: jq -e alone would judge only the last of several.
+unlisted_models_json() {
+    local table
+    if [[ ! -e $unlisted_models_source && ! -L $unlisted_models_source ]]; then
+        printf '{}\n'
+        return 0
+    fi
+    [[ -f $unlisted_models_source && ! -L $unlisted_models_source ]] ||
+        die "private unlisted-model table is not a regular file"
+    table=$(jq -cS -s 'if length == 1 then .[0] else error("") end' \
+        "$unlisted_models_source" 2>/dev/null) ||
+        die "private unlisted-model table is malformed"
+    jq -e "$model_table_filter" >/dev/null 2>&1 <<<"$table" ||
+        die "private unlisted-model table is malformed"
+    printf '%s\n' "$table"
+}
+
 render_hook_config() {
-    local targets
-    targets=$(tracked_targets_json)
+    local targets unlisted
+    targets=$(tracked_targets_json) || return 1
+    unlisted=$(unlisted_models_json) || return 1
     jq --arg hook "$hook_dest" --arg root "$parent_root" \
-        --arg targets "$targets" '
+        --arg targets "$targets" --arg unlisted "$unlisted" '
         .hooks.preToolUse[0].exec = $hook |
         .hooks.preToolUse[0].env.BERYLLIUM_PARENT_ROOT = $root |
-        .hooks.preToolUse[0].env.BERYLLIUM_TRACKED_TARGETS = $targets
+        .hooks.preToolUse[0].env.BERYLLIUM_TRACKED_TARGETS = $targets |
+        .hooks.preToolUse[0].env.BERYLLIUM_UNLISTED_MODELS = $unlisted
     ' "$hook_config_source"
 }
 

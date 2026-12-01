@@ -88,7 +88,7 @@ read -r -a push_needs_human_words <<<"${PM_OWNER_AUTO_PUSH_NEEDS_WORDS:-}"
 # branch only (PMD-20261127-004). Another branch there needs the responsible
 # human's words for that push.
 declare -A push_only_branch=([communications]=main [helium-te-poc]=for-review)
-# Every launch pins the single-model SOP (PMD-20261006-001, PMD-20261108-003).
+# Every launch pins the SOP default (PMD-20261201-001, PMD-20261108-003).
 copilot_model=claude-opus-5.5
 copilot_effort=max
 copilot_context=long_context
@@ -284,8 +284,17 @@ formal verification, hardware validation, a push, or a remote change.
    action. State there that the Project Manager started this session
    unattended under \`$decision\`. Commit that return. A blocked or partial
    result is valid; never create success-shaped fallback evidence.
-10. Any sub-agent or task uses \`$copilot_model\` with reasoning effort
-    \`$copilot_effort\` and context tier \`$copilot_context\`.
+10. Sub-agents and tasks follow the multi-model SOP \`PMD-20261201-001\`
+    (\`$pm_root/records/decisions/PMD-20261201-001-multi-model-sop.md\`):
+    \`$copilot_model\` with reasoning effort \`$copilot_effort\` and
+    context tier \`$copilot_context\` by default, named on each launch. A
+    code or security review, and the one review round that complex coding
+    or planning gets, defaults to a model that the record admits for
+    review, of a different family from the work, at the maximum effort and
+    context tier the record lists, also named on the launch. If the
+    user-level hook denies that launch under \`PMD-20261006-001\`, its
+    installed copy predates the record: run the review on
+    \`$copilot_model\` and say so in the return.
 11. End with a short plain summary: the result for each PMR, the commits,
     the changed paths, the validation results, and the final
     \`git status --short\` output.

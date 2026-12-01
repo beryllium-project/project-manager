@@ -14,9 +14,10 @@
 - **Agents:** `security-reviewer` (user-invocable orchestrator) and the
   write-disabled specialists `security-evidence`, `security-research`, and
   `security-finding-review`; skill `beryllium-security-review`. All four pin
-  `claude-opus-5.5` / `max` / `long_context` under `PMD-20261006-001`; a
-  security review runs only on explicit responsible-human request, on that
-  model. Direct orchestrator sessions are outside the task hook.
+  `claude-opus-5.5` / `max` / `long_context`. Under `PMD-20261201-001` a
+  security review runs only on explicit responsible-human request, by
+  default on a different model family from the work it reviews. Direct
+  orchestrator sessions are outside the task hook.
 - **Local instructions to read first:** `.github/copilot-instructions.md`,
   `AGENT-INTERFACE.md`, `HANDOFF.md`, `RESEARCH-SOURCES.md`,
   `contracts/REVIEW-PROVENANCE.md`

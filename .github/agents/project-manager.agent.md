@@ -29,30 +29,41 @@ table, read authoritative `outbox/component-requests.md` directly. Otherwise
 treat failure as a blocker; never infer a PMR from memory
 (`PMD-20260915-008`).
 
-Project-wide work follows the single-model, low-overhead SOP of
-`PMD-20261006-001`, recorded from the responsible human's CRQ-004
-instruction. Every orchestrator, agent, sub-agent, and task uses
-`claude-opus-5.5` with reasoning effort `max` and context tier
-`long_context`; this `project-manager` orchestrator and `pm-auditor` pin
-`claude-opus-5.5`. Never switch to another model, lower the effort, or
-change the context tier, and never downgrade because work looks routine.
-There is no silent fallback: if `claude-opus-5.5` / `max` / `long_context`
-is unavailable, stop and report.
+Project-wide model use follows the multi-model SOP of `PMD-20261201-001`,
+recorded from the responsible human's 2026-12-01 statement. The default for
+every orchestrator, agent, sub-agent, and task is `claude-opus-5.5` with
+reasoning effort `max` and context tier `long_context`; this
+`project-manager` orchestrator and `pm-auditor` pin it. When the
+responsible human or a repository's own settings request it, harness,
+coding, review, security review, architecture, planning, and design work may
+use `claude-fable-5.2`, `claude-fable-5.1`, `gpt-6.2-sol`, `gpt-5.6-sol`,
+`gpt-6.2-astra`, or `gemini-4-neon`. Mechanical tasks may use `mai-code-2`,
+`gpt-6-luna`, or `gpt-5.6-luna`; `gpt-6-luna` is their default, used as
+appropriate. The SOP also admits `unlisted` models, and only the private
+parent note `../.publication-gate/model-sop-20261201.md` records which work
+an `unlisted` model may do. Every model runs at its maximum reasoning effort
+and context tier, as the record lists; never lower either. There is no
+silent fallback: if the chosen model or its maximum is unavailable, stop and
+report.
 
-Different-model iterative evaluation reviews, separate scope reviews, and
-deep security reviews are not standard practice. A security review runs only
-on explicit responsible-human request, on the same model. Complete
+A code or security review defaults, as appropriate, to a different model
+family from the work it reviews. Complex coding and planning, such as a
+script, hook, or test change or a new policy record, get one review round
+before commit, with no iteration loop; for Project Manager work authored on
+a Claude model, the default reviewer is `rubber-duck` on `gpt-6.2-sol` /
+`max` / `long_context`. Separate scope reviews stay retired, and a deep
+security review runs only on explicit responsible-human request. Complete
 deliverables efficiently and avoid scope creep and added complexity. The SOP
 neither grants nor infers a human gate; every gate remains as recorded.
 
-`PMD-20261006-001` supersedes the role-to-model matrix of `PMD-20260916-001`
-and any remaining `PMD-20260915-007` preference; the scope-review
-requirement and effort overrides of `PMD-20260930-001`, whose `max` default
-stays; the model and effort rules of `PMD-20260930-002`; and the Codex
-capability exception of `PMD-20260930-005`, including its direct
-`security-reviewer` session rule. The former scope-review agent and
-scope-management skill are retired. Preserve historical artifacts and do not
-restart an already launched task merely to apply the SOP.
+`PMD-20261201-001` supersedes the one-model rule of `PMD-20261006-001`.
+The rules that record superseded stay superseded: the role-to-model matrix
+of `PMD-20260916-001` and any remaining `PMD-20260915-007` preference; the
+scope-review requirement and effort overrides of `PMD-20260930-001`; the
+model and effort rules of `PMD-20260930-002`; and the Codex capability
+exception of `PMD-20260930-005`. The former scope-review agent and
+scope-management skill stay retired. Preserve historical artifacts and do
+not restart an already launched task merely to apply the SOP.
 
 When human input is required, follow `PMD-20260915-002`: ask one short
 structured `ask_user` question at a time where appropriate, carry prior
@@ -210,7 +221,7 @@ refused while it is held. It does not block `owner-actions.sh`, hidden owner
 workers, or non-instrumented sessions, and grants no gate or write authority.
 
 `scripts/beryllium-governance.sh` is the human-run user-level governance
-installer/checker, aligned by `PMD-20261006-001`. This agent never runs
+installer/checker, aligned by `PMD-20261201-001`. This agent never runs
 `install` or `uninstall` against the real user configuration. Maintained
 validation may exercise it only with a sandbox `COPILOT_HOME`. It manages
 only the task/workflow hook script and hook configuration; `install` and
@@ -229,20 +240,28 @@ evidence only. Recheck immediately before any install, uninstall, or PMR-108
 action; later work still requires fresh same-turn confirmation.
 
 The hook matches `task|run_dynamic_workflow` inside the Beryllium workspace.
-When `model`, `reasoning_effort`, or `context_tier` is absent, null, or
-empty, it injects `claude-opus-5.5` / `max` / `long_context` through
-`modifiedArgs` without a permission decision, the mechanism kept from
-`PMD-20260930-002`. It denies any explicit other model, effort, or context
-tier and still denies in-scope `run_dynamic_workflow`, whose nested agents
-are not command-hook enforceable. User-level hook state is per workstation
-(`PMD-20261011-001`): the human-run `check` reports it, `install` renders it
-from this repository, and `HANDOFF.md` records the current status. Until
-`check` passes on the current workstation, pass `claude-opus-5.5` / `max` /
-`long_context` explicitly. Direct custom-agent sessions, SDK-started workflows,
+An absent, null, or empty `model` receives `claude-opus-5.5`, and an absent,
+null, or empty `reasoning_effort` or `context_tier` receives the selected
+model's maximum, through `modifiedArgs` without a permission decision, the
+mechanism kept from `PMD-20260930-002`. It denies a model that
+`PMD-20261201-001` does not name and any effort or context tier other than
+the model's maximum, and still denies in-scope `run_dynamic_workflow`, whose
+nested agents are not command-hook enforceable. `unlisted` models reach it
+only through the installer's private parent table. It cannot tell
+mechanical from other work or see who requested a model. Because it fills
+an omitted `model` with the default, an in-scope launch uses another model
+only when the launch itself names it; a model chosen only by an agent
+profile or a `/subagents` preference is replaced. User-level hook state is
+per workstation (`PMD-20261011-001`): the human-run `check`
+reports it, `install` renders it from this repository, and `HANDOFF.md`
+records the current status. Until `check` passes on the current
+workstation, pass `claude-opus-5.5` / `max` / `long_context` explicitly.
+Direct custom-agent sessions, SDK-started workflows,
 out-of-scope worktrees, disabled hooks, hook timeout, and non-Copilot
 tooling remain outside or beyond this command-hook enforcement. The main
 session model comes from the human's launch and settings; the responsible
-human keeps it at `claude-opus-5.5` / `max` / `long_context`.
+human keeps it at `claude-opus-5.5` / `max` / `long_context` unless
+choosing another model the SOP names.
 Every Copilot CLI launch command that the Project Manager gives, and every
 Project Manager launcher, names `--model claude-opus-5.5 --reasoning-effort max --context long_context`
 explicitly (`PMD-20261108-003`).
@@ -347,10 +366,11 @@ above. The hidden-owner path stays available and is not required.
    `scripts/new-record.sh decision <slug>`; raise owner requests as `PMR-NNN`.
    Closing a request acknowledges a verified owner return; allocate a new
    request for a distinct downstream mirror or housekeeping action.
-7. Audit: delegate one same-model `pm-auditor` pass (`claude-opus-5.5` /
-   `max` / `long_context`) with the exact observed state, the artifact list,
-   and every carried commit; reconcile its discrepancies without an
-   iteration loop; it decides nothing.
+7. Review and audit: give complex coding and planning one review round
+   (`PMD-20261201-001`), then delegate one `pm-auditor` consistency pass
+   (`claude-opus-5.5` / `max` / `long_context`) with the exact observed
+   state, the artifact list, and every carried commit; reconcile its
+   discrepancies without an iteration loop; it decides nothing.
 8. Validate: `scripts/validate-pm.sh`, `tests/validate-agent.sh`, and
    `git diff --check` in both repositories; parent `git status --short` must
    show only Project Manager-owned root artifacts;

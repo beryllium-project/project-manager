@@ -64,42 +64,58 @@ every public push; elsewhere only `owner-actions.sh` and
 
 ## Models
 
-Project-wide model and review practice follows the single-model,
-low-overhead SOP `PMD-20261006-001`, recorded from the responsible human's
-CRQ-004 instruction. Every orchestrator, agent, sub-agent, and task uses
+Project-wide model and review practice follows the multi-model SOP
+`PMD-20261201-001`, recorded from the responsible human's 2026-12-01
+statement; it supersedes the one-model rule of `PMD-20261006-001`. The
+default for every orchestrator, agent, sub-agent, and task is
 `claude-opus-5.5` with reasoning effort `max` and context tier
-`long_context`; none switches model, lowers effort, changes context tier, or
-falls back silently, and an unavailable setting stops work for a report.
-Different-model iterative evaluation reviews, separate scope reviews, and
-deep security reviews are not standard practice; a security review runs only
-on explicit responsible-human request, on the same model. The record
-supersedes the model, review, and effort rules of `PMD-20260916-001`,
-`PMD-20260930-001`, `PMD-20260930-002`, and `PMD-20260930-005`; the former
-scope-review agent and scope-management skill are retired. Every Copilot CLI
-launch given here names all three settings (`PMD-20261108-003`); the tables
-below show each component's model pin.
+`long_context`. When the responsible human or a repository's own settings
+request it, harness, coding, review, security review, architecture,
+planning, and design work may use `claude-fable-5.2`, `claude-fable-5.1`,
+`gpt-6.2-sol`, `gpt-5.6-sol`, `gpt-6.2-astra`, or `gemini-4-neon`.
+Mechanical tasks may use `mai-code-2`, `gpt-6-luna`, or `gpt-5.6-luna`;
+`gpt-6-luna` is their default, used as appropriate. The SOP also admits
+`unlisted` models, and only the private parent note
+`../.publication-gate/model-sop-20261201.md` records which work an
+`unlisted` model may do. Every model runs at its maximum reasoning effort and
+context tier, with no silent fallback: an unavailable model or maximum
+stops work for a report. A code or security review defaults, as
+appropriate, to a different model family from the work it reviews, and
+complex coding and planning get one review round, with no iteration loop.
+Separate scope reviews stay retired, and a deep security review runs only
+on explicit responsible-human request. The model, review, and effort rules
+of `PMD-20260915-007`, `PMD-20260916-001`, `PMD-20260930-001`,
+`PMD-20260930-002`, and `PMD-20260930-005` stay superseded. Every Copilot
+CLI launch given here names the default's three settings
+(`PMD-20261108-003`); the tables below show each component's model pin.
 
 The human-installed user-level hook matches `task|run_dynamic_workflow`
-inside the Beryllium workspace. It injects `claude-opus-5.5` / `max` /
-`long_context` through `modifiedArgs` when `model`, `reasoning_effort`, or
-`context_tier` is absent, null, or empty, denies any explicit other value,
-and still denies in-scope `run_dynamic_workflow`. Under `PMD-20260930-003`,
-new sessions load its configuration, matcher, and environment; a running
-session may execute a replaced hook script body at its next originally
-matched call but gains no new matcher from replacement alone, and
-agent/skill reread behavior is unknown. Hook state is per workstation
-(`PMD-20261011-001`): the human-run `check` reports it, `install` renders it
-from this repository, and `HANDOFF.md` records the current status; until
-`check` passes on the current workstation, pass explicit `claude-opus-5.5` /
-`max` / `long_context` on task launches. Direct custom-agent sessions,
-SDK-started workflows, out-of-scope worktrees, disabled hooks, hook timeout,
-and non-Copilot tooling remain outside or beyond this enforcement.
+inside the Beryllium workspace. It fills an absent, null, or empty `model`
+with `claude-opus-5.5`, and an absent, null, or empty `reasoning_effort` or
+`context_tier` with the selected model's maximum, through `modifiedArgs`;
+it denies a model the SOP does not name and any effort or context tier
+other than the model's maximum, and still denies in-scope
+`run_dynamic_workflow`. `unlisted` models reach it only through the
+installer's private parent table. Because it fills an omitted `model` with
+the default, an in-scope launch uses another model only when the launch
+itself names it; a model chosen only by an agent profile or a `/subagents`
+preference is replaced. Under `PMD-20260930-003`, new sessions
+load its configuration, matcher, and environment; a running session may
+execute a replaced hook script body at its next originally matched call but
+gains no new matcher from replacement alone, and agent/skill reread
+behavior is unknown. Hook state is per workstation (`PMD-20261011-001`):
+the human-run `check` reports it, `install` renders it from this
+repository, and `HANDOFF.md` records the current status; until `check`
+passes on the current workstation, pass explicit `claude-opus-5.5` / `max`
+/ `long_context` on task launches. Direct custom-agent sessions,
+SDK-started workflows, out-of-scope worktrees, disabled hooks, hook
+timeout, and non-Copilot tooling remain outside or beyond this enforcement.
 
 ## Agent components
 
 | Component | Agents | Skill | Output; owner return | Outbound queue | Write boundary | SOT / tasking startup |
 | --- | --- | --- | --- | --- | --- | --- |
-| `project-manager/` | `project-manager` (user-invocable orchestrator); hidden `pm-auditor` (read, search; one same-model pass); both pin `claude-opus-5.5`; the former scope-review specialist is retired | `beryllium-project-management`; the former scope-management skill is retired | `HANDOFF.md`, `components/`, `records/`, `queue/LEDGER.md` | `outbox/component-requests.md` (to component owners) | Own repository, Project Manager-owned parent-root artifacts, carried requests in the three classes of `PMD-20260904-003` (never `helium-te-poc/` or `beryllium-hypervisor/`), and component pushes only through `scripts/owner-auto.sh push` | Active in Project Manager and parent-root instructions |
+| `project-manager/` | `project-manager` (user-invocable orchestrator); hidden `pm-auditor` (read, search; one consistency pass); both pin `claude-opus-5.5`; the former scope-review specialist is retired | `beryllium-project-management`; the former scope-management skill is retired | `HANDOFF.md`, `components/`, `records/`, `queue/LEDGER.md` | `outbox/component-requests.md` (to component owners) | Own repository, Project Manager-owned parent-root artifacts, carried requests in the three classes of `PMD-20260904-003` (never `helium-te-poc/` or `beryllium-hypervisor/`), and component pushes only through `scripts/owner-auto.sh push` | Active in Project Manager and parent-root instructions |
 | `analysis-workbook/` | `analysis-workbook` (user-invocable); hidden `analysis-workbook-owner` (PM-invocable, no `ask_user`); write-disabled `analysis-evidence` (read, search); all pin `claude-opus-5.5` | `beryllium-analysis` (direct-human and PM-mediated owner modes) | `sessions/AWB-YYYYMMDD-NNN-*/`; generated `WORKBOOK.md`; returns in `HANDOFF.md`, plus `OWNER_AGENT_RESPONSE_V1` from the hidden owner | `outbox/pm-queue.md` (`PMQ-NNN`); read-only-tracked `outbox/helium-transfer-queue.md` (`HET-NNN`); maintainer-mirrored `outbox/collaboration-requests.md` (`CRQ-NNN`) | Own repository only; the hidden owner's local Git is limited to inspection, exact-path staging, and validated local work and return commits | Active; hidden-owner packets also bind the anchor |
 | `threat-modeler/` | `threat-modeler` (user-invocable); `threat-model-maintainer` (maintenance, validation, explicitly authorized Git delivery, gate commands); hidden `threat-modeler-owner` (adopted, no `ask_user`; not native-handshaken or PM-invocable); write-disabled `threat-evidence` (read, search), `threat-research` (read, search, web), `threat-model-review` (read, search); all six pin `claude-opus-5.5` | `beryllium-threat-modeling` | `models/TM-YYYYMMDD-NNN-*/`; generated `THREAT-MODELS.md`; returns in `HANDOFF.md` | `outbox/pm-queue.md` (`DISC-NNN`) | Own repository only; `origin` is public, so every push publishes | Active; adopted-owner packets also bind the anchor |
 | `security-reviewer/` | `security-reviewer` (user-invocable; direct sessions stay outside the task hook); write-disabled `security-evidence`, `security-research`, `security-finding-review`; all four pin `claude-opus-5.5` | `beryllium-security-review` | `reviews/SR-YYYYMMDD-NNN-*/` (each with `review-manifest.json`), `syntheses/SRS-YYYYMMDD-NNN-*/`; generated `SECURITY-REVIEWS.md`; returns in `HANDOFF.md` | `outbox/pm-queue.md` (`SRQ-NNN`, kinds `source` and `owner-action`) | Own repository only; target execution is approval-gated; gate commands are the human's; `origin` is public, so every push publishes | Active |
@@ -112,13 +128,13 @@ own instructions and return in the handoff named here.
 
 | Component | Agent material; owner return | Maintained check surface | Who runs it; write boundary | SOT / tasking startup |
 | --- | --- | --- | --- | --- |
-| `beryllium-hypervisor/` | Skills `helium-documentation`, `human-review-summary`, `reviewable-turn-summary`; `.github/copilot-instructions.md`, which adopts the single-model rule; no owner profile; returns in `planning/HANDOFF.md` | `./be status`, `./be model-check`, `./be check`, `./be docs-check`, `./be evaluate`, `./tests/r8/run-make.sh r8-check`; milestone lines document their own checks | The responsible human's own sessions; the Project Manager starts none, never writes there, and observes it by lock-free status only. Beryllium is accepted through R7. Beryllium R8-H0 is a committed candidate and is not accepted; H1-H4 are not authorized; K3 hardware is `NOT RUN`. Reconciling component-side acceptance records is deferred or open (`PMD-20260925-001`) | Active (SOT-first startup, fail-closed tasking contract) |
+| `beryllium-hypervisor/` | Skills `helium-documentation`, `human-review-summary`, `project-snapshot`, `reviewable-turn-summary`; `.github/copilot-instructions.md`, which states its own session, sub-agent, and review model rules; no owner profile; returns in `planning/HANDOFF.md` | `./be status`, `./be model-check`, `./be check`, `./be docs-check`, `./be evaluate`, `./tests/r8/run-make.sh r8-check`; milestone lines document their own checks | The responsible human's own sessions; the Project Manager starts none, never writes there, and observes it by lock-free status only. Beryllium is accepted through R7. Beryllium R8-H0 is a committed candidate and is not accepted; H1-H4 are not authorized; K3 hardware is `NOT RUN`. Reconciling component-side acceptance records is deferred or open (`PMD-20260925-001`) | Active (SOT-first startup, fail-closed tasking contract) |
 | `helium-te-poc/` | Skill `helium-documentation`; `.github/copilot-instructions.md`; no model pin; returns in `HANDOFF.md` | `./he check`, `./he test`, `./he docs-check`, `./he evaluate` | Owner sessions on the private `for-review` line, never the `public` remote; never written by the Project Manager, which backs `for-review` up to the private `origin` (`PMD-20261127-004`). Helium is a review-and-test proof of concept and is not formally verified or hardware validated | Active |
 | `formal-verification-research/` | `.github/copilot-instructions.md`; `COLLAB.md` guest protocol; no model pin; returns in `HANDOFF.md` | `git diff --check`; `bash tests/check-publication-gate.sh` | Owner sessions; the Project Manager carries classes 2 and 3 | Active |
 | `osr-claude/` | Copilot skill `.github/skills/os-security-research/`; `.github/copilot-instructions.md`; no model pin; returns in `HANDOFF.md` | `tools/md-to-html.sh --check`; `bash tools/check-agent-contract.sh`; `git diff --check` | Owner sessions under the responsible human's yes of 2026-11-27 for this repository (`PMD-20261127-003`); carries only after asking first; nothing opens `sources/restricted-microsoft/` | Active |
 | `cheri-riscv-notes` | `.github/copilot-instructions.md`; `CONTRIBUTING.md`; `meta/decisions.md`; no model pin; returns in `meta/handoff.md` | `node --check` on each `automation/*.mjs`; `node automation/validate-project-tasking.mjs`; `node automation/validate-corpus.mjs`; `node automation/build-wiki.mjs` into a temporary directory; `git diff HEAD --check` | Owner sessions; class-3 carries only; a reference enters the bibliography only with the responsible human's D4 approval, and D5 (licensing, redistribution, publication) is the human's | Active |
 | `cheri-hypervisor-research` | `.github/copilot-instructions.md`; `COLLAB.md`; `review-log.md`; no model pin; returns in `HANDOFF.md` | `python -m mkdocs build --strict`; `python -m unittest discover -s tests`; `git diff --check` | Owner sessions; class-3 carries only, source intake request-only; publication is blocked on the responsible human's disclosure decision | Active |
-| `communications/` | `.github/copilot-instructions.md`, which adopts the single-model rule; `README.md`; no custom agent or skill; returns in `HANDOFF.md` | The workstation phrasing checker its README names, on public-safe copy before each commit (outside every repository); `bash tests/validate-agent.sh` | Owner sessions, which also take class-3 wording because its phrasing check precedes every commit; the Project Manager backs up `main` to the private `origin` (`PMD-20261127-004`); every other push, submission, and publication is the human's, with consent at the time | Active |
+| `communications/` | `.github/copilot-instructions.md`, with its own session configuration; `README.md`; no custom agent or skill; returns in `HANDOFF.md` | The workstation phrasing checker its README names, on public-safe copy before each commit (outside every repository); `bash tests/validate-agent.sh` | Owner sessions, which also take class-3 wording because its phrasing check precedes every commit; the Project Manager backs up `main` to the private `origin` (`PMD-20261127-004`); every other push, submission, and publication is the human's, with consent at the time | Active |
 
 ## Invocation and validation
 

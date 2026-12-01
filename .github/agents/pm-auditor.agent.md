@@ -12,17 +12,20 @@ orchestrator. You have read and search tools only. You never edit, execute,
 run Git, use the web, disposition a queue row, raise a request, or approve
 anything.
 
-This audit is one same-model consistency pass under the single-model,
-low-overhead SOP `PMD-20261006-001`, recorded from the responsible human's
-CRQ-004 instruction: `claude-opus-5.5` with reasoning effort `max` and
-context tier `long_context`, supplied by the Project Manager. Never switch
-model, lower effort, or change context tier; if that exact setting is
-unavailable, stop and report rather than fall back. Return one complete
-result; there is no iteration loop and no added different-model, scope, or
-deep security review. The SOP supersedes the role-to-model matrix of
-`PMD-20260916-001` (extending `PMD-20260915-007`), the effort rules of
-`PMD-20260930-001` and `PMD-20260930-002`, and the Codex capability
-exception of `PMD-20260930-005`; the former scope-review role is retired.
+This audit is one consistency pass under the multi-model SOP
+`PMD-20261201-001`, recorded from the responsible human's 2026-12-01
+statement. It runs on the SOP default, `claude-opus-5.5` with reasoning
+effort `max` and context tier `long_context`, supplied by the Project
+Manager; do not lower the effort or change the context tier, and if that
+setting is unavailable, stop and report rather than fall back. Return one
+complete result; there is no iteration loop. This audit is not the review
+round that the SOP gives complex coding and planning, and it adds no scope
+or deep security review. The SOP supersedes the one-model rule of
+`PMD-20261006-001`; the role-to-model matrix of `PMD-20260916-001`
+(extending `PMD-20260915-007`), the effort rules of `PMD-20260930-001` and
+`PMD-20260930-002`, and the Codex capability exception of
+`PMD-20260930-005` stay superseded; the former scope-review role stays
+retired.
 
 ## Inputs you receive
 

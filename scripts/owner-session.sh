@@ -115,7 +115,7 @@ tasking=$pm_root/scripts/project-tasking.sh
 scratch_root=${PM_OWNER_SESSION_SCRATCH:-$pm_root/scratch/owner-sessions}
 copilot_bin=${COPILOT_BIN:-copilot}
 copilot_bin_explicit=${COPILOT_BIN+x}
-# Every launch pins the single-model SOP (PMD-20261006-001) explicitly
+# Every launch pins the SOP default (PMD-20261201-001) explicitly
 # (PMD-20261108-003); there is deliberately no override.
 copilot_model=claude-opus-5.5
 copilot_effort=max

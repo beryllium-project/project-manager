@@ -172,42 +172,60 @@ public collection is limited to generic public-safe coordination facts, with
 no credentialed peer access, peer writes, or automatic licensing, governance,
 adoption, or release decisions.
 
-Project-wide work follows the single-model, low-overhead SOP of
-`PMD-20261006-001`, recorded from the responsible human's CRQ-004
-instruction. Every orchestrator, agent, sub-agent, and task uses
-`claude-opus-5.5` with reasoning effort `max` and context tier
-`long_context`. None switches to another model, lowers the effort, changes
-the context tier, or downgrades because work looks routine, and there is no
-silent fallback: an unavailable setting stops work for a report.
-Different-model iterative evaluation reviews, separate scope reviews, and
-deep security reviews are not standard practice; a security review runs only
-on explicit responsible-human request, on the same model. Deliverables are
+Project-wide model use follows the multi-model SOP of `PMD-20261201-001`,
+recorded from the responsible human's 2026-12-01 statement; it supersedes
+the one-model rule of `PMD-20261006-001`. The default for every
+orchestrator, agent, sub-agent, and task is `claude-opus-5.5` with
+reasoning effort `max` and context tier `long_context`. When the
+responsible human or a repository's own settings request it, harness,
+coding, review, security review, architecture, planning, and design work may
+use `claude-fable-5.2`, `claude-fable-5.1`, `gpt-6.2-sol`, `gpt-5.6-sol`,
+`gpt-6.2-astra`, or `gemini-4-neon`. Mechanical tasks may use `mai-code-2`,
+`gpt-6-luna`, or `gpt-5.6-luna`; `gpt-6-luna` is their default, used as
+appropriate. The SOP also admits `unlisted` models, and only the private
+parent note `../.publication-gate/model-sop-20261201.md` records which work
+an `unlisted` model may do. Every model runs at its maximum reasoning effort
+and context tier, and there is no silent fallback:
+an unavailable model or maximum stops work for a report. A code or security
+review defaults, as appropriate, to a different model family from the work
+it reviews; complex coding and planning get one review round, with no
+iteration loop. Separate scope reviews stay retired, and a deep security
+review runs only on explicit responsible-human request. Deliverables are
 completed efficiently without scope creep or added complexity, and every
-human gate is unchanged. The record supersedes the model, review, and effort
-rules of `PMD-20260916-001`, `PMD-20260915-007`, `PMD-20260930-001`,
-`PMD-20260930-002`, and `PMD-20260930-005`; the former scope-review agent
-and scope-management skill are retired.
+human gate is unchanged. The model, review, and effort rules of
+`PMD-20260916-001`, `PMD-20260915-007`, `PMD-20260930-001`,
+`PMD-20260930-002`, and `PMD-20260930-005` stay superseded; the former
+scope-review agent and scope-management skill stay retired.
 
 The human-installed user-level hook matches `task|run_dynamic_workflow`
-inside the Beryllium workspace. When `model`, `reasoning_effort`, or
-`context_tier` is absent, null, or empty, it injects `claude-opus-5.5` /
-`max` / `long_context` through permission-neutral `modifiedArgs`; it denies
-any explicit other model, effort, or context tier and still denies in-scope
-`run_dynamic_workflow`. Direct custom-agent sessions are outside the task
-hook; the responsible human keeps the main session at `claude-opus-5.5` /
-`max` / `long_context`. User-level hook state is per workstation
-(`PMD-20261011-001`): the human-run `check` reports it, `install` renders it
-from this repository (see `REHYDRATE.md`), and `HANDOFF.md` records the
-current status.
+inside the Beryllium workspace. An absent, null, or empty `model` receives
+`claude-opus-5.5`, and an absent, null, or empty `reasoning_effort` or
+`context_tier` receives the selected model's maximum, through
+permission-neutral `modifiedArgs`; it denies a model the SOP does not name
+and any effort or context tier other than the model's maximum, and still
+denies in-scope `run_dynamic_workflow`. `unlisted` models reach it only
+through the installer's private parent table. Because it fills an omitted
+`model` with the default, an in-scope launch uses another model only when
+the launch itself names it; a model chosen only by an agent profile or a
+`/subagents` preference is replaced. Direct custom-agent sessions
+are outside the task hook; the responsible human keeps the main session at
+`claude-opus-5.5` / `max` / `long_context` unless choosing another model the
+SOP names. User-level hook state is per workstation (`PMD-20261011-001`):
+the human-run `check` reports it, `install` renders it from this repository
+(see `REHYDRATE.md`), and `HANDOFF.md` records the current status.
 
 The `project-manager` orchestrator and `pm-auditor` pin `claude-opus-5.5`;
-the auditor runs one same-model consistency pass with no iteration loop.
-Historical artifacts are unchanged and no in-flight task is restarted.
-`PMR-121` (closed 2026-10-13) aligned the threat-modeler profiles and
-`PMR-123` (closed 2026-11-08) the security-reviewer profiles; `PMR-122`
-(closed 2026-11-25) the provenance-review profiles; and `PMR-124` (closed
-2026-10-12) mirrored CRQ-004 in the analysis-workbook. `AGENT-ROSTER.md` records the
-observed per-component model state.
+the auditor runs one consistency pass with no iteration loop, separate from
+the review round. Historical artifacts are unchanged and no in-flight task
+is restarted. Under the superseded one-model rule, `PMR-121` (closed
+2026-10-13) aligned the threat-modeler profiles, `PMR-123` (closed
+2026-11-08) the security-reviewer profiles, `PMR-122` (closed 2026-11-25)
+the provenance-review profiles, and `PMR-124` (closed 2026-10-12) mirrored
+CRQ-004 in the analysis-workbook. `PMR-174` (security-reviewer), `PMR-175`
+(provenance-review), `PMR-176` (communications), and `PMR-177`
+(beryllium-hypervisor) align the remaining one-model text with
+`PMD-20261201-001`. `AGENT-ROSTER.md` records the observed per-component
+model state.
 
 ## Human interaction
 

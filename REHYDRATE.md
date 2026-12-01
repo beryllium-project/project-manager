@@ -2,9 +2,14 @@
 
 **Maintained by:** `project-manager`
 **Contract:** `records/decisions/PMD-20261011-001-workspace-rehydration-contract.md`
-**Last reviewed:** 2026-11-15 on `l1`, after the return by rsync from `lx2`
+**Last reviewed:** 2026-12-01 on `l1`, for `PMD-20261201-001` (inventory
+unchanged; the Project Manager ran no clone or install; the governance hook
+source changed, so the `l1` governance `check` fails until the responsible
+human reinstalls; the publication gate's setup `check` last passed on
+2026-11-16).
+Earlier: 2026-11-15 on `l1`, after the return by rsync from `lx2`
 recorded by `PMD-20261115-001` (inventory unchanged; the Project Manager
-ran no clone or install; the `l1` publication gate and hook script match
+ran no clone or install; the `l1` publication gate and hook script matched
 their sources, and on 2026-11-16 both human-run read-only checks passed
 every line on `l1`).
 Earlier: 2026-11-05 on `l1`: `communications/` added
@@ -130,9 +135,16 @@ git -C analysis-workbook fetch public
      (`effortLevel`, `contextTier`). Leave the plan-mode keys unset or equal
      to those values; `/settings unset planModel` removes a different plan
      model.
-   - In `/subagents`, set the default and every per-agent model to
-     `claude-opus-5.5`, with no other required model. `check` does not
-     inspect these values.
+   - In `/subagents`, keep the default model at `claude-opus-5.5`; any
+     other model set there must be one `PMD-20261201-001` names, at its
+     maximum. Inside the workspace the hook fills an omitted model with
+     `claude-opus-5.5`, so a `/subagents` choice of another model applies
+     there only when a launch names that model. A required per-agent
+     model fixes that agent type: a required `claude-opus-5.5` on
+     `code-review` or `security-review` keeps those reviews on the Claude
+     family, so the different-family review default then uses another
+     agent type with an explicit model. `check` does not inspect these
+     values.
 2. Restore the user-level skill that `PMD-20260917-001` requires:
 
    ```sh
@@ -154,9 +166,12 @@ git -C analysis-workbook fetch public
    ```
 
    `install` writes nothing until the session and plan settings it checks
-   pass; it does not inspect `/subagents`. Until `check` passes, pass
-   `claude-opus-5.5` / `max` / `long_context` explicitly on every task
-   launch.
+   pass; it does not inspect `/subagents`. It embeds the private
+   `unlisted`-model table `.publication-gate/unlisted-models.json` from the
+   parent checkout (a missing file adds none; a malformed one stops
+   `install`), so `check` fails after that table changes until the next
+   `install`. Until `check` passes, pass `claude-opus-5.5` / `max` /
+   `long_context` explicitly on every task launch.
 4. Install the publication gate (`PMD-20261108-001`) after section 3, from
    the private parent checkout, which holds the canonical denylist
    `.publication-gate/denylist`. `install` copies the gate, its hook
