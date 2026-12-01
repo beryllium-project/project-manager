@@ -51,7 +51,7 @@ authorizes it.
 
 ```sh
 copilot --model claude-opus-5.5 --reasoning-effort max --context long_context --yolo   # ordinary session; no custom agent
-bash tests/validate-agent.sh   # contract test for its Project Manager tasking, Human gates, and Publication gate sections
+bash tests/validate-agent.sh   # contract test for its Project Manager tasking, Human gates, Publication gate, and Session configuration sections
 ```
 
 Before each commit of public-safe copy, sessions run the workstation
