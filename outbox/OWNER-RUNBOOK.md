@@ -16,8 +16,8 @@ replaced are frozen in `records/archive/OWNER-RUNBOOK-through-turn-154.md`.
 When a decision waits, say its phrase to the Project Manager. It then does
 the work, including any push you confirmed, so you copy no command.
 
-Two actions, not phrases, because only you install user-level
-configuration and only you run Git in security-reviewer:
+One action, not a phrase, because only you install user-level
+configuration:
 
 - **Reinstall the model hook** after your Beryllium session closes, while
   no other Copilot session is working. The hook installed on `l1` still
@@ -33,20 +33,9 @@ configuration and only you run Git in security-reviewer:
   environment and gets no `unlisted` model until it restarts
   (`PMD-20260930-003`). Default: the old hook stays, and in-scope task
   launches stay on `claude-opus-5.5`.
-- **Commit security-reviewer's SOP change** (`PMR-174-Q01`). Its owner
-  session made and validated it, but that repository's rules leave every
-  Git command to you. After looking over `git diff` there, from the
-  workspace root:
-  `cd security-reviewer && git diff --check && git add -- .github/copilot-instructions.md .github/agents/security-reviewer.agent.md .github/agents/security-evidence.agent.md .github/agents/security-research.agent.md .github/agents/security-finding-review.agent.md .github/skills/beryllium-security-review/SKILL.md AGENT-INTERFACE.md README.md tests/validate-agent.sh HANDOFF.md && git commit -m "PMR-174: adopt the multi-model SOP (PMD-20261201-001)" --trailer "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>" --trailer "Copilot-Session: a578cc47-8c9d-4c13-b244-af0a2b3f8b90"`.
-  The Project Manager then verifies it and closes `PMR-174`. Default: the
-  change stays uncommitted, and nothing is pushed or discarded.
 
 Optional, with no deadline; the safe default already applies:
 
-- `publish sop` pushes the SOP commits of provenance-review and, once you
-  have committed it, security-reviewer to their public remotes, each after
-  the gate's `check` passes. Default: they stay local; nothing is
-  published.
 - `sop everywhere` raises one request for each of the seven repositories
   without one (threat-modeler, analysis-workbook, Helium,
   formal-verification, OS-security, and both CHERI repositories), so that

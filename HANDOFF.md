@@ -31,21 +31,9 @@ is unanswered.
   review launch; if a review launch ran first, run the `check` half again
   and reinstall if it fails. Default: the old hook stays, and in-scope
   task launches stay on `claude-opus-5.5`.
-- **Commit security-reviewer's SOP change** (`PMR-174-Q01`). Why: its
-  owner session made and validated it (621 checks pass, and the gate's scan
-  finds no denylisted term), but that repository's rules leave every Git
-  command to you. After looking over `git diff` there, one line from the
-  workspace root:
-  `cd security-reviewer && git diff --check && git add -- .github/copilot-instructions.md .github/agents/security-reviewer.agent.md .github/agents/security-evidence.agent.md .github/agents/security-research.agent.md .github/agents/security-finding-review.agent.md .github/skills/beryllium-security-review/SKILL.md AGENT-INTERFACE.md README.md tests/validate-agent.sh HANDOFF.md && git commit -m "PMR-174: adopt the multi-model SOP (PMD-20261201-001)" --trailer "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>" --trailer "Copilot-Session: a578cc47-8c9d-4c13-b244-af0a2b3f8b90"`.
-  The Project Manager then verifies it and closes `PMR-174`. Default: the
-  change stays uncommitted, and nothing is pushed or discarded.
 
 Optional, with no deadline; the safe default already applies:
 
-- `publish sop` pushes the SOP commits of provenance-review and, once you
-  have committed it, security-reviewer to their public remotes, each after
-  the gate's `check` passes. Default: they stay local; nothing is
-  published.
 - `sop everywhere` raises one request for each of the seven repositories
   without one (threat-modeler, analysis-workbook, Helium,
   formal-verification, OS-security, and both CHERI repositories), so that
@@ -80,9 +68,9 @@ Optional, with no deadline; the safe default already applies:
 
 | Area | State |
 | --- | --- |
-| This turn (158, on `l1`) | You relaxed the model rule (`PMD-20261201-001`): `claude-opus-5.5` / `max` / `long_context` stays the default; the models the record names may run, each at its maximum, when you or a repository's own settings ask; `gpt-6-luna` is the default for mechanical tasks; code and security reviews default to a different model family; complex coding and planning get one review round. The Project Manager changed its hook, installer, tests, and documents, and asked four components to align their text (`PMR-174`..`PMR-177`). The owner sessions it started brought communications (backed up to its private remote, with your own commit `314fb89`, the FOSDEM 2027 RISC-V devroom proposal draft) and provenance-review (local; its remote is public) in line; security-reviewer's change waits for your commit, and Beryllium's for its own session. |
+| This turn (158, on `l1`) | You relaxed the model rule (`PMD-20261201-001`): `claude-opus-5.5` / `max` / `long_context` stays the default; the models the record names may run, each at its maximum, when you or a repository's own settings ask; `gpt-6-luna` is the default for mechanical tasks; code and security reviews default to a different model family; complex coding and planning get one review round. The Project Manager changed its hook, installer, tests, and documents, and asked four components to align their text (`PMR-174`..`PMR-177`). The owner sessions it started brought communications (backed up to its private remote, with your own commit `314fb89`, the FOSDEM 2027 RISC-V devroom proposal draft) and provenance-review in line; you committed security-reviewer's change, and on your `publish sop` (2026-12-01T07:38Z, `PMD-20261201-002`) the Project Manager published provenance-review `f45f114..9244460` and security-reviewer `015c561..b4497e5` after the gate's check passed. Beryllium's change waits for its own session. |
 | Coordination repositories | The Project Manager pushes both at the end of each turn: this repository (public, only after the gate check passes) and the parent (private). |
-| Open requests | 11. The hook reinstall and the security-reviewer commit above need you. |
+| Open requests | 10. Only the hook reinstall above needs you. |
 | Beryllium | Your own working repository; a session is open there, clean at `1a7519e`. The Project Manager starts nothing in it and writes nothing; this turn it read its instructions and handoff only. |
 | Assurance wording | Beryllium is accepted through R7. R8-H0 is a committed candidate and is not accepted. H1-H4 are not authorized. K3 hardware is `NOT RUN`. Helium is a review-and-test proof of concept, not formally verified or hardware validated. Beryllium's own records describe its later stages; Project Manager records do not adopt them. |
 
@@ -119,7 +107,6 @@ they wait on:
 | --- | --- |
 | The cap-talk archive owners' reply to you | `PMR-052` (OS-security), then `PMR-053` (XRV), then `PMR-054` (workbook). Tell the Project Manager when they reply. |
 | Beryllium's own sessions | `PMR-143` and `PMR-157` (P2), `PMR-177` (P3), `PMR-155` and `PMR-156` (P4); a Beryllium session picks them up with `check Project Manager tasking`. Its handoff at `1a7519e` reports `PMR-143` completed, `PMR-155` done, and `PMR-157` partial, and holds `PMR-177` for your order, editing no hook meanwhile; the Project Manager verifies those returns once that session closes. |
-| Your commit in security-reviewer (Needs you) | `PMR-174` |
 | Parked ideas (`schedule rvv`, `schedule oss alignment`) | `PMR-125` (an RVV investigation), `PMR-076` (an OSS-alignment skill) |
 
 ## Components
@@ -135,8 +122,8 @@ Observed state is in `../COMPONENTS.md`; rules and commands for each are in
 | `helium-te-poc` | private review line; its `public` remote is never pushed by the Project Manager | Level with its private remote. Its handoff now admits the Project Manager's backup of `for-review`, on your `always back up both`. |
 | `analysis-workbook` | private; its `public` remote is push-disabled | On `main`, level with its remote. One commit on the local branch `public-candidate/analysis-workbook-framework` is on no remote. |
 | `threat-modeler` | public | Level with its remote. The model run stays paused. |
-| `provenance-review` | public | Two local commits ahead of its remote, at `9244460`: its model text now follows the SOP. Pushing publishes, so they wait for your word (`publish sop`). |
-| `security-reviewer` | public | At `015c561`, with the validated, uncommitted SOP change in ten paths waiting for your commit (Needs you). The Project Manager writes nothing there meanwhile. |
+| `provenance-review` | public | Level with its remote at `9244460`: its model text follows the SOP, published on your `publish sop`. |
+| `security-reviewer` | public | Level with its remote at `b4497e5`: your commit of its SOP change, published on your `publish sop`. |
 | `communications` | private | Level with its remote at `7a405d9`: its instructions now follow the SOP, and the Project Manager backed that up with your own commit `314fb89`. Every submission, pull request, and email stays yours. |
 | `cheri-riscv-notes` | private | Level with its remote. The eight references you approved are in its bibliography as metadata-only entries; D5 stays open. |
 | `cheri-hypervisor-research` (XRV) | private | Level with its remote. Publication stays blocked on your disclosure decision. |
