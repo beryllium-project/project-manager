@@ -2,10 +2,11 @@
 
 **Maintained by:** `project-manager`
 **Contract:** `records/decisions/PMD-20261011-001-workspace-rehydration-contract.md`
-**Last reviewed:** 2026-12-01 on `l1`, for `PMD-20261201-001` (inventory
-unchanged; the Project Manager ran no clone or install; the governance hook
-source changed, and the responsible human reinstalled it on `l1` at 21:58Z,
-with no other session running, and reported its `check` passing; the
+**Last reviewed:** 2026-12-15 on `l1`, for `PMD-20261215-001` (CHERI-RISC-V
+notes removed from this Beryllium rehydration inventory; its parent symlink
+was removed; no clone or install was run. The installed governance hook
+predates this change and may still cover the retired path; the responsible
+human must reinstall and check it while governed sessions are idle. The
 publication gate's setup `check` last passed on 2026-11-16).
 Earlier: 2026-11-15 on `l1`, after the return by rsync from `lx2`
 recorded by `PMD-20261115-001` (inventory unchanged; the Project Manager
@@ -28,8 +29,9 @@ this file. Never copy `~/.copilot` hooks, hook configuration, settings, or
 session state between hosts: the governance installer renders host-specific
 files from this repository, and copied files fail `check`. The responsible
 human runs these commands. The Project Manager never clones or installs; it
-pushes without a same-turn confirmation only this repository, the parent,
-and private component backups (`PMD-20261127-001`). Current
+normally pushes without a same-turn confirmation only this repository, the
+parent, and private component backups (`PMD-20261127-001`), subject to the
+current publication gate and retirement holds. Current
 branches, ahead/behind counts, and the exact workspace root are in
 `../COMPONENTS.md`.
 
@@ -39,8 +41,9 @@ branches, ahead/behind counts, and the exact workspace root are in
   CLI. Credentials stay in the workstation's credential stores and are never
   written to any repository.
 - Workspace root `/home/jmorris/src/beryllium-project`, as recorded in
-  `../COMPONENTS.md`. The two CHERI repositories live beside it, under
-  `../agentic-os-research/` relative to that root.
+  `../COMPONENTS.md`. The CHERI hypervisor research repository lives beside
+  it under `../agentic-os-research/`; the CHERI-RISC-V notes repository is
+  maintained there but is outside this Beryllium rehydration inventory.
 
 ## 2. Coordination repositories
 
@@ -63,8 +66,8 @@ gh repo clone beryllium-project/project-manager project-manager
 Each component tracks remote `origin`. Inactive former remotes
 (`msft-downstream`, `legacy-personal`, `legacy-backup`, `msft-inactive`,
 `gim-inactive`) are historical references and are not restored. The
-parent's tracked symlinks `cheri-riscv-notes` and
-`cheri-hypervisor-research` already point to `../agentic-os-research/`.
+parent's tracked symlink `cheri-hypervisor-research` points to
+`../agentic-os-research/cheri-hypervisor-research`.
 Identities come from Project Manager records (component cards and the D0
 inventory `PMD-20260914-004`), read-only Git configuration, and the
 responsible human (analysis-workbook, 2026-10-11; communications,
@@ -80,9 +83,8 @@ responsible human (analysis-workbook, 2026-10-11; communications,
 | `provenance-review/` | `beryllium-project/provenance-review` | Public; the responsible human chose to keep it public (`PMD-20261012-002`) |
 | `analysis-workbook/` | `beryllium-project/analysis-workbook-private` | Private `origin` with every branch since the verified `PMR-129` split (2026-10-12); add remote `public`, see below |
 | `threat-modeler/` | `beryllium-project/threat-modeler` | Public; the responsible human chose to keep it public (`PMD-20261012-002`) |
-| `security-reviewer/` | `beryllium-project/security-reviewer` | Public by the responsible human's choice (`PMD-20261012-002`); private for the P0 repair since 2026-11-08, to be public again afterwards (`PMD-20261108-002`) |
+| `security-reviewer/` | `beryllium-project/security-reviewer` | Public by the responsible human's choice (`PMD-20261012-002`); replaced on GitHub and public again since 2026-11-10 (`PMD-20261110-002`) |
 | `communications/` | `beryllium-project/communications` | Private, created by the responsible human with `--private` and pushed on 2026-11-05 (`PMD-20261105-001`); visibility not independently checked by the Project Manager |
-| `../agentic-os-research/cheri-riscv-notes` | `agentic-os-research/cheri-riscv-notes` | Target of tracked symlink `cheri-riscv-notes` |
 | `../agentic-os-research/cheri-hypervisor-research` | `agentic-os-research/cheri-hypervisor-research` | Target of tracked symlink `cheri-hypervisor-research` |
 
 ```sh
@@ -97,7 +99,6 @@ for spec in \
     threat-modeler=beryllium-project/threat-modeler \
     security-reviewer=beryllium-project/security-reviewer \
     communications=beryllium-project/communications \
-    ../agentic-os-research/cheri-riscv-notes=agentic-os-research/cheri-riscv-notes \
     ../agentic-os-research/cheri-hypervisor-research=agentic-os-research/cheri-hypervisor-research
 do
     gh repo clone "${spec#*=}" "${spec%%=*}"
@@ -109,7 +110,10 @@ it with `git -C <entry> switch <branch>`. On 2026-11-08 Beryllium develops
 on `main`; on 2026-10-11 these were `beryllium/k3-b7-bringup` (Beryllium),
 `for-review` (Helium),
 `analysis/k3-a100-service-design-private` (analysis-workbook),
-`docs/reconcile-project-status` (CHERI notes), and `main` elsewhere.
+`docs/reconcile-project-status` (the former CHERI-notes checkout), and
+`main` elsewhere. CHERI-RISC-V notes left Beryllium Project Manager
+coordination on 2026-12-15 and is not part of this workspace rehydration
+contract (`PMD-20261215-001`).
 `scripts/owner-actions.sh` push steps name specific remotes in its target
 table; recreate a remote it expects only on the responsible human's
 direction.
@@ -200,6 +204,13 @@ Then start Copilot in `project-manager/` with
 `/agent project-manager` (`PMD-20261108-003`).
 
 ## 6. State Git does not carry
+
+While the CHERI-notes local-archive hold in `PMD-20261215-001` is active, do
+not push either coordination repository: the private parent must not point
+at a Project Manager commit unavailable from the public remote. The default
+`owner-actions.sh` run includes `push_pm`, so do not run that helper during
+the hold. The responsible human may release the hold by saying
+`publish retirement`.
 
 | State | Location | How it is restored |
 | --- | --- | --- |

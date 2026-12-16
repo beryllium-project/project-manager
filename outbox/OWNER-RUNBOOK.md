@@ -1,7 +1,7 @@
 # Owner runbook: what only you can do
 
 **Maintained by:** `project-manager`
-**Last refreshed:** 2026-12-01
+**Last refreshed:** 2026-12-16
 **Workspace root:** parent of `project-manager/`; exact current root is
 recorded in `../COMPONENTS.md`
 
@@ -16,12 +16,16 @@ replaced are frozen in `records/archive/OWNER-RUNBOOK-through-turn-154.md`.
 When a decision waits, say its phrase to the Project Manager. It then does
 the work, including any push you confirmed, so you copy no command.
 
-None is due. Each of these is optional, with no deadline; the safe default
-already applies:
+The safe defaults below apply unless you choose otherwise:
 
-- `sop everywhere` raises one request for each of the seven repositories
+- `publish retirement` allows the Project Manager to publish the CHERI-notes
+  retirement commit and archive paths; the private parent push follows only
+  after that public commit is available. Default: keep both coordination
+  pushes on this workstation so the parent does not point to an unavailable
+  public Project Manager commit.
+- `sop everywhere` raises one request for each of the six repositories
   without one (threat-modeler, analysis-workbook, Helium,
-  formal-verification, OS-security, and both CHERI repositories), so that
+  formal-verification, OS-security, and XRV), so that
   their own instructions state the review duties of `PMD-20261201-001`.
   Default: they stay as they are; nothing in them contradicts the SOP, and
   the hook governs their task launches.
@@ -47,6 +51,18 @@ already applies:
 - `register beryllium-cheri` makes the unregistered `beryllium-cheri/`
   directory at the workspace root a managed component. Default: it stays
   ignored and untouched.
+
+## Workstation maintenance (human-run)
+
+The user-level governance hook predates removal of the CHERI-notes symlink
+and may still cover that retired path. Only the responsible human may
+reinstall and check it, and only while governed sessions are idle
+(`PMD-20260930-003`):
+
+`bash ./project-manager/scripts/beryllium-governance.sh install && bash ./project-manager/scripts/beryllium-governance.sh check`
+
+Default: leave the installed hook unchanged until it is safe to reinstall;
+use explicit `claude-opus-5.5` / `max` / `long_context` in the meantime.
 
 ## To stop or narrow the automation
 

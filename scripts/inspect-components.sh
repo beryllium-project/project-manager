@@ -75,7 +75,6 @@ registered_direct=(
     communications
 )
 registered_symlinks=(
-    cheri-riscv-notes
     cheri-hypervisor-research
 )
 

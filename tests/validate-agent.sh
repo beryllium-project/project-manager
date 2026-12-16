@@ -163,7 +163,7 @@ for f in "$agent" "$auditor" "$skill" \
     "$repository_root/queue/README.md" "$repository_root/queue/LEDGER.md" \
     "$repository_root/outbox/component-requests.md" \
     "$repository_root/outbox/owner-recovery/README.md" \
-    "$repository_root/outbox/owner-recovery/PMR-101.tsv" \
+    "$repository_root/records/archive/cheri-riscv-notes/PMR-101.tsv" \
     "$repository_root/templates/owner-agent-response.md" \
     "$repository_root/templates/owner-return.md" \
     "$repository_root/templates/decision.md" \
@@ -286,7 +286,7 @@ refute_pattern "$governance_installer" \
     'ln -s|sqlite|telemetry|inotify|sleep[[:space:]]|flock|pgrep|TEST_|--ack|--force|--yes'
 
 for component in helium-te-poc formal-verification-research osr-claude \
-    beryllium-hypervisor cheri-riscv-notes cheri-hypervisor-research provenance-review \
+    beryllium-hypervisor cheri-hypervisor-research provenance-review \
     analysis-workbook threat-modeler security-reviewer communications; do
     require_file "$repository_root/components/$component.md"
     require_text "$repository_root/components/$component.md" "# $component"
@@ -337,49 +337,22 @@ require_text "$pmr091_push" \
 require_text "$pmr091_push" 'other-refs-preserved=yes'
 refute_pattern "$pmr091_push" \
     '--force|--mirror|--follow-tags|push .*--tags|gh repo create|git remote (add|set-url|remove)'
-pmr105_push="$repository_root/outbox/pmr105-push.sh"
-require_file "$pmr105_push"
-expect_pass "pmr105-push passes bash -n" \
-    bash -n "$pmr105_push"
-require_pattern "$pmr105_push" '^set -euo pipefail$'
-require_text "$pmr105_push" 'export LC_ALL=C'
-require_text "$pmr105_push" 'export GIT_TERMINAL_PROMPT=0'
-require_text "$pmr105_push" 'umask 077'
-require_text "$pmr105_push" 'ERROR: run this script with bash; do not source it'
-require_text "$pmr105_push" 'scratch/owner-actions'
-require_text "$pmr105_push" 'scratch/owner-sessions'
-require_text "$pmr105_push" 'PM_OWNER_SESSION_SCRATCH'
-require_text "$pmr105_push" 'another owner session holds the writer reservation'
-require_text "$pmr105_push" '[[ -f $tasking && -r $tasking ]]'
-require_text "$pmr105_push" 'bash "$tasking" check'
-require_text "$pmr105_push" 'expected exactly one visible CHERI request'
-require_text "$pmr105_push" 'expected_account=xjamesmorris'
-require_text "$pmr105_push" 'agentic-os-research/cheri-riscv-notes'
-require_text "$pmr105_push" 'docs/reconcile-project-status'
-require_text "$pmr105_push" '9a4c5effef3b87fc7529ec7ff265179ad1130d58'
-require_text "$pmr105_push" '34a8b508eb68f0b61b463bd0f75d55b348c844d1'
-require_text "$pmr105_push" "gh api user --jq '.login'"
-require_text "$pmr105_push" 'active GitHub account changed from $expected_account'
-require_text "$pmr105_push" 'nameWithOwner,visibility,isArchived,viewerPermission'
-require_text "$pmr105_push" 'target repository is not private'
-require_text "$pmr105_push" 'active account lacks write permission'
-require_text "$pmr105_push" "credential.helper='!gh auth git-credential'"
-require_text "$pmr105_push" 'core.hooksPath=/dev/null'
-require_text "$pmr105_push" 'ls-remote --get-url'
-require_text "$pmr105_push" 'Git URL rewriting changes the exact target'
-require_text "$pmr105_push" '"$expected_ref:$expected_ref"'
-require_text "$pmr105_push" 'other-refs-preserved=yes'
-require_text "$pmr105_push" 'refs/remotes/origin/$expected_branch'
-require_text "$pmr105_push" 'final branch/upstream state is not 0 behind / 0 ahead'
-expect_exit "pmr105-push help is read-only" 0 \
-    bash "$pmr105_push" --help
-expect_exit "pmr105-push rejects a missing mode" 2 \
-    bash "$pmr105_push"
-expect_exit "pmr105-push rejects an unknown mode" 2 \
-    bash "$pmr105_push" --unknown
-refute_pattern "$pmr105_push" \
-    'gh auth switch|--force|--force-with-lease|--mirror|--follow-tags|push .*--tags|gh repo create|git remote (add|set-url|remove)|refs/heads/main'
-refute_pattern "$pmr105_push" '-x[[:space:]]+"?\$tasking'
+retired_component_card="$repository_root/components/cheri-riscv-notes.md"
+retired_backup_helper="$repository_root/outbox/pmr105-push.sh"
+retired_archive="$repository_root/records/archive/cheri-riscv-notes"
+if [[ -e $retired_component_card || -e $retired_backup_helper ]]; then
+    fail "retired CHERI component card or backup helper remains active"
+else
+    pass "retired CHERI component card and backup helper are absent"
+fi
+require_file "$retired_archive/README.md"
+require_file "$retired_archive/PMD-20261116-001-cheri-notes-history-replacement-assumed-intended.md"
+if grep -Fq 'cheri-riscv-notes' "$repository_root/scripts/inspect-components.sh" ||
+    grep -Fq 'cheri-riscv-notes' "$repository_root/scripts/owner-actions.sh"; then
+    fail "retired CHERI component remains in inspection or fetch automation"
+else
+    pass "retired CHERI component is absent from inspection and fetch automation"
+fi
 pmr128_audit="$repository_root/outbox/pmr128-visibility-audit.sh"
 require_file "$pmr128_audit"
 expect_pass "pmr128-visibility-audit passes bash -n" \
@@ -448,6 +421,12 @@ refute_pattern "$pmr129_split" \
 require_executable "$repository_root/tests/validate-agent.sh"
 expect_pass "owner-actions passes bash -n" \
     bash -n "$repository_root/scripts/owner-actions.sh"
+require_text "$repository_root/scripts/owner-actions.sh" \
+    "'**Coordination push hold:** active'"
+require_text "$repository_root/scripts/owner-actions.sh" \
+    'parent_pm_revision_available'
+require_text "$repository_root/scripts/owner-actions.sh" \
+    'public Project Manager origin does not contain local main'
 require_text "$repository_root/scripts/owner-actions.sh" 'files_search_only'
 require_text "$repository_root/scripts/owner-actions.sh" 'files_search-only: skipping GitHub authentication and push-target preflight'
 require_text "$repository_root/scripts/owner-actions.sh" '--only files_search needs --files-search'
@@ -821,13 +800,13 @@ require_text "$repository_root/../.github/copilot-instructions.md" 'PMD-20260926
 require_text "$repository_root/../.github/copilot-instructions.md" 'owner-recovery.sh'
 require_text "$repository_root/../README.md" 'PMD-20260926-004'
 require_text "$repository_root/../README.md" 'owner-recovery.sh'
-require_text "$repository_root/outbox/owner-recovery/PMR-101.tsv" \
+require_text "$repository_root/records/archive/cheri-riscv-notes/PMR-101.tsv" \
     'component cheri-riscv-notes'
-require_text "$repository_root/outbox/owner-recovery/PMR-101.tsv" \
+require_text "$repository_root/records/archive/cheri-riscv-notes/PMR-101.tsv" \
     'request PMR-101'
-require_text "$repository_root/outbox/owner-recovery/PMR-101.tsv" \
+require_text "$repository_root/records/archive/cheri-riscv-notes/PMR-101.tsv" \
     'prior-session closed'
-require_text "$repository_root/outbox/owner-recovery/PMR-101.tsv" \
+require_text "$repository_root/records/archive/cheri-riscv-notes/PMR-101.tsv" \
     'tracked-diff-sha256 6736270acf9ef1f908718679884d3e5b83699526debdafcbac9c33e48677422d'
 
 require_text "$auditor" 'You never edit, execute, run Git, use the web'
@@ -1954,9 +1933,7 @@ for name in project-manager beryllium-hypervisor helium-te-poc formal-verificati
     provenance-review analysis-workbook threat-modeler security-reviewer communications; do
     init_repo "$synth/$name" "$name"
 done
-init_repo "$sandbox/agentic-os-research/cheri-riscv-notes" cheri
 init_repo "$sandbox/agentic-os-research/cheri-hypervisor-research" xrv
-ln -s ../agentic-os-research/cheri-riscv-notes "$synth/cheri-riscv-notes"
 ln -s ../agentic-os-research/cheri-hypervisor-research "$synth/cheri-hypervisor-research"
 
 expect_exit "inspect-components components succeeds on the synthetic workspace" 0 \
@@ -1965,7 +1942,7 @@ expect_output "inspect-components components reports the direct Beryllium integr
     "beryllium-hypervisor	direct	clean	main" \
     env PM_WORKSPACE_ROOT="$synth" bash "$inspect" components
 expect_output "inspect-components symlinks reports resolution" \
-    "cheri-riscv-notes	../agentic-os-research/cheri-riscv-notes	resolved" \
+    "cheri-hypervisor-research	../agentic-os-research/cheri-hypervisor-research	resolved" \
     env PM_WORKSPACE_ROOT="$synth" bash "$inspect" symlinks
 expect_output "inspect-components state reports no upstream" "upstream	none" \
     env PM_WORKSPACE_ROOT="$synth" bash "$inspect" state threat-modeler
@@ -1998,7 +1975,7 @@ registry=$synth/COMPONENTS.md
         printf '| `%s/` | Ignored direct checkout | Clean `main` at `%s` | Fixture |\n' \
             "$name" "$(git -C "$synth/$name" rev-parse --short HEAD)"
     done
-    for name in cheri-riscv-notes cheri-hypervisor-research; do
+    for name in cheri-hypervisor-research; do
         printf '| `%s` | Tracked symlink | Clean `main` at `%s` | Fixture |\n' \
             "$name" "$(git -C "$synth/$name" rev-parse --short HEAD)"
     done
@@ -2068,20 +2045,18 @@ for name in project-manager beryllium-hypervisor helium-te-poc formal-verificati
     printf '/%s/\n' "$name" >>"$qws/.gitignore"
 done
 printf '/worktrees/\n' >>"$qws/.gitignore"
-init_repo "$sandbox/qlinks/cheri-riscv-notes" cheri
 init_repo "$sandbox/qlinks/cheri-hypervisor-research" xrv
-ln -s ../qlinks/cheri-riscv-notes "$qws/cheri-riscv-notes"
 ln -s ../qlinks/cheri-hypervisor-research "$qws/cheri-hypervisor-research"
 {
     printf '| Workspace entry | Integration | Observed state | Role |\n| --- | --- | --- | --- |\n'
     for name in project-manager beryllium-hypervisor helium-te-poc formal-verification-research osr-claude \
         provenance-review analysis-workbook threat-modeler security-reviewer communications \
-        cheri-riscv-notes cheri-hypervisor-research; do
+        cheri-hypervisor-research; do
         printf '| `%s/` | Fixture | Clean `main` at `%s` | Fixture |\n' \
             "$name" "$(git -C "$qws/$name" rev-parse --short HEAD)"
     done
 } >"$qws/COMPONENTS.md"
-git -C "$qws" add .gitignore COMPONENTS.md cheri-riscv-notes cheri-hypervisor-research
+git -C "$qws" add .gitignore COMPONENTS.md cheri-hypervisor-research
 qcommit "$qws" -m "fixture registry"
 git -C "$qws/beryllium-hypervisor" worktree add -q -b in-container "$qws/worktrees/be-a"
 git -C "$qws/beryllium-hypervisor" worktree add -q -b outside "$sandbox/qoutside-wt"

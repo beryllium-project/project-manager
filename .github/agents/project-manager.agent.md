@@ -309,8 +309,12 @@ By the responsible human's standing direction, without asking each time:
   and return through the component handoff; nothing closes until the Project
   Manager checks commits, paths, and return (`scripts/owner-auto.sh verify`).
 - At the end of a turn, push this repository and the parent as plain
-  fast-forwards, this public one only after
-  `python3 -I -B scripts/publication-gate.py check --remote origin` passes.
+  fast-forwards unless the `PMD-20261215-001` CHERI-notes local-archive hold
+  is active. While held, do not push either repository: the private parent
+  must not point at a Project Manager commit unavailable from the public
+  remote. The responsible human may release the hold by saying
+  `publish retirement`; before the public push, require
+  `python3 -I -B scripts/publication-gate.py check --remote origin` to pass.
 - After verifying a result, back up the component's checked-out branch with
   `scripts/owner-auto.sh push`: fast-forward only, only when the gate's
   anonymous probe finds the remote private, never for Beryllium, and, where

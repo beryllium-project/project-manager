@@ -122,7 +122,11 @@ when admission holds (never in Beryllium; in OS-security only after the
 responsible human's yes; no open session or held writer lock; a clean
 worktree or only earlier changes; at most four sessions, one writer per
 repository). At the end of a turn it pushes this
-repository, after the publication gate's `check`, and the parent, and it
+repository, after the publication gate's `check`, and the parent, except
+while the CHERI-notes local-archive hold in `PMD-20261215-001` is active. In
+that case both coordination pushes stay held so the private parent does not
+point to a Project Manager commit unavailable from the public remote. The
+responsible human may release the hold by saying `publish retirement`. It
 backs up verified component work to private remotes with
 `scripts/owner-auto.sh push`, where the component's own rules allow an
 automated push (`PMD-20261127-002`). Any component push to a public remote, force
@@ -137,12 +141,15 @@ no restatement of earlier turns; `HANDOFF.md` holds the current state only.
 The repository-reorganization critical path in `PMD-20260916-002` is
 complete: `PMR-044`, `PMR-045`, and `PMR-046` closed at verified owner
 returns `49fbfd6`, `456c70b`, and `9a4c5ef`. The active private
-OS-security, XRV, and CHERI-RISC-V notes successors are under
+OS-security and XRV successors are under
 `agentic-os-research`; old homes remain inactive references. At that closure
 checkpoint the tracked workspace symlinks had not moved; on 2026-09-22 the
 responsible human renamed and retargeted the CHERI notes and XRV links to the
-verified successors. Publication, licensing, redistribution, release, and
-assurance gates remain unchanged.
+verified successors. On 2026-12-15 the CHERI-RISC-V notes component left
+Beryllium Project Manager coordination and moved to `agentic-os-research`
+(`PMD-20261215-001`). Its old D4/D5 dispositions are archived locally and
+unchanged; this retirement grants no gate. Publication, licensing,
+redistribution, release, and assurance gates remain unchanged.
 
 Project-wide model use follows the multi-model SOP of `PMD-20261201-001`,
 recorded from the responsible human's 2026-12-01 statement. The default for
@@ -233,8 +240,11 @@ human-run `check` passed every line on 2026-11-16T05:36:55Z
 (`PMD-20261115-001`). After the hook source changed under
 `PMD-20261201-001`, the human reinstalled it on `l1` at
 2026-12-01T21:58Z, with no other session running, and reported that
-`check` passed; `HANDOFF.md` records the current status. The
-Project Manager reads such logs but did not run either mode against real
+`check` passed. That check predates the 2026-12-15 removal of the notes
+symlink, so the installed hook may still cover the retired path; the
+responsible human must reinstall and check it while governed sessions are
+idle. `HANDOFF.md` records this status. The Project Manager reads such logs
+but did not run either mode against real
 user configuration or establish
 install-time session state. User-level hook state is per workstation
 (`PMD-20261011-001`): the human-run `check` reports it, `install` renders it
@@ -335,7 +345,6 @@ outbox/owner-recovery/                       exact tracked dirty-recovery specif
 outbox/tasking/README.md                     contract for ignored generated per-component tasking views
 outbox/OWNER-RUNBOOK.md                      only what the human alone can do, with exact steps (replaced each turn)
 outbox/owner-edits/                          exact text of the recorded owner-side edits applied by the human-run helper
-outbox/pmr105-push.sh                        HUMAN-RUN exact CHERI PMR-105 preflight/push; never executed by the agent
 outbox/pmr128-visibility-audit.sh            HUMAN-RUN read-only PMR-128 visibility audit and workbook exposure facts; never executed by the agent
 outbox/pmr129-workbook-split.sh              HUMAN-RUN PMR-129 workbook split preflight/execute; never executed by the agent
 templates/owner-return.md                    component HANDOFF return shape for PMR/PML owner results
@@ -559,10 +568,16 @@ The helper checks remote tips but not visibility, and a push to a public
 repository publishes. `beryllium-project/project-manager` stays public by the
 responsible human's decision (`PMD-20261012-001`), and so do
 `beryllium-project/threat-modeler` and `beryllium-project/security-reviewer`
-(`PMD-20261012-002`; security-reviewer is to be private only for its P0
-repair, `PMD-20261108-002`). So `push_pm`, `push_tm`, and `push_sr`, which the
+(`PMD-20261012-002`; security-reviewer was replaced on GitHub and public
+again since 2026-11-10, `PMD-20261110-002`). So `push_pm`, `push_tm`, and
+`push_sr`, which the
 default and `--yes` runs include, publish the commits they push; add
 `--skip push_pm,push_tm,push_sr` unless you intend that.
+
+While the CHERI-notes local-archive hold is active, `push_pm` is disabled.
+After the human releases the hold, the helper permits the parent push only
+when public `project-manager/main` is exactly at the local Project Manager
+revision and the committed parent registry names that revision.
 
 Default steps: `preflight`, `review`, `push_awb` (analysis-workbook),
 `push_tm` (threat-modeler), `push_xrv` (cheri-hypervisor-research to its current
@@ -589,9 +604,9 @@ or while the gate is not installed; there is no override.
 
 PMR-105 used a separate one-request script rather than the generic helper.
 The exact private topic fast-forward completed on 2026-09-29 and is closed by
-`PMD-20260929-002`; do not rerun `outbox/pmr105-push.sh`. Its retained private
-logs under `scratch/owner-actions/` show exact account/ref/tip checks,
-other-ref preservation, and final clean 0/0 state.
+`PMD-20260929-002`, now in the local CHERI-notes archive. Its one-off helper
+was removed when the component left Beryllium Project Manager coordination;
+there is no active CHERI-RISC-V notes backup path here.
 
 ## Publication gate (human-installed)
 

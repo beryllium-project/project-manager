@@ -16,8 +16,11 @@
 # This script is never executed by the Project Manager agent, in any mode:
 # fetch, remote creation, gh, component pushes, and every write inside a
 # component are outside its execution boundary (AGENT-INTERFACE.md
-# "Execution boundary"). The agent may push only this repository and the
-# parent, directly with git, on an exact same-turn confirmation. Every push
+# "Write and execution boundaries"). The agent's coordination pushes follow
+# the standing automation and any recorded hold; private component backups
+# use owner-auto.sh. This helper also refuses push_pm during an active
+# coordination hold and verifies the exact public Project Manager revision
+# plus the committed parent registry before pushing the parent. Every push
 # step first runs the publication gate (PMD-20261108-001): a push to a public
 # remote is scanned against the private denylist and refused on any finding,
 # when visibility cannot be determined, or when the gate is not installed; a
@@ -358,9 +361,15 @@ targets=(
     "push_pm|parent coordination repository|$ws_root|upstream|main|0"
 )
 
+coordination_push_hold_active() {
+    local handoff=$pm_root/HANDOFF.md
+    [[ ! -r $handoff ]] || grep -Fq '**Coordination push hold:** active' "$handoff"
+}
+
 target_selected() {
     local step=$1
     case $step in
+        push_pm) coordination_push_hold_active && return 1 ;;
         push_fvr) if ((FVR == 0)) && ! fvr_backup_configured; then return 1; fi ;;
         push_sr) if ((SR == 0)) && ! sr_backup_configured; then return 1; fi ;;
     esac
@@ -673,11 +682,45 @@ step_review() {
     return 0
 }
 
+parent_pm_revision_available() {
+    local pm_head='' public_head='' url=''
+    if ! pm_head=$(git -C "$pm_root" rev-parse --verify refs/heads/main); then
+        warn "cannot resolve Project Manager main; not pushing the parent"
+        return 1
+    fi
+    if ! url=$(git -C "$pm_root" remote get-url origin 2>/dev/null) ||
+        [[ $(remote_slug "$url") != beryllium-project/project-manager ]]; then
+        warn "Project Manager origin is not beryllium-project/project-manager; not pushing the parent"
+        return 1
+    fi
+    if ! public_head=$(remote_head "$pm_root" origin main) ||
+        [[ $public_head != "$pm_head" ]]; then
+        warn "public Project Manager origin does not contain local main $(short "$pm_head"); not pushing the parent"
+        return 1
+    fi
+    if ! git -C "$ws_root" show HEAD:COMPONENTS.md 2>/dev/null |
+        awk -F'|' -v expected="$pm_head" '$2 ~ /project-manager\// && index($4, expected) { found = 1 } END { exit !found }'; then
+        warn "the committed parent registry does not name public Project Manager main $(short "$pm_head"); not pushing the parent"
+        return 1
+    fi
+    return 0
+}
+
 run_targets() {
     local step=$1 rc=0 t tstep label dir remote branch setu
+    if [[ $step == push_pm ]] && coordination_push_hold_active; then
+        warn "push_pm is held by PMD-20261215-001; neither coordination repository will be pushed"
+        skipped_list+=("push_pm: CHERI-notes local-archive hold")
+        return 0
+    fi
     for t in "${targets[@]}"; do
         IFS='|' read -r tstep label dir remote branch setu <<<"$t"
         if [[ $tstep != "$step" ]]; then continue; fi
+        if [[ $step == push_pm && $label == "parent coordination repository" ]] &&
+            ! parent_pm_revision_available; then
+            failed_list+=("push_pm: parent requires the exact Project Manager main to be available from public origin and recorded in the committed registry")
+            return 1
+        fi
         do_push "$tstep" "$label" "$dir" "$remote" "$branch" "$setu" || rc=1
     done
     return "$rc"
@@ -1150,7 +1193,7 @@ step_fetch_snapshot() {
     local -a entries=("$ws_root" "$pm_root")
     local e dir r url
     for e in helium-te-poc formal-verification-research osr-claude provenance-review \
-        analysis-workbook threat-modeler security-reviewer communications beryllium-hypervisor cheri-riscv-notes \
+        analysis-workbook threat-modeler security-reviewer communications beryllium-hypervisor \
         cheri-hypervisor-research; do
         entries+=("$ws_root/$e")
     done
