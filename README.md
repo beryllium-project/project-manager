@@ -122,11 +122,7 @@ when admission holds (never in Beryllium; in OS-security only after the
 responsible human's yes; no open session or held writer lock; a clean
 worktree or only earlier changes; at most four sessions, one writer per
 repository). At the end of a turn it pushes this
-repository, after the publication gate's `check`, and the parent, except
-while the CHERI-notes local-archive hold in `PMD-20261215-001` is active. In
-that case both coordination pushes stay held so the private parent does not
-point to a Project Manager commit unavailable from the public remote. The
-responsible human may release the hold by saying `publish retirement`. It
+repository, after the publication gate's `check`, and the parent, and it
 backs up verified component work to private remotes with
 `scripts/owner-auto.sh push`, where the component's own rules allow an
 automated push (`PMD-20261127-002`). Any component push to a public remote, force
@@ -147,9 +143,11 @@ checkpoint the tracked workspace symlinks had not moved; on 2026-09-22 the
 responsible human renamed and retargeted the CHERI notes and XRV links to the
 verified successors. On 2026-12-15 the CHERI-RISC-V notes component left
 Beryllium Project Manager coordination and moved to `agentic-os-research`
-(`PMD-20261215-001`). Its old D4/D5 dispositions are archived locally and
-unchanged; this retirement grants no gate. Publication, licensing,
-redistribution, release, and assurance gates remain unchanged.
+(`PMD-20261215-001`). Its old D4/D5 dispositions are archived, unchanged,
+under `records/archive/cheri-riscv-notes/`; the responsible human's
+`publish retirement` ended the hold on publishing them (`PMD-20261216-002`).
+This retirement grants no gate. Publication, licensing, redistribution,
+release, and assurance gates remain unchanged.
 
 Project-wide model use follows the multi-model SOP of `PMD-20261201-001`,
 recorded from the responsible human's 2026-12-01 statement. The default for
@@ -576,10 +574,11 @@ again since 2026-11-10, `PMD-20261110-002`). So `push_pm`, `push_tm`, and
 default and `--yes` runs include, publish the commits they push; add
 `--skip push_pm,push_tm,push_sr` unless you intend that.
 
-While the CHERI-notes local-archive hold is active, `push_pm` is disabled.
-After the human releases the hold, the helper permits the parent push only
-when public `project-manager/main` is exactly at the local Project Manager
-revision and the committed parent registry names that revision.
+The helper permits the parent push only when public `project-manager/main`
+is exactly at the local Project Manager revision and the committed parent
+registry names that revision. It also skips `push_pm` whenever `HANDOFF.md`
+carries a coordination push hold marker line or cannot be read; no hold is
+active since the `PMD-20261215-001` hold ended (`PMD-20261216-002`).
 
 Default steps: `preflight`, `review`, `push_awb` (analysis-workbook),
 `push_tm` (threat-modeler), `push_xrv` (cheri-hypervisor-research to its current
@@ -606,7 +605,8 @@ or while the gate is not installed; there is no override.
 
 PMR-105 used a separate one-request script rather than the generic helper.
 The exact private topic fast-forward completed on 2026-09-29 and is closed by
-`PMD-20260929-002`, now in the local CHERI-notes archive. Its one-off helper
+`PMD-20260929-002`, now in the CHERI-notes archive
+(`records/archive/cheri-riscv-notes/`). Its one-off helper
 was removed when the component left Beryllium Project Manager coordination;
 there is no active CHERI-RISC-V notes backup path here.
 

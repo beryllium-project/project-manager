@@ -76,13 +76,9 @@ By the responsible human's standing direction, without asking each time:
   `claude-opus-5.5` / `max` / `long_context`, push-blocked, commit locally,
   and return through the component handoff; nothing closes until the Project
   Manager checks commits, paths, and return (`scripts/owner-auto.sh verify`).
-- At the end of a turn it normally pushes this repository and the parent as
-  plain fast-forwards, this public one only after
+- At the end of a turn it pushes this repository and the parent as plain
+  fast-forwards, this public one only after
   `python3 -I -B scripts/publication-gate.py check --remote origin` passes.
-  Both coordination pushes are held while the CHERI-notes archive remains
-  local, because the private parent must not point at a Project Manager
-  commit unavailable from the public remote (`PMD-20261215-001`). The human
-  may release the hold by saying `publish retirement`.
 - After verifying a result, it backs up the component's checked-out branch
   with `scripts/owner-auto.sh push`: fast-forward only, only when the gate's
   anonymous probe finds the remote private, never for Beryllium, and, where

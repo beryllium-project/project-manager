@@ -7,10 +7,9 @@ recorded in `../COMPONENTS.md`
 
 The Project Manager does the routine work itself (`PMD-20261127-001`): it
 starts owner sessions, checks their results, backs up private repositories
-where their own rules allow it, and normally pushes the two coordination
-repositories; both are held now (see "Retirement hold"). This file lists
-only what needs you. The step lists it replaced are frozen in
-`records/archive/OWNER-RUNBOOK-through-turn-154.md`.
+where their own rules allow it, and pushes the two coordination
+repositories. This file lists only what needs you. The step lists it
+replaced are frozen in `records/archive/OWNER-RUNBOOK-through-turn-154.md`.
 
 ## Decisions waiting for you
 
@@ -48,15 +47,6 @@ already applies:
 - `register beryllium-cheri` makes the unregistered `beryllium-cheri/`
   directory at the workspace root a managed component. Default: it stays
   ignored and untouched.
-
-## Retirement hold
-
-You chose `keep local` for the CHERI-notes retirement on 2026-12-16
-(`PMD-20261216-001`), so neither coordination repository is pushed while
-the hold lasts. Nothing waits on you. You can still say `publish retirement`
-at any time: the Project Manager then publishes the retirement commit and
-archive paths, and pushes the private parent only after that public commit
-is available.
 
 ## To stop or narrow the automation
 

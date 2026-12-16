@@ -11,17 +11,10 @@ history.
 
 Since 2026-11-27 the Project Manager does the routine cross-repository work
 itself (`PMD-20261127-001`). It starts owner sessions, checks their results,
-backs up private repositories where their own rules allow it, and normally
-pushes the two coordination repositories at the end of each turn. It brings you
+backs up private repositories where their own rules allow it, and pushes
+the two coordination repositories at the end of each turn. It brings you
 only the decisions that are yours, and the safe default applies while one
-is unanswered. Both coordination-repository pushes stay held: on 2026-12-16
-you chose `keep local` for the CHERI-notes retirement (`PMD-20261216-001`), so
-its archive and every later Project Manager commit are not pushed to either
-remote while the hold lasts. You can still say `publish retirement` at any time;
-the private parent is then pushed only after the public Project Manager
-commit is available.
-
-**Coordination push hold:** active (`PMD-20261215-001`, kept by `PMD-20261216-001`).
+is unanswered.
 
 ### Needs you
 
@@ -62,10 +55,10 @@ already applies:
 
 | Area | State |
 | --- | --- |
-| This turn (161, on `l1`) | A correction turn after an independent review of the retirement turn (`d715f3d`, parent `084eb30`). You chose `keep local`, so the hold stays (`PMD-20261216-001`). Your governance reinstall and check of 2026-12-16T01:18Z is recorded and no longer listed as pending. The restart commands now push neither coordination repository during the hold, `tests/validate-agent.sh` requires the hold-marker line in this file, and the archive README names its former paths. No owner session, component write, or push occurred. The unledgered workbook rows `PMQ-161` through `PMQ-166` still wait for triage. |
-| Coordination repositories | The parent is private and normally pushed each turn. Both pushes stay held by your `keep local` choice (`PMD-20261215-001`, `PMD-20261216-001`): the parent must not record a PM commit unavailable from the public remote. Neither is pushed while the hold lasts; at inspection both were ahead of their last-fetched remotes from the 160th turn on. |
+| This turn (162, on `l1`) | You said `publish retirement` (2026-12-16T23:13Z), ending the CHERI-notes coordination push hold (`PMD-20261216-002`). The Project Manager removed the hold from its records and instructions and the hold-marker check from `tests/validate-agent.sh`, and wrote the push order into its procedure: the parent is pushed only after this repository's push succeeds. It pushes this repository to its public `origin` only after the gate's `check` passes, which publishes the retirement commit `d715f3d` and its archive, and then the private parent. No owner session or component write occurred. The unledgered workbook rows `PMQ-161` through `PMQ-166` still wait for triage. |
+| Coordination repositories | The Project Manager pushes both at the end of each turn: this repository (public, only after the gate check passes) and the parent (private). |
 | Open requests | 6. None needs you. |
-| Beryllium | Clean at `dd0cfed` on `beryllium/mvp-s3d-plan` at 2026-12-16T21:09:50Z; you report its session open. Its handoff still reports `PMR-156` done; the request stays open until the session closes and the return is independently verified. The Project Manager starts nothing there and writes nothing. |
+| Beryllium | Clean at `dd0cfed` on `beryllium/mvp-s3d-plan` at 2026-12-16T23:14:49Z, with an open session observed. Its handoff still reports `PMR-156` done; the request stays open until the session closes and the return is independently verified. The Project Manager starts nothing there and writes nothing. |
 | Assurance wording | Beryllium is accepted through R7. R8-H0 is a committed candidate and is not accepted. H1-H4 are not authorized. K3 hardware is `NOT RUN`. Helium is a review-and-test proof of concept, not formally verified or hardware validated. Beryllium's own records describe its later stages; Project Manager records do not adopt them. |
 
 ### One recommended next action
@@ -91,11 +84,10 @@ Then, under `PMD-20261127-001`: verify any owner return, run
 `bash ./scripts/owner-auto.sh run <component> <PMR-NNN>` for requests that
 are ready, back up private results with
 `bash ./scripts/owner-auto.sh push <component>` where the component's own
-rules allow it (`PMD-20261127-002`), and commit. While the
-`PMD-20261215-001` hold is active, push neither coordination repository:
-the private parent must not point at a Project Manager commit unavailable
-from the public remote. The responsible human chose to keep the hold on
-2026-12-16 (`PMD-20261216-001`).
+rules allow it (`PMD-20261127-002`), commit, and push both coordination
+repositories: this one after the gate check, and the parent only after that
+push succeeds and the gate reports the parent's remote private
+(`PMD-20261216-002`).
 
 ## Pending coordination
 
@@ -105,6 +97,7 @@ blockers, by what they wait on:
 | Waiting on | Requests |
 | --- | --- |
 | Project Manager ledger-first queue triage; `pull-queues.sh check` currently fails because these rows are unledgered | Analysis-workbook `PMQ-161` through `PMQ-166` |
+| Project Manager card and roster refresh (found by the 162nd turn's audit) | `AGENT-ROSTER.md` and `components/analysis-workbook.md` omit the workbook's skills `journal-venue-scan`, `full-text-paper-review`, and `inaccessible-resource-retrieval` and its generated `SECURITY-TOPICS.md` and `INACCESSIBLE-RESOURCES.md`; `components/formal-verification-research.md` names a `sources/bibliography.md` section, "Routed pointers awaiting owner triage", that the component's working tree lacks (its committed state is unknown). |
 | The cap-talk archive owners' reply to you | `PMR-052` (OS-security), then `PMR-053` (XRV), then `PMR-054` (workbook). Tell the Project Manager when they reply. |
 | Beryllium session closure and return verification | `PMR-156` (P4): the component handoff reports done; the request remains open pending independent verification. |
 | Parked ideas (`schedule rvv`, `schedule oss alignment`) | `PMR-125` (an RVV investigation), `PMR-076` (an OSS-alignment skill) |
@@ -116,9 +109,9 @@ Observed state is in `../COMPONENTS.md`; rules and commands for each are in
 
 | Component | Remote | Now |
 | --- | --- | --- |
-| `project-manager` | public | This repository. Push held: you chose to keep the CHERI-notes archive local (`PMD-20261215-001`, `PMD-20261216-001`). |
-| parent workspace | private | Normally pushed each turn; held with the Project Manager commit until `publish retirement`, to avoid pointing at an unavailable public PM revision. `beryllium-cheri/` is unregistered and ignored. |
-| `beryllium-hypervisor` | private | Clean at `dd0cfed`; you report its session open. Nothing is started or written there by the Project Manager. |
+| `project-manager` | public | This repository. Pushed each turn after the gate check. |
+| parent workspace | private | Pushed each turn. `beryllium-cheri/` is unregistered and ignored. |
+| `beryllium-hypervisor` | private | Clean at `dd0cfed`; an open session is observed. Nothing is started or written there by the Project Manager. |
 | `helium-te-poc` | private review line; its `public` remote is never pushed by the Project Manager | Level with its private remote. Its handoff now admits the Project Manager's backup of `for-review`, on your `always back up both`. |
 | `analysis-workbook` | private; its `public` remote is push-disabled | Clean on `main` at `9d3b6df`, level with its last-fetched remote. |
 | `threat-modeler` | public | Level with its remote. The model run stays paused. |
@@ -133,12 +126,9 @@ Observed state is in `../COMPONENTS.md`; rules and commands for each are in
 
 - **Automation:** `PMD-20261127-001`. The Project Manager starts owner
   sessions with `scripts/owner-auto.sh`, never in Beryllium. It pushes the
-  coordination repositories without asking except while the retirement hold
-  is active; private component backups remain limited to registered
-  components and component rules (`PMD-20261127-002`). CHERI-RISC-V notes
-  is retired from sessions and backups. Both coordination pushes remain
-  held until `publish retirement` (`PMD-20261215-001`); you chose to keep
-  them so on 2026-12-16 (`PMD-20261216-001`).
+  coordination repositories without asking, and private backups of
+  registered components where their own rules allow it (`PMD-20261127-002`).
+  CHERI-RISC-V notes is retired from sessions and backups.
   Communications and Helium changed their own push rules on your
   `always back up both` (`PMD-20261127-004`), so they are backed up like
   the others. Say `stop automation` to end it, or `stop private backups`

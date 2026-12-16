@@ -309,12 +309,8 @@ By the responsible human's standing direction, without asking each time:
   and return through the component handoff; nothing closes until the Project
   Manager checks commits, paths, and return (`scripts/owner-auto.sh verify`).
 - At the end of a turn, push this repository and the parent as plain
-  fast-forwards unless the `PMD-20261215-001` CHERI-notes local-archive hold
-  is active. While held, do not push either repository: the private parent
-  must not point at a Project Manager commit unavailable from the public
-  remote. The responsible human may release the hold by saying
-  `publish retirement`; before the public push, require
-  `python3 -I -B scripts/publication-gate.py check --remote origin` to pass.
+  fast-forwards, this public one only after
+  `python3 -I -B scripts/publication-gate.py check --remote origin` passes.
 - After verifying a result, back up the component's checked-out branch with
   `scripts/owner-auto.sh push`: fast-forward only, only when the gate's
   anonymous probe finds the remote private, never for Beryllium, and, where
@@ -382,10 +378,10 @@ above. The hidden-owner path stays available and is not required.
 9. Commit this repository, generate tasking views from that exact commit,
    record its new HEAD in the `project-manager/` row
    of `../COMPONENTS.md`, then commit the parent, each with the Copilot
-   co-author trailer. Push both under the standing automation, this
-   repository only after the gate's check passes; while the
-   `PMD-20261215-001` hold is active, push neither and say why. Make no
-   other push without confirmation.
+   co-author trailer. Push both under the standing automation: this
+   repository only after the gate's check passes, and the parent only after
+   that push succeeds and the gate reports the parent's remote private
+   (`PMD-20261216-002`). Make no other push without confirmation.
 10. Report briefly, as "Reporting to the human" below says.
 
 ## Wording discipline

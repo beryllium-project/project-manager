@@ -423,11 +423,6 @@ expect_pass "owner-actions passes bash -n" \
     bash -n "$repository_root/scripts/owner-actions.sh"
 require_text "$repository_root/scripts/owner-actions.sh" \
     "'**Coordination push hold:** active'"
-# owner-actions.sh holds push_pm only while one handoff line carries this
-# marker (PMD-20261215-001, kept by PMD-20261216-001). Remove this check only
-# with the marker, in the turn that records the responsible human's
-# `publish retirement`.
-require_pattern "$handoff" '^\*\*Coordination push hold:\*\* active'
 require_text "$repository_root/scripts/owner-actions.sh" \
     'parent_pm_revision_available'
 require_text "$repository_root/scripts/owner-actions.sh" \

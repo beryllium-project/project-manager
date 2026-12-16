@@ -5,7 +5,9 @@
 - **Status:** recorded
 - **Supersedes:** `PMD-20261215-001` in part (disposition 7 and the
   `reinstall governance` follow-up, now fulfilled)
-- **Superseded by:** None
+- **Superseded by:** `PMD-20261216-002` in part (dispositions 1, 2, 5, and 6
+  and the `publish retirement` follow-up: the hold is ended on
+  `publish retirement`, and its marker pin and push-neither wording removed)
 
 ## Scope
 

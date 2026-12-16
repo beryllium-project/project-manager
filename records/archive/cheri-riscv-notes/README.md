@@ -1,17 +1,16 @@
-# CHERI-RISC-V notes: local Project Manager archive
+# CHERI-RISC-V notes: Project Manager archive
 
 Archived on 2026-12-15 under `PMD-20261215-001`, at the responsible human's
 direction that this component leaves Beryllium Project Manager coordination
 and moves to `agentic-os-research`.
 
-The archive paths and retirement commit are local-only; on 2026-12-16 the
-responsible human chose to keep them so (`PMD-20261216-001`). Do not push
-either coordination repository while this hold is active: a private-parent
-push would point to a Project Manager commit absent from the public remote.
-The responsible human may release the hold by saying `publish retirement`.
+The retirement commit and these archive paths were held local-only until the
+responsible human's `publish retirement` on 2026-12-16 ended the hold
+(`PMD-20261216-002`); they are pushed with the Project Manager repository
+once its publication gate's `check` passes.
 Earlier versions of these records appeared in the public Project Manager
-history at their former paths; this local move does not retract that history
-or make it confidential. The archived records are retained as written; their
+history at their former paths; this move does not retract that history or
+make it confidential. The archived records are retained as written; their
 D4 and D5 dispositions are historical and are not changed by the retirement.
 
 ## Archived decisions

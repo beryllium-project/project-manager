@@ -6,7 +6,7 @@ Durable, cross-component coordination records owned by the Project Manager.
 | --- | --- | --- |
 | `assurance/` | Assurance-transfer records that summarize exact evidence boundaries carried between components | File name; each file states its component, revisions, and claim limits |
 | `decisions/` | Project Manager dispositions and coordination decisions | `PMD-YYYYMMDD-NNN-<slug>.md`, allocated by `scripts/new-record.sh` using UTC |
-| `archive/` | Frozen handoff/runbook history and the local-only archive of retired CHERI-notes decisions and completed recovery packets; see each archive's README | File name or directory identifies the archived material |
+| `archive/` | Frozen handoff/runbook history and the archive of retired CHERI-notes decisions and completed recovery packets; see `archive/cheri-riscv-notes/README.md` | File name or directory identifies the archived material |
 
 Rules:
 

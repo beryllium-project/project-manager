@@ -107,12 +107,7 @@ research, analysis, threat models, provenance findings, or human decisions.
     per repository, at most four sessions at once. Sessions run on
     `claude-opus-5.5` / `max` / `long_context`, push-blocked, commit
     locally, and return through the component handoff.
-  - At the end of a turn, push this repository and the parent (Phase 8),
-    except while the `PMD-20261215-001` CHERI-notes local-archive hold is
-    active. While held, neither repository is pushed because the private
-    parent must not point to a Project Manager commit unavailable from the
-    public remote. The responsible human may release the hold by saying
-    `publish retirement`.
+  - At the end of a turn, push this repository and the parent (Phase 8).
   - After verifying a result, back up the component's checked-out branch
     with `scripts/owner-auto.sh push`: fast-forward only, only when the
     gate's anonymous probe finds the remote private, never for Beryllium,
@@ -489,11 +484,13 @@ coordination change and the trailer
 push both as plain fast-forwards under `PMD-20261127-001`: before this
 repository's public push, run
 `python3 -I -B scripts/publication-gate.py check --remote origin` and stop on
-any non-zero exit; while a P0 hold or the `PMD-20261215-001` local
-CHERI-notes archive hold covers the Project Manager's push, do not push either
-coordination repository, and say why. Make no other push, and add no remote,
-repository, or tag, without an explicit user confirmation in the same turn;
-quote the confirmation in `HANDOFF.md`.
+any non-zero exit. Push the parent only after this repository's push has
+succeeded, so that its committed registry never names a Project Manager
+commit that public `origin` lacks, and only when the gate's `check` against
+the parent's `upstream` reports it private (`PMD-20261216-002`). While a P0
+hold covers the Project Manager's push, do not push it, and say why. Make no
+other push, and add no remote, repository, or tag, without an explicit user
+confirmation in the same turn; quote the confirmation in `HANDOFF.md`.
 
 `outbox/component-requests.md` remains authoritative. Generated
 `outbox/tasking/<component>.md` files are ignored local projections, never
