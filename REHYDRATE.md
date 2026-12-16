@@ -2,12 +2,15 @@
 
 **Maintained by:** `project-manager`
 **Contract:** `records/decisions/PMD-20261011-001-workspace-rehydration-contract.md`
-**Last reviewed:** 2026-12-15 on `l1`, for `PMD-20261215-001` (CHERI-RISC-V
-notes removed from this Beryllium rehydration inventory; its parent symlink
-was removed; no clone or install was run. The installed governance hook
-predates this change and may still cover the retired path; the responsible
-human must reinstall and check it while governed sessions are idle. The
-publication gate's setup `check` last passed on 2026-11-16).
+**Last reviewed:** 2026-12-16 on `l1`, for `PMD-20261216-001` (inventory
+unchanged; the responsible human reinstalled and checked the governance hook
+at 2026-12-16T01:18Z, after the CHERI-RISC-V notes symlink was removed, and
+the installed configuration no longer names the retired path; the Project
+Manager ran no clone or install. The publication gate's setup `check` last
+passed on 2026-11-16).
+Earlier: 2026-12-15 on `l1`, for `PMD-20261215-001` (CHERI-RISC-V notes
+removed from this Beryllium rehydration inventory; its parent symlink was
+removed; no clone or install was run).
 Earlier: 2026-11-15 on `l1`, after the return by rsync from `lx2`
 recorded by `PMD-20261115-001` (inventory unchanged; the Project Manager
 ran no clone or install; the `l1` publication gate and hook script matched
@@ -207,14 +210,14 @@ Then start Copilot in `project-manager/` with
 
 While the CHERI-notes local-archive hold in `PMD-20261215-001` is active, do
 not push either coordination repository: the private parent must not point
-at a Project Manager commit unavailable from the public remote. The default
-`owner-actions.sh` run includes `push_pm`, so do not run that helper during
-the hold. The responsible human may release the hold by saying
-`publish retirement`.
+at a Project Manager commit unavailable from the public remote. The
+human-run `owner-actions.sh` skips `push_pm` while the hold marker is in
+`HANDOFF.md`; its other steps are unaffected. The responsible human may
+release the hold by saying `publish retirement`.
 
 | State | Location | How it is restored |
 | --- | --- | --- |
-| Unpushed commits and local-only branches | Every repository | A fresh clone lacks them. `../COMPONENTS.md` lists ahead counts and local-only commits. Back them up first: the Project Manager pushes itself and the parent at the end of each turn (`PMD-20261127-001`), and the human-run `bash ./scripts/owner-actions.sh --only push_pm` does the same on demand; it checks tips and, since `PMD-20261108-001`, runs the publication gate before every push step, refusing public pushes until the gate is installed (`beryllium-project/project-manager` stays public by the responsible human's decision, `PMD-20261012-001`, so that step publishes; default runs include it and the public `push_tm` and `push_sr`, and `--skip push_pm,push_tm,push_sr` omits all three), and components under their owners' rules, the Project Manager backing up private remotes itself where the component's own rules allow an automated push (`PMD-20261127-001`, `PMD-20261127-002`) and a public push staying a human push decision (pushes to the public `threat-modeler`, `security-reviewer`, and `provenance-review` publish; `PMD-20261012-002`; security-reviewer was private only for its P0 repair, `PMD-20261108-002`, and is public again since 2026-11-10, `PMD-20261110-002`). |
+| Unpushed commits and local-only branches | Every repository | A fresh clone lacks them. `../COMPONENTS.md` lists ahead counts and local-only commits. Back them up first, except while the `PMD-20261215-001` hold above is active: then neither coordination repository is pushed, and `owner-actions.sh` skips `push_pm`. Otherwise the Project Manager pushes itself and the parent at the end of each turn (`PMD-20261127-001`), and the human-run `bash ./scripts/owner-actions.sh --only push_pm` does the same on demand; it checks tips and, since `PMD-20261108-001`, runs the publication gate before every push step, refusing public pushes until the gate is installed (`beryllium-project/project-manager` stays public by the responsible human's decision, `PMD-20261012-001`, so that step publishes; default runs include it and the public `push_tm` and `push_sr`, and `--skip push_pm,push_tm,push_sr` omits all three), and components under their owners' rules, the Project Manager backing up private remotes itself where the component's own rules allow an automated push (`PMD-20261127-001`, `PMD-20261127-002`) and a public push staying a human push decision (pushes to the public `threat-modeler`, `security-reviewer`, and `provenance-review` publish; `PMD-20261012-002`; security-reviewer was private only for its P0 repair, `PMD-20261108-002`, and is public again since 2026-11-10, `PMD-20261110-002`). |
 | Retained Project Manager artifacts | `../files/` (ignored by the parent) | Restore from a backup if the responsible human keeps one (none is recorded in Project Manager records), and locate candidates with the human-run `bash ./scripts/owner-actions.sh --only files_search --files-search --files-root <dir>`. `PMD-20260906-002` and `PMD-20260912-002` hold the inventory; `PMD-20260916-004` records the selection. The link resolves only on `l1`, canonical again since 2026-11-15; on `lx2` it dangles, and the artifacts on `l1` have no GitHub backup (`PMD-20261115-001`). |
 | Linked worktrees | `../worktrees/` and owner-chosen paths | Component-owned; the owner recreates them with `git worktree add`. Closed `PMR-127` repaired Beryllium's seven registrations at the current root path; the last worktree inventory is in the parent registry's Git history at parent commit `4c6cf10`. |
 | Component-ignored data | For example analysis-workbook quarantine copies, XRV `review-inbox/` PDFs, and communications `scratch/` prompts | Owner-managed under each component's rules. |

@@ -4,16 +4,19 @@ Archived on 2026-12-15 under `PMD-20261215-001`, at the responsible human's
 direction that this component leaves Beryllium Project Manager coordination
 and moves to `agentic-os-research`.
 
-The archive paths and retirement commit are local-only. Do not push either
-coordination repository while this hold is active: a private-parent push
-would point to a Project Manager commit absent from the public remote. The
-responsible human may release the hold by saying `publish retirement`.
+The archive paths and retirement commit are local-only; on 2026-12-16 the
+responsible human chose to keep them so (`PMD-20261216-001`). Do not push
+either coordination repository while this hold is active: a private-parent
+push would point to a Project Manager commit absent from the public remote.
+The responsible human may release the hold by saying `publish retirement`.
 Earlier versions of these records appeared in the public Project Manager
 history at their former paths; this local move does not retract that history
 or make it confidential. The archived records are retained as written; their
 D4 and D5 dispositions are historical and are not changed by the retirement.
 
 ## Archived decisions
+
+Formerly in `records/decisions/`; moved unchanged in `d715f3d`.
 
 - `PMD-20260926-001-cheri-notes-unfinished-owner-lock.md`
 - `PMD-20260926-003-direct-cheri-owner-tasking.md`
@@ -29,6 +32,8 @@ D4 and D5 dispositions are historical and are not changed by the retirement.
 - `PMD-20261116-001-cheri-notes-history-replacement-assumed-intended.md`
 
 ## Archived recovery packets
+
+Formerly in `outbox/owner-recovery/`; moved unchanged in `d715f3d`.
 
 - `PMR-101.tsv`
 - `PMR-103.tsv`

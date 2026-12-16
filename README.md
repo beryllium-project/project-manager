@@ -240,13 +240,15 @@ human-run `check` passed every line on 2026-11-16T05:36:55Z
 (`PMD-20261115-001`). After the hook source changed under
 `PMD-20261201-001`, the human reinstalled it on `l1` at
 2026-12-01T21:58Z, with no other session running, and reported that
-`check` passed. That check predates the 2026-12-15 removal of the notes
-symlink, so the installed hook may still cover the retired path; the
-responsible human must reinstall and check it while governed sessions are
-idle. `HANDOFF.md` records this status. The Project Manager reads such logs
-but did not run either mode against real
-user configuration or establish
-install-time session state. User-level hook state is per workstation
+`check` passed. After the 2026-12-15 removal of the notes symlink
+(`PMD-20261215-001`), the human reinstalled and checked it again on `l1`
+at 2026-12-16T01:18Z and reported it done; the installed configuration no
+longer names the retired path. A Beryllium session was open then; under
+`PMD-20260930-003` it keeps whatever configuration it loaded at start until
+it restarts (`PMD-20261216-001`). `HANDOFF.md` records this status. The
+Project Manager reads such logs but did not run either mode against real
+user configuration or establish install-time session state. User-level
+hook state is per workstation
 (`PMD-20261011-001`): the human-run `check` reports it, `install` renders it
 from this repository, and `HANDOFF.md` records the current status;
 `REHYDRATE.md` is the full workstation procedure. Until `check` passes on

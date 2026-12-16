@@ -14,26 +14,19 @@ itself (`PMD-20261127-001`). It starts owner sessions, checks their results,
 backs up private repositories where their own rules allow it, and normally
 pushes the two coordination repositories at the end of each turn. It brings you
 only the decisions that are yours, and the safe default applies while one
-is unanswered. This turn both coordination-repository pushes are held: publishing the
-private parent before the public Project Manager commit would leave it
-pointing at an unavailable public revision. The retirement archive remains
-local until you say `publish retirement`.
+is unanswered. Both coordination-repository pushes stay held: on 2026-12-16
+you chose `keep local` for the CHERI-notes retirement (`PMD-20261216-001`), so
+its archive and every later Project Manager commit are not pushed to either
+remote while the hold lasts. You can still say `publish retirement` at any time;
+the private parent is then pushed only after the public Project Manager
+commit is available.
 
-**Coordination push hold:** active (`PMD-20261215-001`).
+**Coordination push hold:** active (`PMD-20261215-001`, kept by `PMD-20261216-001`).
 
 ### Needs you
 
-The safe defaults apply unless you choose otherwise:
-
-- `publish retirement` allows the Project Manager to publish the retirement
-  commit and archive paths; the private parent follows after that public
-  commit is available. Default: keep both pushes held and the archive local.
-- User-level governance needs a human-run reinstall and check:
-  `bash ./project-manager/scripts/beryllium-governance.sh install && bash ./project-manager/scripts/beryllium-governance.sh check`
-  from the workspace root, only while governed sessions are idle
-  (`PMD-20260930-003`). This is not a Project Manager action. Default: the
-  previously installed hook may still cover the retired path; use explicit
-  `claude-opus-5.5` / `max` / `long_context` until the human-run check passes.
+Nothing. Each of these is optional, with no deadline, and its safe default
+already applies:
 
 - `sop everywhere` raises one request for each of the six repositories
   without one (threat-modeler, analysis-workbook, Helium,
@@ -69,20 +62,17 @@ The safe defaults apply unless you choose otherwise:
 
 | Area | State |
 | --- | --- |
-| This turn (160, on `l1`) | You directed CHERI-RISC-V notes to leave Beryllium Project Manager coordination and move to `agentic-os-research`. The Project Manager removed its registration, card, and workspace link; archived standalone records locally; and removed its obsolete PM backup helper. No notes-repository write, owner session, component commit, or component push occurred. `pull-queues.sh check` also finds unledgered analysis-workbook rows `PMQ-161` through `PMQ-166`; these are unrelated and remain for ledger-first triage. |
-| Coordination repositories | The parent is private and normally pushed each turn. Its push is held with the public Project Manager push: the parent must not record a PM commit unavailable from the public remote. Both remain local until `publish retirement` (`PMD-20261215-001`). |
+| This turn (161, on `l1`) | A correction turn after an independent review of the retirement turn (`d715f3d`, parent `084eb30`). You chose `keep local`, so the hold stays (`PMD-20261216-001`). Your governance reinstall and check of 2026-12-16T01:18Z is recorded and no longer listed as pending. The restart commands now push neither coordination repository during the hold, `tests/validate-agent.sh` requires the hold-marker line in this file, and the archive README names its former paths. No owner session, component write, or push occurred. The unledgered workbook rows `PMQ-161` through `PMQ-166` still wait for triage. |
+| Coordination repositories | The parent is private and normally pushed each turn. Both pushes stay held by your `keep local` choice (`PMD-20261215-001`, `PMD-20261216-001`): the parent must not record a PM commit unavailable from the public remote. Neither is pushed while the hold lasts; at inspection both were ahead of their last-fetched remotes from the 160th turn on. |
 | Open requests | 6. None needs you. |
-| Beryllium | Clean at `a6bf3cb` on `beryllium/mvp-s3d-plan`, with an active session observed. The Project Manager starts nothing there and writes nothing. |
+| Beryllium | Clean at `dd0cfed` on `beryllium/mvp-s3d-plan` at 2026-12-16T21:09:50Z; you report its session open. Its handoff still reports `PMR-156` done; the request stays open until the session closes and the return is independently verified. The Project Manager starts nothing there and writes nothing. |
 | Assurance wording | Beryllium is accepted through R7. R8-H0 is a committed candidate and is not accepted. H1-H4 are not authorized. K3 hardware is `NOT RUN`. Helium is a review-and-test proof of concept, not formally verified or hardware validated. Beryllium's own records describe its later stages; Project Manager records do not adopt them. |
 
 ### One recommended next action
 
 The next Project Manager turn should ledger-triage the six unledgered
-analysis-workbook queue rows (`PMQ-161` through `PMQ-166`). This retirement
-turn did not change those unrelated rows. Nothing is due from you. In
-Beryllium, `PMR-156` remains waiting until the capability trigger is reviewed;
-the generated tasking views are stale after this turn's SOT edits and must be
-regenerated and checked after the Project Manager commit.
+analysis-workbook rows (`PMQ-161` through `PMQ-166`). Nothing is due from
+you.
 
 ### Minimal restart commands
 
@@ -101,10 +91,11 @@ Then, under `PMD-20261127-001`: verify any owner return, run
 `bash ./scripts/owner-auto.sh run <component> <PMR-NNN>` for requests that
 are ready, back up private results with
 `bash ./scripts/owner-auto.sh push <component>` where the component's own
-rules allow it (`PMD-20261127-002`), and commit. Push the private parent
-under the standing direction; do not push the public Project Manager
-repository while the local CHERI-notes archive is present
-(`PMD-20261215-001`).
+rules allow it (`PMD-20261127-002`), and commit. While the
+`PMD-20261215-001` hold is active, push neither coordination repository:
+the private parent must not point at a Project Manager commit unavailable
+from the public remote. The responsible human chose to keep the hold on
+2026-12-16 (`PMD-20261216-001`).
 
 ## Pending coordination
 
@@ -115,7 +106,7 @@ blockers, by what they wait on:
 | --- | --- |
 | Project Manager ledger-first queue triage; `pull-queues.sh check` currently fails because these rows are unledgered | Analysis-workbook `PMQ-161` through `PMQ-166` |
 | The cap-talk archive owners' reply to you | `PMR-052` (OS-security), then `PMR-053` (XRV), then `PMR-054` (workbook). Tell the Project Manager when they reply. |
-| Beryllium's own sessions | `PMR-156` (P4): if the capability and type-enforcement trigger is reviewed, consider the workbook's capability-verification checklist (`CRQ-006`). |
+| Beryllium session closure and return verification | `PMR-156` (P4): the component handoff reports done; the request remains open pending independent verification. |
 | Parked ideas (`schedule rvv`, `schedule oss alignment`) | `PMR-125` (an RVV investigation), `PMR-076` (an OSS-alignment skill) |
 
 ## Components
@@ -125,9 +116,9 @@ Observed state is in `../COMPONENTS.md`; rules and commands for each are in
 
 | Component | Remote | Now |
 | --- | --- | --- |
-| `project-manager` | public | This repository. Push held while the local CHERI-notes archive remains unpushed (`PMD-20261215-001`). |
+| `project-manager` | public | This repository. Push held: you chose to keep the CHERI-notes archive local (`PMD-20261215-001`, `PMD-20261216-001`). |
 | parent workspace | private | Normally pushed each turn; held with the Project Manager commit until `publish retirement`, to avoid pointing at an unavailable public PM revision. `beryllium-cheri/` is unregistered and ignored. |
-| `beryllium-hypervisor` | private | Clean at `a6bf3cb`; an active session is observed. Nothing is started or written there by the Project Manager. |
+| `beryllium-hypervisor` | private | Clean at `dd0cfed`; you report its session open. Nothing is started or written there by the Project Manager. |
 | `helium-te-poc` | private review line; its `public` remote is never pushed by the Project Manager | Level with its private remote. Its handoff now admits the Project Manager's backup of `for-review`, on your `always back up both`. |
 | `analysis-workbook` | private; its `public` remote is push-disabled | Clean on `main` at `9d3b6df`, level with its last-fetched remote. |
 | `threat-modeler` | public | Level with its remote. The model run stays paused. |
@@ -146,7 +137,8 @@ Observed state is in `../COMPONENTS.md`; rules and commands for each are in
   is active; private component backups remain limited to registered
   components and component rules (`PMD-20261127-002`). CHERI-RISC-V notes
   is retired from sessions and backups. Both coordination pushes remain
-  held until `publish retirement` (`PMD-20261215-001`).
+  held until `publish retirement` (`PMD-20261215-001`); you chose to keep
+  them so on 2026-12-16 (`PMD-20261216-001`).
   Communications and Helium changed their own push rules on your
   `always back up both` (`PMD-20261127-004`), so they are backed up like
   the others. Say `stop automation` to end it, or `stop private backups`
@@ -167,11 +159,12 @@ Observed state is in `../COMPONENTS.md`; rules and commands for each are in
   `modifiedArgs`, so another model runs only when the launch names it; it
   denies a model the record does not name, any effort or context tier
   other than the model's maximum, and in-scope `run_dynamic_workflow`. You
-  reinstalled it on `l1` at 2026-12-01T21:58Z with no other session running, and its `check` passed.
-  That install predates this turn's removal of the notes symlink, so the
-  installed hook may still cover the retired path. Reinstall and check only
-  while governed sessions are idle (`PMD-20260930-003`); until then use
-  explicit `claude-opus-5.5` / `max` / `long_context`.
+  last reinstalled and checked it on `l1` at 2026-12-16T01:18Z, after the
+  notes symlink was removed, and reported it done; the installed
+  configuration no longer names the retired path (`PMD-20261216-001`). The
+  open Beryllium session keeps whatever configuration it loaded at start
+  until it restarts. Reinstall and check only while governed sessions are
+  idle (`PMD-20260930-003`).
 - **Publication gate:** every public push passes
   `scripts/publication-gate.py` (`PMD-20261108-001`); it is installed on
   `l1`, and its setup check last passed on 2026-11-16. A non-public model

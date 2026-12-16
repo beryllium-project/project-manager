@@ -5,7 +5,8 @@
 - **Status:** recorded
 - **Supersedes:** `PMD-20260922-002` (CHERI-notes active mapping only) and
   `PMD-20260914-003` (CHERI-RISC-V notes registration only)
-- **Superseded by:** None
+- **Superseded by:** `PMD-20261216-001` in part (disposition 7 and the
+  `reinstall governance` follow-up: the reinstall is done; the hold is kept)
 
 ## Scope
 

@@ -7,22 +7,19 @@ recorded in `../COMPONENTS.md`
 
 The Project Manager does the routine work itself (`PMD-20261127-001`): it
 starts owner sessions, checks their results, backs up private repositories
-where their own rules allow it, and pushes the two coordination
-repositories. This file lists only what needs you. The step lists it
-replaced are frozen in `records/archive/OWNER-RUNBOOK-through-turn-154.md`.
+where their own rules allow it, and normally pushes the two coordination
+repositories; both are held now (see "Retirement hold"). This file lists
+only what needs you. The step lists it replaced are frozen in
+`records/archive/OWNER-RUNBOOK-through-turn-154.md`.
 
 ## Decisions waiting for you
 
 When a decision waits, say its phrase to the Project Manager. It then does
 the work, including any push you confirmed, so you copy no command.
 
-The safe defaults below apply unless you choose otherwise:
+None is due. Each of these is optional, with no deadline; the safe default
+already applies:
 
-- `publish retirement` allows the Project Manager to publish the CHERI-notes
-  retirement commit and archive paths; the private parent push follows only
-  after that public commit is available. Default: keep both coordination
-  pushes on this workstation so the parent does not point to an unavailable
-  public Project Manager commit.
 - `sop everywhere` raises one request for each of the six repositories
   without one (threat-modeler, analysis-workbook, Helium,
   formal-verification, OS-security, and XRV), so that
@@ -52,17 +49,14 @@ The safe defaults below apply unless you choose otherwise:
   directory at the workspace root a managed component. Default: it stays
   ignored and untouched.
 
-## Workstation maintenance (human-run)
+## Retirement hold
 
-The user-level governance hook predates removal of the CHERI-notes symlink
-and may still cover that retired path. Only the responsible human may
-reinstall and check it, and only while governed sessions are idle
-(`PMD-20260930-003`):
-
-`bash ./project-manager/scripts/beryllium-governance.sh install && bash ./project-manager/scripts/beryllium-governance.sh check`
-
-Default: leave the installed hook unchanged until it is safe to reinstall;
-use explicit `claude-opus-5.5` / `max` / `long_context` in the meantime.
+You chose `keep local` for the CHERI-notes retirement on 2026-12-16
+(`PMD-20261216-001`), so neither coordination repository is pushed while
+the hold lasts. Nothing waits on you. You can still say `publish retirement`
+at any time: the Project Manager then publishes the retirement commit and
+archive paths, and pushes the private parent only after that public commit
+is available.
 
 ## To stop or narrow the automation
 

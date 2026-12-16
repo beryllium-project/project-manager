@@ -383,8 +383,9 @@ above. The hidden-owner path stays available and is not required.
    record its new HEAD in the `project-manager/` row
    of `../COMPONENTS.md`, then commit the parent, each with the Copilot
    co-author trailer. Push both under the standing automation, this
-   repository only after the gate's check passes; make no other push without
-   confirmation.
+   repository only after the gate's check passes; while the
+   `PMD-20261215-001` hold is active, push neither and say why. Make no
+   other push without confirmation.
 10. Report briefly, as "Reporting to the human" below says.
 
 ## Wording discipline
