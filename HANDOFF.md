@@ -22,7 +22,9 @@ Nothing is due. Each of these is optional, with no deadline, and its safe
 default already applies:
 
 - Reinstall and check the governance hook while governed sessions are
-  idle; see `outbox/OWNER-RUNBOOK.md`. Until then every task launch names
+  idle; see `outbox/OWNER-RUNBOOK.md`. The Beryllium session has closed,
+  so once this Project Manager session is idle none is known open. Until
+  you reinstall and `check` passes, every task launch names
   `claude-opus-5.5` / `max` / `long_context` explicitly, so neither
   `gpt-6.3-astra` nor any other listed alternative runs, and reviews stay
   on that model. Default: leave the current hook in place.
@@ -31,6 +33,14 @@ default already applies:
   agents may not run Git, so only you can commit or discard it; see
   `outbox/OWNER-RUNBOOK.md`. Default: `PMR-180` waits, and no session
   starts there.
+- `publish provenance-review` pushes provenance-review's `main`
+  (`9244460..27ebb98`: the `PMR-181` model-list change and its return) to
+  its public `origin`, after the gate's `check` passes. Default: it stays
+  local.
+- `osr finding to beryllium` raises one request for a Beryllium session you
+  run to weigh, in its own K3 boot-chain notes, OS-security's private
+  `PMR-183` characterization (`ae0804d`). Default: it stays in
+  OS-security only.
 - `sop everywhere` raises one request for each of the six repositories
   without one (threat-modeler, analysis-workbook, Helium,
   formal-verification, OS-security, and XRV), so that
@@ -65,10 +75,10 @@ default already applies:
 
 | Area | State |
 | --- | --- |
-| This turn (164, on `l1`) | On your `align model lists` and `route osr observation` (2026-12-18), the Project Manager raised `PMR-180`..`PMR-182`, one for each repository whose own instructions and tests copy the model list, and `PMR-183` for OS-security. It starts unattended owner sessions for `PMR-181`, `PMR-182`, and `PMR-183`; `PMR-180` waits for you, as "Needs you" says. |
+| This turn (164, on `l1`) | On your `align model lists` and `route osr observation` (2026-12-18), the Project Manager raised `PMR-180`..`PMR-183` and ran three unattended owner sessions. Communications (`PMR-182`) and provenance-review (`PMR-181`) now admit `gpt-6.3-astra` in their own instructions and tests; communications is backed up (`7a405d9..2f2bd9f`), with your staged FOSDEM file still staged; provenance-review (`27ebb98`) waits for your word to publish. OS-security (`PMR-183`) characterized the observation in its private return (`ae0804d`, backed up): no disclosure question arises. `PMR-180` (security-reviewer) waits for you. On your word that the Beryllium session had closed, the Project Manager verified its `PMR-156` return and closed it, and raised `PMR-184` for the workbook to record that report. |
 | Coordination repositories | The Project Manager pushes both at the end of each turn: this repository (public, only after the gate check passes) and the parent (private). |
-| Open requests | 10. One waits for you (`PMR-180`). |
-| Beryllium | Dirty at `141c31d` on `beryllium/mvp-s3d-plan` at 2026-12-18T19:57:22Z, with an open session observed. Its handoff still reports `PMR-156` done; the request stays open until the session closes and the return is independently verified. The Project Manager starts nothing there and writes nothing. |
+| Open requests | 7. One waits for you (`PMR-180`). |
+| Beryllium | Clean at `877733e` on `beryllium/mvp-s3d-plan` at 2026-12-18T20:34:15Z, with its records branch level with the private `origin`. You reported its session closed (2026-12-18), and none was observed. No Beryllium request is open. The Project Manager starts nothing there and writes nothing. |
 | Assurance wording | Beryllium is accepted through R7. R8-H0 is a committed candidate and is not accepted. H1-H4 are not authorized. K3 hardware is `NOT RUN`. Helium is a review-and-test proof of concept, not formally verified or hardware validated. Beryllium's own records describe its later stages; Project Manager records do not adopt them. |
 
 ### One recommended next action
@@ -107,10 +117,9 @@ blockers, by what they wait on:
 | Waiting on | Requests |
 | --- | --- |
 | You: the earlier uncommitted change in security-reviewer's `HANDOFF.md` | `PMR-180` (P3): the `gpt-6.3-astra` model-list alignment there. |
-| Owner sessions started this turn, then Project Manager verification | `PMR-181` (provenance-review), `PMR-182` (communications), and `PMR-183` (OS-security), each P3. |
+| Analysis-workbook owner session, then Project Manager verification | `PMR-184` (P3): record Beryllium's completed-use report for `CRQ-006` and mirror that row to `completed`. |
 | Project Manager card and roster refresh (found by the 162nd turn's audit) | `AGENT-ROSTER.md` and `components/analysis-workbook.md` omit the workbook's skills `journal-venue-scan`, `full-text-paper-review`, and `inaccessible-resource-retrieval` and its generated `SECURITY-TOPICS.md` and `INACCESSIBLE-RESOURCES.md`; `components/formal-verification-research.md` names a `sources/bibliography.md` section, "Routed pointers awaiting owner triage", that the component's working tree lacks (its committed state is unknown). |
 | The cap-talk archive owners' reply to you | `PMR-052` (OS-security), then `PMR-053` (XRV), then `PMR-054` (workbook). Tell the Project Manager when they reply. |
-| Beryllium session closure and return verification | `PMR-156` (P4): the component handoff reports done; the request remains open pending independent verification. |
 | Parked ideas (`schedule rvv`, `schedule oss alignment`) | `PMR-125` (an RVV investigation), `PMR-076` (an OSS-alignment skill) |
 
 ## Components
@@ -122,16 +131,16 @@ Observed state is in `../COMPONENTS.md`; rules and commands for each are in
 | --- | --- | --- |
 | `project-manager` | public | This repository. Pushed each turn after the gate check. |
 | parent workspace | private | Pushed each turn. `beryllium-cheri/` is unregistered and ignored. |
-| `beryllium-hypervisor` | private | Clean at `e78528d`; an open session is observed. Nothing is started or written there by the Project Manager. |
+| `beryllium-hypervisor` | private | Clean at `877733e`; you reported its session closed on 2026-12-18. Nothing is started or written there by the Project Manager. |
 | `helium-te-poc` | private review line; its `public` remote is never pushed by the Project Manager | Level with its private remote. Its handoff now admits the Project Manager's backup of `for-review`, on your `always back up both`. |
-| `analysis-workbook` | private; its `public` remote is push-disabled | Clean on `main` at `589dcc5`, level with its private remote after this turn's carried queue-status commit for `PMR-179`. |
+| `analysis-workbook` | private; its `public` remote is push-disabled | Clean on `main` at `589dcc5`, level with its private remote. |
 | `threat-modeler` | public | Level with its remote. The model run stays paused. |
-| `provenance-review` | public | Level with its remote at `9244460`: its model text follows the SOP, published on your `publish sop`. |
-| `security-reviewer` | public | Dirty at `b4497e5`; the Project Manager has not inspected or touched the worktree changes. |
-| `communications` | private | Dirty at `7a405d9`; the Project Manager has not inspected or touched the worktree changes. Every submission, pull request, and email stays yours. |
+| `provenance-review` | public | Clean `main` at `27ebb98`, 2 ahead of its public remote with the `PMR-181` model-list change and return; the push waits for your word (`publish provenance-review`). |
+| `security-reviewer` | public | Dirty at `b4497e5`: an uncommitted change to `HANDOFF.md` that predates `PMR-180`; the Project Manager has not touched it. Its agents may not run Git, so its commits are yours. |
+| `communications` | private | `main` at `2f2bd9f`, level with its private remote after the `PMR-182` backup; your staged `talks/fosdem-2027/submitted.txt` is still staged and uncommitted, untouched. Every submission, pull request, and email stays yours. |
 | `cheri-hypervisor-research` (XRV) | private | Level with its remote. Publication stays blocked on your disclosure decision. |
 | `formal-verification-research` | private | Dirty `main` at `501467d`; the Project Manager did not inspect or touch the worktree changes. |
-| `osr-claude` (OS-security) | private | `main` at `c4c19b1`, level with its private remote after the `PMR-179` backup; its only uncommitted entries are two untracked items that predate the session, which neither the session nor the Project Manager opened. Restricted sources were not accessed. The cap-talk request waits for the archive owners. |
+| `osr-claude` (OS-security) | private | `main` at `ae0804d`, level with its private remote after the `PMR-183` backup; its only uncommitted entries are two untracked items that predate this turn's sessions, unopened. Restricted sources were not accessed. The cap-talk request waits for the archive owners. |
 
 ## Standing rules
 

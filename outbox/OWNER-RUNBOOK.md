@@ -42,6 +42,14 @@ the work, including any push you confirmed, so you copy no command.
 None is due. Each of these is optional, with no deadline; the safe default
 already applies:
 
+- `publish provenance-review` pushes provenance-review's `main`
+  (`9244460..27ebb98`: the `PMR-181` model-list change and its return) to
+  its public `origin`, after the gate's `check` passes. Default: it stays
+  local.
+- `osr finding to beryllium` raises one request for a Beryllium session you
+  run to weigh, in its own K3 boot-chain notes, OS-security's private
+  `PMR-183` characterization (`ae0804d`). Default: it stays in
+  OS-security only.
 - `sop everywhere` raises one request for each of the six repositories
   without one (threat-modeler, analysis-workbook, Helium,
   formal-verification, OS-security, and XRV), so that
