@@ -1,7 +1,7 @@
 # Owner runbook: what only you can do
 
 **Maintained by:** `project-manager`
-**Last refreshed:** 2026-12-16
+**Last refreshed:** 2026-12-18
 **Workspace root:** parent of `project-manager/`; exact current root is
 recorded in `../COMPONENTS.md`
 
@@ -11,6 +11,17 @@ where their own rules allow it, and pushes the two coordination
 repositories. This file lists only what needs you. The step lists it
 replaced are frozen in `records/archive/OWNER-RUNBOOK-through-turn-154.md`.
 
+## Reinstall the governance hook
+
+The installed hook predates the `gpt-6.3-astra` addition, so `check` is
+expected to print `FAIL governance hook SHA-256 drift detected`; its
+`hook configuration` line should still pass. Until `check` passes, every
+task launch names `claude-opus-5.5` / `max` / `long_context` explicitly,
+so no other listed model runs and reviews stay on that model. When all
+governed sessions are idle, run from the workspace root:
+`bash ./project-manager/scripts/beryllium-governance.sh install && bash ./project-manager/scripts/beryllium-governance.sh check`.
+Default: keep the current hook.
+
 ## Decisions waiting for you
 
 When a decision waits, say its phrase to the Project Manager. It then does
@@ -19,6 +30,11 @@ the work, including any push you confirmed, so you copy no command.
 None is due. Each of these is optional, with no deadline; the safe default
 already applies:
 
+- `align model lists` raises one request each for security-reviewer,
+  provenance-review, and communications to add `gpt-6.3-astra` to the
+  model lists in their own instructions and tests (`PMD-20261201-001`).
+  Default: they keep the ten earlier models, so their own rules do not
+  admit the new one.
 - `sop everywhere` raises one request for each of the six repositories
   without one (threat-modeler, analysis-workbook, Helium,
   formal-verification, OS-security, and XRV), so that

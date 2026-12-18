@@ -1,6 +1,6 @@
 # Beryllium Project Manager handoff
 
-**Last updated:** 2026-12-16 (UTC)
+**Last updated:** 2026-12-18 (UTC)
 
 This file holds the current state only. The handoff as it stood through the
 154th turn is frozen in `records/archive/HANDOFF-through-turn-154.md`, and
@@ -18,9 +18,18 @@ is unanswered.
 
 ### Needs you
 
-Nothing. Each of these is optional, with no deadline, and its safe default
-already applies:
+Nothing is due. Each of these is optional, with no deadline, and its safe
+default already applies:
 
+- Reinstall and check the governance hook while governed sessions are
+  idle; see `outbox/OWNER-RUNBOOK.md`. Until then every task launch names
+  `claude-opus-5.5` / `max` / `long_context` explicitly, so neither
+  `gpt-6.3-astra` nor any other listed alternative runs, and reviews stay
+  on that model. Default: leave the current hook in place.
+- `align model lists` raises one request each for security-reviewer,
+  provenance-review, and communications to add `gpt-6.3-astra` to the
+  model lists in their own instructions and tests. Default: they keep
+  the ten earlier models, so their own rules do not admit the new one.
 - `sop everywhere` raises one request for each of the six repositories
   without one (threat-modeler, analysis-workbook, Helium,
   formal-verification, OS-security, and XRV), so that
@@ -55,17 +64,17 @@ already applies:
 
 | Area | State |
 | --- | --- |
-| This turn (162, on `l1`) | You said `publish retirement` (2026-12-16T23:13Z), ending the CHERI-notes coordination push hold (`PMD-20261216-002`). The Project Manager removed the hold from its records and instructions and the hold-marker check from `tests/validate-agent.sh`, and wrote the push order into its procedure: the parent is pushed only after this repository's push succeeds. It pushes this repository to its public `origin` only after the gate's `check` passes, which publishes the retirement commit `d715f3d` and its archive, and then the private parent. No owner session or component write occurred. The unledgered workbook rows `PMQ-161` through `PMQ-166` still wait for triage. |
+| This turn (163, on `l1`) | You added `gpt-6.3-astra` at `max` / `long_context` to the model SOP (`PMD-20261201-001`). The repository hook source and its tests now include it; the installed hook is unchanged until you reinstall it. The edits were made by `gpt-6.2-sol` at medium effort under the CLI's `auto` mode, and then reviewed on `claude-opus-5.5`, as the record's provenance states. The six workbook RPMI pointers (`PMQ-161`..`PMQ-166`) are ledgered as `PML-0162`..`PML-0167` and routed to OS-security as `PMR-179`, for an unattended owner session. |
 | Coordination repositories | The Project Manager pushes both at the end of each turn: this repository (public, only after the gate check passes) and the parent (private). |
-| Open requests | 6. None needs you. |
-| Beryllium | Clean at `dd0cfed` on `beryllium/mvp-s3d-plan` at 2026-12-16T23:14:49Z, with an open session observed. Its handoff still reports `PMR-156` done; the request stays open until the session closes and the return is independently verified. The Project Manager starts nothing there and writes nothing. |
+| Open requests | 7. None needs you. |
+| Beryllium | Clean at `0abb4c9` on `beryllium/mvp-s3d-plan` at 2026-12-18T08:58:48Z, with an open session observed; its HEAD moved twice this turn. Its handoff still reports `PMR-156` done; the request stays open until the session closes and the return is independently verified. The Project Manager starts nothing there and writes nothing. |
 | Assurance wording | Beryllium is accepted through R7. R8-H0 is a committed candidate and is not accepted. H1-H4 are not authorized. K3 hardware is `NOT RUN`. Helium is a review-and-test proof of concept, not formally verified or hardware validated. Beryllium's own records describe its later stages; Project Manager records do not adopt them. |
 
 ### One recommended next action
 
-The next Project Manager turn should ledger-triage the six unledgered
-analysis-workbook rows (`PMQ-161` through `PMQ-166`). Nothing is due from
-you.
+The Project Manager verifies the OS-security owner session's return for
+`PMR-179`, backs it up, and mirrors the outcome into the ledger and the
+workbook queue. Nothing is due from you.
 
 ### Minimal restart commands
 
@@ -96,7 +105,7 @@ blockers, by what they wait on:
 
 | Waiting on | Requests |
 | --- | --- |
-| Project Manager ledger-first queue triage; `pull-queues.sh check` currently fails because these rows are unledgered | Analysis-workbook `PMQ-161` through `PMQ-166` |
+| OS-security owner session and return verification | `PMR-179` (P3): six RPMI pointers, ledger `PML-0162`..`PML-0167`; the workbook queue rows stay `new` until the owner's outcome is mirrored. |
 | Project Manager card and roster refresh (found by the 162nd turn's audit) | `AGENT-ROSTER.md` and `components/analysis-workbook.md` omit the workbook's skills `journal-venue-scan`, `full-text-paper-review`, and `inaccessible-resource-retrieval` and its generated `SECURITY-TOPICS.md` and `INACCESSIBLE-RESOURCES.md`; `components/formal-verification-research.md` names a `sources/bibliography.md` section, "Routed pointers awaiting owner triage", that the component's working tree lacks (its committed state is unknown). |
 | The cap-talk archive owners' reply to you | `PMR-052` (OS-security), then `PMR-053` (XRV), then `PMR-054` (workbook). Tell the Project Manager when they reply. |
 | Beryllium session closure and return verification | `PMR-156` (P4): the component handoff reports done; the request remains open pending independent verification. |
@@ -111,7 +120,7 @@ Observed state is in `../COMPONENTS.md`; rules and commands for each are in
 | --- | --- | --- |
 | `project-manager` | public | This repository. Pushed each turn after the gate check. |
 | parent workspace | private | Pushed each turn. `beryllium-cheri/` is unregistered and ignored. |
-| `beryllium-hypervisor` | private | Clean at `dd0cfed`; an open session is observed. Nothing is started or written there by the Project Manager. |
+| `beryllium-hypervisor` | private | Clean at `0abb4c9`; an open session is observed. Nothing is started or written there by the Project Manager. |
 | `helium-te-poc` | private review line; its `public` remote is never pushed by the Project Manager | Level with its private remote. Its handoff now admits the Project Manager's backup of `for-review`, on your `always back up both`. |
 | `analysis-workbook` | private; its `public` remote is push-disabled | Clean on `main` at `9d3b6df`, level with its last-fetched remote. |
 | `threat-modeler` | public | Level with its remote. The model run stays paused. |
@@ -152,9 +161,14 @@ Observed state is in `../COMPONENTS.md`; rules and commands for each are in
   last reinstalled and checked it on `l1` at 2026-12-16T01:18Z, after the
   notes symlink was removed, and reported it done; the installed
   configuration no longer names the retired path (`PMD-20261216-001`). The
-  open Beryllium session keeps whatever configuration it loaded at start
-  until it restarts. Reinstall and check only while governed sessions are
-  idle (`PMD-20260930-003`).
+  repository hook has changed since that install, so `check` is expected
+  to print `FAIL governance hook SHA-256 drift detected` until reinstall;
+  its `hook configuration` line should still pass. Until `check` passes,
+  every launch names `claude-opus-5.5` / `max` / `long_context`
+  explicitly, review rounds included (`PMD-20261201-001` disposition 7).
+  Running sessions keep their original matcher and environment but can
+  execute a replaced hook script on the next matching call. Reinstall
+  and check only while governed sessions are idle (`PMD-20260930-003`).
 - **Publication gate:** every public push passes
   `scripts/publication-gate.py` (`PMD-20261108-001`); it is installed on
   `l1`, and its setup check last passed on 2026-11-16. A non-public model

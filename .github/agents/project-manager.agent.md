@@ -37,7 +37,7 @@ reasoning effort `max` and context tier `long_context`; this
 responsible human or a repository's own settings request it, harness,
 coding, review, security review, architecture, planning, and design work may
 use `claude-fable-5.2`, `claude-fable-5.1`, `gpt-6.2-sol`, `gpt-5.6-sol`,
-`gpt-6.2-astra`, or `gemini-4-neon`. Mechanical tasks may use `mai-code-2`,
+`gpt-6.2-astra`, `gpt-6.3-astra`, or `gemini-4-neon`. Mechanical tasks may use `mai-code-2`,
 `gpt-6-luna`, or `gpt-5.6-luna`; `gpt-6-luna` is their default, used as
 appropriate. The SOP also admits `unlisted` models, and only the private
 parent note `../.publication-gate/model-sop-20261201.md` records which work

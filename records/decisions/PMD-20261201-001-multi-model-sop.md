@@ -2,6 +2,7 @@
 
 - **Record ID:** `PMD-20261201-001`
 - **Created:** 2026-12-01
+- **Model addition:** 2026-12-18
 - **Status:** recorded
 - **Supersedes:** `PMD-20261006-001` in part: its one-model rule (every
   orchestrator, agent, sub-agent, and task on `claude-opus-5.5` only), its
@@ -63,6 +64,12 @@ Copilot session had closed; `threat-modeler` clean `main` at `4217c7f`;
 - The Copilot CLI 1.0.118-3 model catalogue offered to this session's task
   tool on 2026-12-01: the maximum reasoning effort and context tier of each
   named model (disposition 3).
+- The responsible human's direction at about 2026-12-18T08:00Z, exactly:
+  `"add gpt-6.3-astra (max effort, long context) to PMD-20261201-001's
+  model table"`. The Copilot CLI 1.0.129-5 catalogue offered to this
+  session's task tool on 2026-12-18 lists `max` / `long_context` for
+  `gpt-6.3-astra` and the same maxima as disposition 3 for the ten
+  earlier models.
 - `PMD-20261006-001`: the one-model, low-overhead SOP superseded in part.
 - `PMD-20261108-001` and `PMD-20261126-001`: a non-public model is
   `unlisted` in public text, with nothing else said about it.
@@ -108,9 +115,9 @@ Copilot session had closed; `threat-modeler` clean `main` at `4217c7f`;
    settings, changed only by its owner), request it, harness, coding,
    review, security review, architecture, planning, and design work may
    use `claude-fable-5.2`, `claude-fable-5.1`, `gpt-6.2-sol`,
-   `gpt-5.6-sol`, `gpt-6.2-astra`, or `gemini-4-neon`. Mechanical tasks
-   (bounded, low-judgment work whose result is checked by inspection or a
-   test, such as exact recorded edits, renames, formatting, searches, or
+   `gpt-5.6-sol`, `gpt-6.2-astra`, `gpt-6.3-astra`, or `gemini-4-neon`.
+   Mechanical tasks (bounded, low-judgment work whose result is checked by
+   inspection or a test, such as exact recorded edits, renames, formatting, searches, or
    running a fixed command and reporting its output) may use `mai-code-2`,
    `gpt-6-luna`, or `gpt-5.6-luna`; `gpt-6-luna` is their default, used as
    appropriate, and the default model may still do them. A mechanical-tier
@@ -124,7 +131,8 @@ Copilot session had closed; `threat-modeler` clean `main` at `4217c7f`;
    statement attaches the maximum to the first list and names no setting
    for the mechanical models, and one rule keeps the hook simple. The
    responsible human may relax it for the mechanical tier. In Copilot CLI
-   1.0.118-3:
+   1.0.118-3, with `gpt-6.3-astra` added on 2026-12-18 from CLI 1.0.129-5,
+   which offers the same maxima for the other models:
 
    | Model | Reasoning effort | Context tier |
    | --- | --- | --- |
@@ -134,6 +142,7 @@ Copilot session had closed; `threat-modeler` clean `main` at `4217c7f`;
    | `gpt-6.2-sol` | `max` | `long_context` |
    | `gpt-5.6-sol` | `max` | `long_context` |
    | `gpt-6.2-astra` | `max` | `long_context` |
+   | `gpt-6.3-astra` | `max` | `long_context` |
    | `gemini-4-neon` | `xhigh` | `long_context` |
    | `mai-code-2` | `max` | `default` |
    | `gpt-6-luna` | `max` | `long_context` |
@@ -164,7 +173,7 @@ Copilot session had closed; `threat-modeler` clean `main` at `4217c7f`;
    review uses another agent type with an explicit model until the
    responsible human changes that setting.
 6. **Hook and installer.** The hook admits a model only when this record
-   names it. Its table holds the ten models of disposition 3 with their
+   names it. Its table holds the models of disposition 3 with their
    maxima; `unlisted` models arrive only through
    `BERYLLIUM_UNLISTED_MODELS`, which the human-run installer renders from
    the private `../.publication-gate/unlisted-models.json` (an absent file
@@ -186,26 +195,31 @@ Copilot session had closed; `threat-modeler` clean `main` at `4217c7f`;
    launch uses another model only when the launch itself names it; a model
    chosen only by an agent profile or a `/subagents` preference is
    replaced.
-7. **Reinstall.** The hook installed on this workstation enforces
-   `PMD-20261006-001` until the responsible human reinstalls it while
-   governed sessions are idle (`PMD-20260930-003`). Until then it denies
-   every in-scope task launch that names another model, and work passes
-   `claude-opus-5.5` / `max` / `long_context` explicitly, review rounds
-   included; such a review round follows this transition, says so where it
-   is recorded, and is not a substitution under disposition 4. A session
+7. **Original reinstall transition (2026-12-01).** At adoption, the
+   installed hook enforced `PMD-20261006-001` until the responsible human
+   reinstalled it while governed sessions were idle (`PMD-20260930-003`).
+   During that transition it denied every in-scope task launch naming
+   another model, so work used `claude-opus-5.5` / `max` / `long_context`
+   explicitly, review rounds included. A session
    already open at reinstall keeps its originally loaded environment, so
    at its next matched call the replaced script admits the named models
    but no `unlisted` model until that session restarts. Beryllium's own
-   session rule edits the installed hook's required model for each review
-   launch
-   and restores it against the old hook's SHA-256
+   session rule then edited the installed hook's required model for each
+   review launch and restored it against the old hook's SHA-256
    (`component://beryllium-hypervisor/.github/copilot-instructions.md` at
-   `402bac5`, `Session SOP (2026-10-28, ...)`). The recommended order is
-   therefore: reinstall after the open Beryllium session closes, while no
-   other governed session works; begin the next Beryllium session with
-   `check Project Manager tasking`, so that `PMR-177` retires that
-   per-launch edit before any review launch; and if a review launch may
-   have edited the hook first, rerun `check` and reinstall if it fails.
+   `402bac5`, `Session SOP (2026-10-28, ...)`), until `PMR-177` retired
+   it. The recommended order was therefore: reinstall after the open
+   Beryllium session closed, while no other governed session worked;
+   begin the next Beryllium session with `check Project Manager tasking`,
+   so that `PMR-177` would retire that per-launch edit before any review
+   launch; and if a review launch might have edited the hook first, rerun
+   `check` and reinstall if it failed. The same rule holds after the
+   2026-12-18 hook-source change: until the responsible human reinstalls
+   the hook and `check` passes, every in-scope launch names
+   `claude-opus-5.5` / `max` / `long_context` explicitly, as the standing
+   instructions require, so no listed alternative and no different-family
+   review runs. A review round in that window says so where it is
+   recorded and is not a substitution under disposition 4.
 8. **Component routing.** `PMR-174` (security-reviewer), `PMR-175`
    (provenance-review), `PMR-176` (communications), and `PMR-177`
    (beryllium-hypervisor) ask each owner to replace its one-model text
@@ -238,17 +252,38 @@ proof of concept and is not formally verified or hardware validated.
 
 ## Follow-up
 
-- After the open Beryllium session closes, and while no other governed
-  session works, the responsible human reinstalls the hook from the
-  workspace root recorded in `../COMPONENTS.md`:
+- To enable the 2026-12-18 addition, and to end the default-only window
+  of disposition 7, the responsible human reinstalls and checks the hook
+  while governed sessions are idle, from the workspace root recorded in
+  `../COMPONENTS.md`:
   `bash ./project-manager/scripts/beryllium-governance.sh install && bash ./project-manager/scripts/beryllium-governance.sh check`.
-  The next Beryllium session begins with `check Project Manager tasking`
-  (disposition 7).
-- Owner returns for `PMR-174`..`PMR-177` are verified through each
-  component handoff under `PMD-20260914-002`.
+- security-reviewer, provenance-review, and communications copied the
+  allowed-model list into their own instructions and tests under
+  `PMR-174`..`PMR-176` and still name only the ten earlier models, so
+  their own rules do not yet admit `gpt-6.3-astra`. The Project Manager
+  raises a request for each only on the responsible human's word
+  (`align model lists`) and edits none of them.
+- The original owner requests `PMR-174`..`PMR-177` are closed.
 
 ## Provenance
 
+- On 2026-12-18 the main session ran in the CLI's `auto` mode, which chose
+  `gpt-6.2-sol` at reasoning effort `medium`, below disposition 3's
+  maximum; that model made the model-table, hook, test, and instruction
+  edits (Project Manager baseline `59c681e`, parent `62872c1`). Its review
+  round ran through `rubber-duck` on `gpt-6.2-sol` / `max`, the author's
+  own family rather than disposition 5's different-family default, and
+  found no blocking issue. The `pm-auditor` pass on `claude-opus-5.5` /
+  `max` found none either; its stale and minor items were fixed in the
+  handoff, runbook, hook comment, and this record. The session then
+  returned to `claude-opus-5.5` / `max`, which corrected this entry from
+  the session log. Because the first round was same-family, a second
+  round ran through `rubber-duck` on `claude-opus-5.5` / `max` /
+  `long_context`, the different family. It found nothing blocking and
+  five non-blocking items, all fixed here: the default-only window
+  before reinstall (disposition 7), the three component model lists
+  (Follow-up), the exact `check` drift line, Beryllium's retired hook
+  edit, and this entry. No human review of the diff is recorded.
 - Written by the `project-manager` agent on `claude-opus-5.5` from the
   inputs above and the read-only snapshot of
   `scripts/inspect-components.sh`. No component repository or user-level

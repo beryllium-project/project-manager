@@ -152,7 +152,7 @@ if [[ $tool_name == run_dynamic_workflow ]]; then
 fi
 
 # PMD-20261201-001: each model the SOP names, with its maximum reasoning
-# effort and context tier in Copilot CLI 1.0.118-3. claude-opus-5.5 is the
+# effort and context tier from disposition 3. claude-opus-5.5 is the
 # default. Unlisted models arrive only through the installer-rendered
 # BERYLLIUM_UNLISTED_MODELS object of the same shape; a listed entry wins.
 default_model=claude-opus-5.5
@@ -163,6 +163,7 @@ listed_models='{
   "gpt-6.2-sol": {"reasoning_effort": "max", "context_tier": "long_context"},
   "gpt-5.6-sol": {"reasoning_effort": "max", "context_tier": "long_context"},
   "gpt-6.2-astra": {"reasoning_effort": "max", "context_tier": "long_context"},
+  "gpt-6.3-astra": {"reasoning_effort": "max", "context_tier": "long_context"},
   "gemini-4-neon": {"reasoning_effort": "xhigh", "context_tier": "long_context"},
   "mai-code-2": {"reasoning_effort": "max", "context_tier": "default"},
   "gpt-6-luna": {"reasoning_effort": "max", "context_tier": "long_context"},
