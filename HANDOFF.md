@@ -30,6 +30,10 @@ default already applies:
   provenance-review, and communications to add `gpt-6.3-astra` to the
   model lists in their own instructions and tests. Default: they keep
   the ten earlier models, so their own rules do not admit the new one.
+- `route osr observation` asks an OS-security session to examine one
+  incidental, unassessed observation in that repository's private
+  `PMR-179` return (its `HANDOFF.md` at `c4c19b1`). Default: it stays
+  unexamined.
 - `sop everywhere` raises one request for each of the six repositories
   without one (threat-modeler, analysis-workbook, Helium,
   formal-verification, OS-security, and XRV), so that
@@ -64,17 +68,17 @@ default already applies:
 
 | Area | State |
 | --- | --- |
-| This turn (163, on `l1`) | You added `gpt-6.3-astra` at `max` / `long_context` to the model SOP (`PMD-20261201-001`). The repository hook source and its tests now include it; the installed hook is unchanged until you reinstall it. The edits were made by `gpt-6.2-sol` at medium effort under the CLI's `auto` mode, and then reviewed on `claude-opus-5.5`, as the record's provenance states. The six workbook RPMI pointers (`PMQ-161`..`PMQ-166`) are ledgered as `PML-0162`..`PML-0167` and routed to OS-security as `PMR-179`, for an unattended owner session. |
+| This turn (163, on `l1`) | You added `gpt-6.3-astra` at `max` / `long_context` to the model SOP (`PMD-20261201-001`); the hook source and its tests include it, and the installed hook is unchanged until you reinstall it. The edits were made by `gpt-6.2-sol` at medium effort under the CLI's `auto` mode and reviewed on `claude-opus-5.5`, as the record's provenance states. The six workbook RPMI pointers were routed as `PMR-179`; an unattended OS-security session recorded all six (`29bed9f`), and the Project Manager verified and closed the request, backed up OS-security (`f5e24e6..c4c19b1`), and carried the six `accepted` statuses into the workbook queue (`589dcc5`, backed up). |
 | Coordination repositories | The Project Manager pushes both at the end of each turn: this repository (public, only after the gate check passes) and the parent (private). |
-| Open requests | 7. None needs you. |
-| Beryllium | Clean at `0abb4c9` on `beryllium/mvp-s3d-plan` at 2026-12-18T08:58:48Z, with an open session observed; its HEAD moved twice this turn. Its handoff still reports `PMR-156` done; the request stays open until the session closes and the return is independently verified. The Project Manager starts nothing there and writes nothing. |
+| Open requests | 6. None needs you. |
+| Beryllium | Clean at `e78528d` on `beryllium/mvp-s3d-plan` at 2026-12-18T09:19:51Z, with an open session observed; its HEAD moved several times this turn as that session committed. Its handoff still reports `PMR-156` done; the request stays open until the session closes and the return is independently verified. The Project Manager starts nothing there and writes nothing. |
 | Assurance wording | Beryllium is accepted through R7. R8-H0 is a committed candidate and is not accepted. H1-H4 are not authorized. K3 hardware is `NOT RUN`. Helium is a review-and-test proof of concept, not formally verified or hardware validated. Beryllium's own records describe its later stages; Project Manager records do not adopt them. |
 
 ### One recommended next action
 
-The Project Manager verifies the OS-security owner session's return for
-`PMR-179`, backs it up, and mirrors the outcome into the ledger and the
-workbook queue. Nothing is due from you.
+The next Project Manager turn refreshes the workbook card and roster and
+checks the formal-verification card (the pending item below). Nothing is
+due from you.
 
 ### Minimal restart commands
 
@@ -105,7 +109,6 @@ blockers, by what they wait on:
 
 | Waiting on | Requests |
 | --- | --- |
-| OS-security owner session and return verification | `PMR-179` (P3): six RPMI pointers, ledger `PML-0162`..`PML-0167`; the workbook queue rows stay `new` until the owner's outcome is mirrored. |
 | Project Manager card and roster refresh (found by the 162nd turn's audit) | `AGENT-ROSTER.md` and `components/analysis-workbook.md` omit the workbook's skills `journal-venue-scan`, `full-text-paper-review`, and `inaccessible-resource-retrieval` and its generated `SECURITY-TOPICS.md` and `INACCESSIBLE-RESOURCES.md`; `components/formal-verification-research.md` names a `sources/bibliography.md` section, "Routed pointers awaiting owner triage", that the component's working tree lacks (its committed state is unknown). |
 | The cap-talk archive owners' reply to you | `PMR-052` (OS-security), then `PMR-053` (XRV), then `PMR-054` (workbook). Tell the Project Manager when they reply. |
 | Beryllium session closure and return verification | `PMR-156` (P4): the component handoff reports done; the request remains open pending independent verification. |
@@ -120,16 +123,16 @@ Observed state is in `../COMPONENTS.md`; rules and commands for each are in
 | --- | --- | --- |
 | `project-manager` | public | This repository. Pushed each turn after the gate check. |
 | parent workspace | private | Pushed each turn. `beryllium-cheri/` is unregistered and ignored. |
-| `beryllium-hypervisor` | private | Clean at `0abb4c9`; an open session is observed. Nothing is started or written there by the Project Manager. |
+| `beryllium-hypervisor` | private | Clean at `e78528d`; an open session is observed. Nothing is started or written there by the Project Manager. |
 | `helium-te-poc` | private review line; its `public` remote is never pushed by the Project Manager | Level with its private remote. Its handoff now admits the Project Manager's backup of `for-review`, on your `always back up both`. |
-| `analysis-workbook` | private; its `public` remote is push-disabled | Clean on `main` at `9d3b6df`, level with its last-fetched remote. |
+| `analysis-workbook` | private; its `public` remote is push-disabled | Clean on `main` at `589dcc5`, level with its private remote after this turn's carried queue-status commit for `PMR-179`. |
 | `threat-modeler` | public | Level with its remote. The model run stays paused. |
 | `provenance-review` | public | Level with its remote at `9244460`: its model text follows the SOP, published on your `publish sop`. |
 | `security-reviewer` | public | Dirty at `b4497e5`; the Project Manager has not inspected or touched the worktree changes. |
 | `communications` | private | Dirty at `7a405d9`; the Project Manager has not inspected or touched the worktree changes. Every submission, pull request, and email stays yours. |
 | `cheri-hypervisor-research` (XRV) | private | Level with its remote. Publication stays blocked on your disclosure decision. |
 | `formal-verification-research` | private | Dirty `main` at `501467d`; the Project Manager did not inspect or touch the worktree changes. |
-| `osr-claude` (OS-security) | private | Dirty `main` at `f5e24e6`; the Project Manager did not inspect the worktree changes or access restricted sources. The cap-talk request waits for the archive owners. |
+| `osr-claude` (OS-security) | private | `main` at `c4c19b1`, level with its private remote after the `PMR-179` backup; its only uncommitted entries are two untracked items that predate the session, which neither the session nor the Project Manager opened. Restricted sources were not accessed. The cap-talk request waits for the archive owners. |
 
 ## Standing rules
 

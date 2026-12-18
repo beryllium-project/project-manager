@@ -35,6 +35,10 @@ already applies:
   model lists in their own instructions and tests (`PMD-20261201-001`).
   Default: they keep the ten earlier models, so their own rules do not
   admit the new one.
+- `route osr observation` asks an OS-security session to examine one
+  incidental, unassessed observation in that repository's private
+  `PMR-179` return (its `HANDOFF.md` at `c4c19b1`). Default: it stays
+  unexamined.
 - `sop everywhere` raises one request for each of the six repositories
   without one (threat-modeler, analysis-workbook, Helium,
   formal-verification, OS-security, and XRV), so that
