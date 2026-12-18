@@ -263,7 +263,9 @@ proof of concept and is not formally verified or hardware validated.
   their own rules do not yet admit `gpt-6.3-astra`. On the responsible
   human's `align model lists` (2026-12-18) the Project Manager raised
   `PMR-180` (security-reviewer), `PMR-181` (provenance-review), and
-  `PMR-182` (communications); it edits none of them.
+  `PMR-182` (communications); it edits none of them. 2026-12-18 (164th
+  turn): `PMR-181` and `PMR-182` are closed; `PMR-180` waits for the
+  responsible human.
 - The original owner requests `PMR-174`..`PMR-177` are closed.
 
 ## Provenance
