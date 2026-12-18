@@ -21,26 +21,13 @@ is unanswered.
 Nothing is due. Each of these is optional, with no deadline, and its safe
 default already applies:
 
-- Reinstall and check the governance hook while governed sessions are
-  idle; see `outbox/OWNER-RUNBOOK.md`. The Beryllium session has closed,
-  so once this Project Manager session is idle none is known open. Until
-  you reinstall and `check` passes, every task launch names
-  `claude-opus-5.5` / `max` / `long_context` explicitly, so neither
-  `gpt-6.3-astra` nor any other listed alternative runs, and reviews stay
-  on that model. Default: leave the current hook in place.
 - security-reviewer's `HANDOFF.md` holds an uncommitted change that
   predates `PMR-180` (the file says it was last updated 2026-12-14). Its
   agents may not run Git, so only you can commit or discard it; see
   `outbox/OWNER-RUNBOOK.md`. Default: `PMR-180` waits, and no session
   starts there.
-- `publish provenance-review` pushes provenance-review's `main`
-  (`9244460..27ebb98`: the `PMR-181` model-list change and its return) to
-  its public `origin`, after the gate's `check` passes. Default: it stays
-  local.
-- `osr finding to beryllium` raises one request for a Beryllium session you
-  run to weigh, in its own K3 boot-chain notes, OS-security's private
-  `PMR-183` characterization (`ae0804d`). Default: it stays in
-  OS-security only.
+- `PMR-185` waits for a Beryllium session you run; see
+  `outbox/OWNER-RUNBOOK.md`. Default: it waits.
 - `sop everywhere` raises one request for each of the six repositories
   without one (threat-modeler, analysis-workbook, Helium,
   formal-verification, OS-security, and XRV), so that
@@ -75,10 +62,10 @@ default already applies:
 
 | Area | State |
 | --- | --- |
-| This turn (164, on `l1`) | On your `align model lists` and `route osr observation` (2026-12-18), the Project Manager raised `PMR-180`..`PMR-183` and ran three unattended owner sessions. Communications (`PMR-182`) and provenance-review (`PMR-181`) now admit `gpt-6.3-astra` in their own instructions and tests; communications is backed up (`7a405d9..2f2bd9f`), with your earlier staged change still staged; provenance-review (`27ebb98`) waits for your word to publish. OS-security (`PMR-183`) characterized the observation in its private return (`ae0804d`, backed up): by the vendor's own public statements the items do not appear to be live production material, so the owner returns no disclosure question; any vendor contact or disclosure stays yours. `PMR-180` (security-reviewer) waits for you. On your word that the Beryllium session had closed, the Project Manager verified its `PMR-156` return and closed it; an unattended workbook session then recorded that completed-use report and moved `CRQ-006` to `completed` (`PMR-184`, `5c69c16`, backed up). |
+| This turn (165, on `l1`) | You said `publish provenance-review` and `osr finding to beryllium`, and reported `done gov hook` (2026-12-18, about 21:18Z). The Project Manager pushed provenance-review's `main` to its public `origin` (`9244460..27ebb98`, the `PMR-181` model-list change and its return) after the gate's `check` passed, and raised `PMR-185` for a Beryllium session you run. The installed hook now names `gpt-6.3-astra`, read from the installed file; the check's own output was not reported, so the default-only window of `PMD-20261201-001` disposition 7 is taken as ended. The previous turn (164) closed `PMR-156` and `PMR-181`..`PMR-184` and raised `PMR-180`, which waits for you. |
 | Coordination repositories | The Project Manager pushes both at the end of each turn: this repository (public, only after the gate check passes) and the parent (private). |
-| Open requests | 6. One waits for you (`PMR-180`). |
-| Beryllium | Clean at `877733e` on `beryllium/mvp-s3d-plan` at 2026-12-18T20:34:15Z, with its records branch level with the private `origin`. You reported its session closed (2026-12-18), and none was observed. No Beryllium request is open. The Project Manager starts nothing there and writes nothing. |
+| Open requests | 7. One waits for you (`PMR-180`), and one for a Beryllium session you run (`PMR-185`). |
+| Beryllium | Clean at `877733e` on `beryllium/mvp-s3d-plan` at 2026-12-18T21:20:16Z, with its records branch level with the private `origin`, and an open session observed. `PMR-185` waits for a session you run. The Project Manager starts nothing there and writes nothing. |
 | Assurance wording | Beryllium is accepted through R7. R8-H0 is a committed candidate and is not accepted. H1-H4 are not authorized. K3 hardware is `NOT RUN`. Helium is a review-and-test proof of concept, not formally verified or hardware validated. Beryllium's own records describe its later stages; Project Manager records do not adopt them. |
 
 ### One recommended next action
@@ -118,6 +105,7 @@ blockers, by what they wait on:
 | Waiting on | Requests |
 | --- | --- |
 | You: the earlier uncommitted change in security-reviewer's `HANDOFF.md` | `PMR-180` (P3): the `gpt-6.3-astra` model-list alignment there. |
+| A Beryllium session you run | `PMR-185` (P3): weigh OS-security's private `PMR-183` characterization against Beryllium's K3 boot flow. |
 | Project Manager card and roster refresh (found by the 162nd turn's audit) | `AGENT-ROSTER.md` and `components/analysis-workbook.md` omit the workbook's skills `journal-venue-scan`, `full-text-paper-review`, and `inaccessible-resource-retrieval` and its generated `SECURITY-TOPICS.md` and `INACCESSIBLE-RESOURCES.md`; `components/formal-verification-research.md` names a `sources/bibliography.md` section, "Routed pointers awaiting owner triage", that the component's working tree lacks (its committed state is unknown). |
 | The cap-talk archive owners' reply to you | `PMR-052` (OS-security), then `PMR-053` (XRV), then `PMR-054` (workbook). Tell the Project Manager when they reply. |
 | Parked ideas (`schedule rvv`, `schedule oss alignment`) | `PMR-125` (an RVV investigation), `PMR-076` (an OSS-alignment skill) |
@@ -131,16 +119,16 @@ Observed state is in `../COMPONENTS.md`; rules and commands for each are in
 | --- | --- | --- |
 | `project-manager` | public | This repository. Pushed each turn after the gate check. |
 | parent workspace | private | Pushed each turn. `beryllium-cheri/` is unregistered and ignored. |
-| `beryllium-hypervisor` | private | Clean at `877733e`; you reported its session closed on 2026-12-18. Nothing is started or written there by the Project Manager. |
+| `beryllium-hypervisor` | private | Clean at `877733e`; an open session is observed. `PMR-185` waits for a session you run. Nothing is started or written there by the Project Manager. |
 | `helium-te-poc` | private review line; its `public` remote is never pushed by the Project Manager | Level with its private remote. Its handoff now admits the Project Manager's backup of `for-review`, on your `always back up both`. |
 | `analysis-workbook` | private; its `public` remote is push-disabled | Clean on `main` at `5c69c16`, level with its private remote after the `PMR-184` backup. |
 | `threat-modeler` | public | Level with its remote. The model run stays paused. |
-| `provenance-review` | public | Clean `main` at `27ebb98`, 2 ahead of its public remote with the `PMR-181` model-list change and return; the push waits for your word (`publish provenance-review`). |
+| `provenance-review` | public | Clean `main` at `27ebb98`, level with its public remote after your `publish provenance-review` (2026-12-18). |
 | `security-reviewer` | public | Dirty at `b4497e5`: an uncommitted change to `HANDOFF.md` that predates `PMR-180`; the Project Manager has not touched it. Its agents may not run Git, so its commits are yours. |
 | `communications` | private | `main` at `2f2bd9f`, level with its private remote after the `PMR-182` backup; your earlier staged change is still staged and uncommitted, untouched. Every submission, pull request, and email stays yours. |
 | `cheri-hypervisor-research` (XRV) | private | Level with its remote. Publication stays blocked on your disclosure decision. |
 | `formal-verification-research` | private | Dirty `main` at `501467d`; the Project Manager did not inspect or touch the worktree changes. |
-| `osr-claude` (OS-security) | private | `main` at `ae0804d`, level with its private remote after the `PMR-183` backup; its only uncommitted entries are two untracked items that predate this turn's sessions, unopened. Restricted sources were not accessed. The cap-talk request waits for the archive owners. |
+| `osr-claude` (OS-security) | private | `main` at `ae0804d`, level with its private remote after the `PMR-183` backup; its only uncommitted entries are two untracked items that predate the 2026-12-18 owner sessions, unopened. Restricted sources were not accessed. The cap-talk request waits for the archive owners. |
 
 ## Standing rules
 
@@ -169,17 +157,13 @@ Observed state is in `../COMPONENTS.md`; rules and commands for each are in
   `modifiedArgs`, so another model runs only when the launch names it; it
   denies a model the record does not name, any effort or context tier
   other than the model's maximum, and in-scope `run_dynamic_workflow`. You
-  last reinstalled and checked it on `l1` at 2026-12-16T01:18Z, after the
-  notes symlink was removed, and reported it done; the installed
-  configuration no longer names the retired path (`PMD-20261216-001`). The
-  repository hook has changed since that install, so `check` is expected
-  to print `FAIL governance hook SHA-256 drift detected` until reinstall;
-  its `hook configuration` line should still pass. Until `check` passes,
-  every launch names `claude-opus-5.5` / `max` / `long_context`
-  explicitly, review rounds included (`PMD-20261201-001` disposition 7).
-  Running sessions keep their original matcher and environment but can
-  execute a replaced hook script on the next matching call. Reinstall
-  and check only while governed sessions are idle (`PMD-20260930-003`).
+  last reinstalled it on `l1` on 2026-12-18 after the `gpt-6.3-astra`
+  addition and reported it done (`done gov hook`), without the check's
+  own output; the installed hook file names that model, as the Project
+  Manager read it. Running sessions keep
+  their original matcher and environment but can execute a replaced hook
+  script on the next matching call. Reinstall and check only while
+  governed sessions are idle (`PMD-20260930-003`).
 - **Publication gate:** every public push passes
   `scripts/publication-gate.py` (`PMD-20261108-001`); it is installed on
   `l1`, and its setup check last passed on 2026-11-16. A non-public model

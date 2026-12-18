@@ -11,17 +11,6 @@ where their own rules allow it, and pushes the two coordination
 repositories. This file lists only what needs you. The step lists it
 replaced are frozen in `records/archive/OWNER-RUNBOOK-through-turn-154.md`.
 
-## Reinstall the governance hook
-
-The installed hook predates the `gpt-6.3-astra` addition, so `check` is
-expected to print `FAIL governance hook SHA-256 drift detected`; its
-`hook configuration` line should still pass. Until `check` passes, every
-task launch names `claude-opus-5.5` / `max` / `long_context` explicitly,
-so no other listed model runs and reviews stay on that model. When all
-governed sessions are idle, run from the workspace root:
-`bash ./project-manager/scripts/beryllium-governance.sh install && bash ./project-manager/scripts/beryllium-governance.sh check`.
-Default: keep the current hook.
-
 ## Commit or discard security-reviewer's earlier handoff change
 
 Why: `PMR-180` adds `gpt-6.3-astra` to security-reviewer's own model list,
@@ -34,6 +23,17 @@ commit it or discard it yourself. On its next turn the Project Manager
 starts the `PMR-180` session, and you then commit that session's result,
 because only you can commit there. Default: `PMR-180` waits.
 
+## Pick up `PMR-185` in a Beryllium session
+
+Why: Beryllium is your own repository, so the Project Manager starts no
+session there. `PMR-185` asks a Beryllium session to weigh OS-security's
+private `PMR-183` characterization against Beryllium's K3 boot flow. In a
+Beryllium session you have open, say `check Project Manager tasking`; or,
+once no other Beryllium session is open, start one for it from the
+workspace root with
+`bash ./project-manager/scripts/owner-session.sh launch beryllium-hypervisor PMR-185`.
+Default: it waits.
+
 ## Decisions waiting for you
 
 When a decision waits, say its phrase to the Project Manager. It then does
@@ -42,14 +42,6 @@ the work, including any push you confirmed, so you copy no command.
 None is due. Each of these is optional, with no deadline; the safe default
 already applies:
 
-- `publish provenance-review` pushes provenance-review's `main`
-  (`9244460..27ebb98`: the `PMR-181` model-list change and its return) to
-  its public `origin`, after the gate's `check` passes. Default: it stays
-  local.
-- `osr finding to beryllium` raises one request for a Beryllium session you
-  run to weigh, in its own K3 boot-chain notes, OS-security's private
-  `PMR-183` characterization (`ae0804d`). Default: it stays in
-  OS-security only.
 - `sop everywhere` raises one request for each of the six repositories
   without one (threat-modeler, analysis-workbook, Helium,
   formal-verification, OS-security, and XRV), so that

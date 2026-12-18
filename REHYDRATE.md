@@ -2,7 +2,11 @@
 
 **Maintained by:** `project-manager`
 **Contract:** `records/decisions/PMD-20261011-001-workspace-rehydration-contract.md`
-**Last reviewed:** 2026-12-16 on `l1`, for `PMD-20261216-002` (inventory
+**Last reviewed:** 2026-12-18 on `l1`, for the `gpt-6.3-astra` addition
+to `PMD-20261201-001` (inventory unchanged; the hook source changed, and
+the responsible human reinstalled it on 2026-12-18 and reported it done;
+the Project Manager ran no clone or install).
+Earlier: 2026-12-16 on `l1`, for `PMD-20261216-002` (inventory
 unchanged; the CHERI-notes coordination push hold ended on the responsible
 human's `publish retirement`, so section 6 no longer carries it; the Project
 Manager ran no clone or install. The publication gate's setup `check` last

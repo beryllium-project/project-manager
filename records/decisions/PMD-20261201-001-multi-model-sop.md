@@ -257,6 +257,10 @@ proof of concept and is not formally verified or hardware validated.
   while governed sessions are idle, from the workspace root recorded in
   `../COMPONENTS.md`:
   `bash ./project-manager/scripts/beryllium-governance.sh install && bash ./project-manager/scripts/beryllium-governance.sh check`.
+  Done: on 2026-12-18 the responsible human reported `done gov hook` for
+  that install-and-check command; the check's own output was not
+  reported, and the installed hook file names `gpt-6.3-astra` as the
+  Project Manager read it, so that window is taken as ended.
 - security-reviewer, provenance-review, and communications copied the
   allowed-model list into their own instructions and tests under
   `PMR-174`..`PMR-176` and still name only the ten earlier models, so

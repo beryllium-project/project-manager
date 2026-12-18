@@ -13,7 +13,10 @@
   every change is a `PMR-NNN` request for its own sessions.
 - **Agents:** none user-invocable and no owner profile; maintained skills
   `helium-documentation`, `human-review-summary`, `project-snapshot`, and
-  `reviewable-turn-summary`. Its committed instructions state its own
+  `reviewable-turn-summary`, and, since 2026-12-18, five on-demand rule
+  skills, `be-landing`, `be-hosts`, `be-tooling`, `be-earlier-work`, and
+  `be-r-checks`, which its instructions give the same authority as
+  themselves. Its committed instructions state its own
   session, sub-agent, and review model rules; its startup reads
   `workspace://SOT.md` and maps `check Project Manager tasking` to the
   fail-closed resolver.

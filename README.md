@@ -243,7 +243,10 @@ human-run `check` passed every line on 2026-11-16T05:36:55Z
 at 2026-12-16T01:18Z and reported it done; the installed configuration no
 longer names the retired path. A Beryllium session was open then; under
 `PMD-20260930-003` it keeps whatever configuration it loaded at start until
-it restarts (`PMD-20261216-001`). `HANDOFF.md` records this status. The
+it restarts (`PMD-20261216-001`). After the hook source gained
+`gpt-6.3-astra` (`PMD-20261201-001`), the human reinstalled it on `l1` on
+2026-12-18 and reported it done (`done gov hook`). `HANDOFF.md` records
+this status. The
 Project Manager reads such logs but did not run either mode against real
 user configuration or establish install-time session state. User-level
 hook state is per workstation
