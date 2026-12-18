@@ -260,9 +260,10 @@ proof of concept and is not formally verified or hardware validated.
 - security-reviewer, provenance-review, and communications copied the
   allowed-model list into their own instructions and tests under
   `PMR-174`..`PMR-176` and still name only the ten earlier models, so
-  their own rules do not yet admit `gpt-6.3-astra`. The Project Manager
-  raises a request for each only on the responsible human's word
-  (`align model lists`) and edits none of them.
+  their own rules do not yet admit `gpt-6.3-astra`. On the responsible
+  human's `align model lists` (2026-12-18) the Project Manager raised
+  `PMR-180` (security-reviewer), `PMR-181` (provenance-review), and
+  `PMR-182` (communications); it edits none of them.
 - The original owner requests `PMR-174`..`PMR-177` are closed.
 
 ## Provenance

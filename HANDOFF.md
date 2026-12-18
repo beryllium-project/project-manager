@@ -26,14 +26,11 @@ default already applies:
   `claude-opus-5.5` / `max` / `long_context` explicitly, so neither
   `gpt-6.3-astra` nor any other listed alternative runs, and reviews stay
   on that model. Default: leave the current hook in place.
-- `align model lists` raises one request each for security-reviewer,
-  provenance-review, and communications to add `gpt-6.3-astra` to the
-  model lists in their own instructions and tests. Default: they keep
-  the ten earlier models, so their own rules do not admit the new one.
-- `route osr observation` asks an OS-security session to examine one
-  incidental, unassessed observation in that repository's private
-  `PMR-179` return (its `HANDOFF.md` at `c4c19b1`). Default: it stays
-  unexamined.
+- security-reviewer's `HANDOFF.md` holds an uncommitted change that
+  predates `PMR-180` (the file says it was last updated 2026-12-14). Its
+  agents may not run Git, so only you can commit or discard it; see
+  `outbox/OWNER-RUNBOOK.md`. Default: `PMR-180` waits, and no session
+  starts there.
 - `sop everywhere` raises one request for each of the six repositories
   without one (threat-modeler, analysis-workbook, Helium,
   formal-verification, OS-security, and XRV), so that
@@ -68,10 +65,10 @@ default already applies:
 
 | Area | State |
 | --- | --- |
-| This turn (163, on `l1`) | You added `gpt-6.3-astra` at `max` / `long_context` to the model SOP (`PMD-20261201-001`); the hook source and its tests include it, and the installed hook is unchanged until you reinstall it. The edits were made by `gpt-6.2-sol` at medium effort under the CLI's `auto` mode and reviewed on `claude-opus-5.5`, as the record's provenance states. The six workbook RPMI pointers were routed as `PMR-179`; an unattended OS-security session recorded all six (`29bed9f`), and the Project Manager verified and closed the request, backed up OS-security (`f5e24e6..c4c19b1`), and carried the six `accepted` statuses into the workbook queue (`589dcc5`, backed up). |
+| This turn (164, on `l1`) | On your `align model lists` and `route osr observation` (2026-12-18), the Project Manager raised `PMR-180`..`PMR-182`, one for each repository whose own instructions and tests copy the model list, and `PMR-183` for OS-security. It starts unattended owner sessions for `PMR-181`, `PMR-182`, and `PMR-183`; `PMR-180` waits for you, as "Needs you" says. |
 | Coordination repositories | The Project Manager pushes both at the end of each turn: this repository (public, only after the gate check passes) and the parent (private). |
-| Open requests | 6. None needs you. |
-| Beryllium | Clean at `e78528d` on `beryllium/mvp-s3d-plan` at 2026-12-18T09:19:51Z, with an open session observed; its HEAD moved several times this turn as that session committed. Its handoff still reports `PMR-156` done; the request stays open until the session closes and the return is independently verified. The Project Manager starts nothing there and writes nothing. |
+| Open requests | 10. One waits for you (`PMR-180`). |
+| Beryllium | Dirty at `141c31d` on `beryllium/mvp-s3d-plan` at 2026-12-18T19:57:22Z, with an open session observed. Its handoff still reports `PMR-156` done; the request stays open until the session closes and the return is independently verified. The Project Manager starts nothing there and writes nothing. |
 | Assurance wording | Beryllium is accepted through R7. R8-H0 is a committed candidate and is not accepted. H1-H4 are not authorized. K3 hardware is `NOT RUN`. Helium is a review-and-test proof of concept, not formally verified or hardware validated. Beryllium's own records describe its later stages; Project Manager records do not adopt them. |
 
 ### One recommended next action
@@ -109,6 +106,8 @@ blockers, by what they wait on:
 
 | Waiting on | Requests |
 | --- | --- |
+| You: the earlier uncommitted change in security-reviewer's `HANDOFF.md` | `PMR-180` (P3): the `gpt-6.3-astra` model-list alignment there. |
+| Owner sessions started this turn, then Project Manager verification | `PMR-181` (provenance-review), `PMR-182` (communications), and `PMR-183` (OS-security), each P3. |
 | Project Manager card and roster refresh (found by the 162nd turn's audit) | `AGENT-ROSTER.md` and `components/analysis-workbook.md` omit the workbook's skills `journal-venue-scan`, `full-text-paper-review`, and `inaccessible-resource-retrieval` and its generated `SECURITY-TOPICS.md` and `INACCESSIBLE-RESOURCES.md`; `components/formal-verification-research.md` names a `sources/bibliography.md` section, "Routed pointers awaiting owner triage", that the component's working tree lacks (its committed state is unknown). |
 | The cap-talk archive owners' reply to you | `PMR-052` (OS-security), then `PMR-053` (XRV), then `PMR-054` (workbook). Tell the Project Manager when they reply. |
 | Beryllium session closure and return verification | `PMR-156` (P4): the component handoff reports done; the request remains open pending independent verification. |

@@ -22,6 +22,18 @@ governed sessions are idle, run from the workspace root:
 `bash ./project-manager/scripts/beryllium-governance.sh install && bash ./project-manager/scripts/beryllium-governance.sh check`.
 Default: keep the current hook.
 
+## Commit or discard security-reviewer's earlier handoff change
+
+Why: `PMR-180` adds `gpt-6.3-astra` to security-reviewer's own model list,
+but that repository's agents may not run Git, and its `HANDOFF.md` already
+holds an uncommitted change (the file says it was last updated
+2026-12-14). An owner session must write its return into that file, so it
+cannot start without mixing its work into yours. Review the change with
+`git -C security-reviewer diff -- HANDOFF.md` from the workspace root, then
+commit it or discard it yourself. On its next turn the Project Manager
+starts the `PMR-180` session, and you then commit that session's result,
+because only you can commit there. Default: `PMR-180` waits.
+
 ## Decisions waiting for you
 
 When a decision waits, say its phrase to the Project Manager. It then does
@@ -30,15 +42,6 @@ the work, including any push you confirmed, so you copy no command.
 None is due. Each of these is optional, with no deadline; the safe default
 already applies:
 
-- `align model lists` raises one request each for security-reviewer,
-  provenance-review, and communications to add `gpt-6.3-astra` to the
-  model lists in their own instructions and tests (`PMD-20261201-001`).
-  Default: they keep the ten earlier models, so their own rules do not
-  admit the new one.
-- `route osr observation` asks an OS-security session to examine one
-  incidental, unassessed observation in that repository's private
-  `PMR-179` return (its `HANDOFF.md` at `c4c19b1`). Default: it stays
-  unexamined.
 - `sop everywhere` raises one request for each of the six repositories
   without one (threat-modeler, analysis-workbook, Helium,
   formal-verification, OS-security, and XRV), so that
